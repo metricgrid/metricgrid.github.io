@@ -5,6 +5,8 @@
 ## Core Links
 - Catalog & Pricing: https://metricgrid.github.io/
 - Full Machine-Readable Reference: https://metricgrid.github.io/llms-full.txt
+- Structured JSON Catalog: https://metricgrid.github.io/catalog.json
+- OpenAPI 3.1 Spec: https://metricgrid.github.io/openapi.json
 - Apify Store Profile: https://apify.com/metricgrid
 - MCP Server (npm): https://www.npmjs.com/package/@metricgrid/mcp-server
 

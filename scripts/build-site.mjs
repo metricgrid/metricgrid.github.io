@@ -104,6 +104,8 @@ function sidebarHtml({ depth = 0, activeSlug = '' }) {
       <a class="side-link" href="${prefix}index.html#mcp"><span class="side-link-left">${ICO.cpu}<span>MCP Server</span></span></a>
       <a class="side-link" href="${prefix}index.html#guides"><span class="side-link-left">${ICO.book}<span>Guides</span></span><span class="side-count">${guides.length}</span></a>
       <a class="side-link" href="${prefix}llms.txt"><span class="side-link-left">${ICO.file}<span>llms.txt</span></span></a>
+      <a class="side-link" href="${prefix}catalog.json"><span class="side-link-left">${ICO.file}<span>catalog.json</span></span></a>
+      <a class="side-link" href="${prefix}openapi.json"><span class="side-link-left">${ICO.file}<span>openapi.json</span></span></a>
     </nav>
   </div>
 
@@ -155,9 +157,16 @@ function headMeta({ title, description, canonical, jsonLd, depth = 0 }) {
   <meta property="og:title" content="${esc(title)}" />
   <meta property="og:description" content="${esc(description)}" />
   <meta property="og:url" content="${esc(canonical)}" />
+  <meta property="og:image" content="${baseUrl}/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${baseUrl}/assets/og-card.png" />
+  <link rel="alternate" type="application/json" href="${baseUrl}/catalog.json" title="MetricGrid JSON Catalog" />
+  <link rel="alternate" type="application/json" href="${baseUrl}/openapi.json" title="MetricGrid OpenAPI 3.1 Spec" />
+  <link rel="alternate" type="text/plain" href="${baseUrl}/llms.txt" title="MetricGrid llms.txt" />
   <link rel="stylesheet" href="${prefix}assets/style.css" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>`;
@@ -332,8 +341,43 @@ function buildHome() {
       <section id="pricing" class="card">
         <div class="card-head">
           <div>
-            <h2 class="card-title">Pay-Per-Event Pricing Schedule</h2>
+            <h2 class="card-title">Pay-Per-Event Pricing &amp; Cost Estimator</h2>
             <p class="card-sub">Zero monthly subscription and $0.00 start fee. Apify applies Bronze (−10%), Silver (−20%), and Gold (−30%) discounts automatically.</p>
+          </div>
+        </div>
+        <div class="calc-box" data-cost-calc>
+          <div class="calc-controls">
+            <div class="calc-field">
+              <label for="calc-actor">Actor</label>
+              <select id="calc-actor" class="calc-select" data-calc-actor>
+                ${actors.map((a) => `<option value="${a.pricePerRecord}">${esc(a.shortName)} (${per1k(a.pricePerRecord)}/1k)</option>`).join("")}
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-vol">Records per Run</label>
+              <input id="calc-vol" class="calc-input" type="number" min="1" max="1000000" step="100" value="1000" data-calc-volume />
+            </div>
+            <div class="calc-field">
+              <label for="calc-tier">Apify Plan Tier</label>
+              <select id="calc-tier" class="calc-select" data-calc-tier>
+                <option value="1">Free / Starter (0%)</option>
+                <option value="0.9">Bronze (−10%)</option>
+                <option value="0.8">Silver (−20%)</option>
+                <option value="0.7">Gold (−30%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-presets">
+            <button type="button" class="preset-btn" data-calc-preset="500">500 rows</button>
+            <button type="button" class="preset-btn active" data-calc-preset="1000">1,000 rows</button>
+            <button type="button" class="preset-btn" data-calc-preset="5000">5,000 rows</button>
+            <button type="button" class="preset-btn" data-calc-preset="25000">25,000 rows</button>
+          </div>
+          <div class="calc-results">
+            <div><div class="calc-stat-lbl">Estimated Run Cost</div><div class="calc-stat-val" data-out-total>$0.00</div></div>
+            <div><div class="calc-stat-lbl">Effective Rate / 1k</div><div class="calc-stat-val" data-out-per1k>$0.00</div></div>
+            <div><div class="calc-stat-lbl">$5 Free Credit Covers</div><div class="calc-stat-val" data-out-free>—</div></div>
+            <div><div class="calc-stat-lbl">Start Fee &amp; Delta Unchanged</div><div class="calc-stat-val">$0.00</div></div>
           </div>
         </div>
         <div class="table-wrap">
@@ -522,6 +566,24 @@ function buildActorPage(a) {
   "arguments": ${JSON.stringify(a.sampleInput, null, 4).replace(/\n/g, '\n  ')}
 }`;
 
+  const nodeSnippet = `const res = await fetch(
+  \`https://api.apify.com/v2/acts/metricgrid~${a.slug}/run-sync-get-dataset-items?token=${"$"}{process.env.APIFY_TOKEN}\`,
+  {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(${JSON.stringify(a.sampleInput, null, 2).replace(/\n/g, "\n    ")}),
+  }
+);
+const rows = await res.json();
+console.log(rows);`;
+
+  const pySnippet = `import os, requests
+
+url = f"https://api.apify.com/v2/acts/metricgrid~${a.slug}/run-sync-get-dataset-items?token={os.environ['APIFY_TOKEN']}"
+payload = ${JSON.stringify(a.sampleInput, null, 2).replace(/\btrue\b/g, "True").replace(/\bfalse\b/g, "False").replace(/\bnull\b/g, "None")}
+rows = requests.post(url, json=payload, timeout=120).json()
+print(rows)`;
+
   const claySnippet = `// Clay HTTP API Enrichment / n8n HTTP Request Node
 Method: POST
 URL:    https://api.apify.com/v2/acts/metricgrid~${a.slug}/run-sync-get-dataset-items?token={{APIFY_TOKEN}}
@@ -597,8 +659,37 @@ Body:   ${JSON.stringify(a.sampleInput)}`;
         <section id="pricing" class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Pay-Per-Event Pricing Tiers</h2>
+              <h2 class="card-title">Pay-Per-Event Pricing &amp; Estimator</h2>
               <p class="card-sub">$0.00 start fee · $0 on unchanged deltaMode rows · automatic Apify volume discounts.</p>
+            </div>
+          </div>
+          <div class="calc-box" data-cost-calc data-fixed-rate="${b}">
+            <div class="calc-controls calc-2col">
+              <div class="calc-field">
+                <label for="actor-calc-vol">Records per Run</label>
+                <input id="actor-calc-vol" class="calc-input" type="number" min="1" max="1000000" step="100" value="1000" data-calc-volume />
+              </div>
+              <div class="calc-field">
+                <label for="actor-calc-tier">Apify Plan Tier</label>
+                <select id="actor-calc-tier" class="calc-select" data-calc-tier>
+                  <option value="1">Free / Starter (0%)</option>
+                  <option value="0.9">Bronze (−10%)</option>
+                  <option value="0.8">Silver (−20%)</option>
+                  <option value="0.7">Gold (−30%)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-presets">
+              <button type="button" class="preset-btn" data-calc-preset="250">250 rows</button>
+              <button type="button" class="preset-btn active" data-calc-preset="1000">1,000 rows</button>
+              <button type="button" class="preset-btn" data-calc-preset="5000">5,000 rows</button>
+              <button type="button" class="preset-btn" data-calc-preset="25000">25,000 rows</button>
+            </div>
+            <div class="calc-results">
+              <div><div class="calc-stat-lbl">Estimated Run Cost</div><div class="calc-stat-val" data-out-total>${per1k(b)}</div></div>
+              <div><div class="calc-stat-lbl">Effective Rate / 1k</div><div class="calc-stat-val" data-out-per1k>${per1k(b)}</div></div>
+              <div><div class="calc-stat-lbl">$5 Free Credit Covers</div><div class="calc-stat-val" data-out-free>${freeRows(b)}</div></div>
+              <div><div class="calc-stat-lbl">Start Fee</div><div class="calc-stat-val">$0.00</div></div>
             </div>
           </div>
           <div class="table-wrap">
@@ -646,22 +737,46 @@ Body:   ${JSON.stringify(a.sampleInput)}`;
           </div>
         </section>
 
-        <section id="integrate" class="card" data-tab-group>
+        <section id="integrate" class="card" data-tab-group data-playground data-slug="${esc(a.slug)}" data-mcp-tool="${esc(a.mcpTool || "run_metricgrid_actor")}">
           <div class="card-head">
             <div>
-              <h2 class="card-title">REST API, MCP, Clay &amp; n8n</h2>
-              <p class="card-sub">Copy-paste snippets ready for sync HTTP, MCP agents, or workflow tools.</p>
+              <h2 class="card-title">Interactive Request Builder (REST, Node, Python, MCP, Clay)</h2>
+              <p class="card-sub">Edit the JSON payload below and every code snippet updates in real time.</p>
             </div>
             <div class="seg-tabs">
-              <button class="stab active" type="button" data-tab="curl">REST / cURL</button>
+              <button class="stab active" type="button" data-tab="curl">cURL</button>
+              <button class="stab" type="button" data-tab="node">Node.js</button>
+              <button class="stab" type="button" data-tab="py">Python</button>
               <button class="stab" type="button" data-tab="mcp">MCP</button>
               <button class="stab" type="button" data-tab="clay">Clay &amp; n8n</button>
             </div>
           </div>
+          <div class="playground-bar">
+            <div class="playground-head">
+              <span class="playground-label">Live Input JSON Payload</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="playground-status" data-pg-status>Valid JSON · snippets synced</span>
+                <button class="copy-btn" type="button" data-pg-reset>Reset</button>
+              </div>
+            </div>
+            <textarea class="json-editor" data-pg-input spellcheck="false" aria-label="Edit Actor input JSON">${esc(JSON.stringify(a.sampleInput, null, 2))}</textarea>
+          </div>
           <div class="tab-panel active" data-panel="curl">
             <div class="code-box" style="margin-top:0;">
-              <div class="code-box-head"><span>Apify Sync Run Endpoint</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
+              <div class="code-box-head"><span>Apify Sync Run Endpoint (cURL)</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
               <pre id="snip-curl">${esc(curlSnippet)}</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="node">
+            <div class="code-box" style="margin-top:0;">
+              <div class="code-box-head"><span>Node.js 18+ (fetch)</span><button class="copy-btn" type="button" data-copy-target="snip-node">Copy</button></div>
+              <pre id="snip-node">${esc(nodeSnippet)}</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="py">
+            <div class="code-box" style="margin-top:0;">
+              <div class="code-box-head"><span>Python (requests)</span><button class="copy-btn" type="button" data-copy-target="snip-py">Copy</button></div>
+              <pre id="snip-py">${esc(pySnippet)}</pre>
             </div>
           </div>
           <div class="tab-panel" data-panel="mcp">
@@ -728,6 +843,8 @@ function buildDiscovery() {
 ## Core Links
 - Catalog & Pricing: ${baseUrl}/
 - Full Machine-Readable Reference: ${baseUrl}/llms-full.txt
+- Structured JSON Catalog: ${baseUrl}/catalog.json
+- OpenAPI 3.1 Spec: ${baseUrl}/openapi.json
 - Apify Store Profile: ${apifyProfileUrl}
 - MCP Server (npm): ${npmMcpUrl}
 
@@ -767,6 +884,100 @@ ${guides.map((g) => `- [${g.title}](${baseUrl}/${g.href})`).join('\n')}
   fs.writeFileSync(path.join(root, 'llms.txt'), llmsTxt);
   fs.writeFileSync(path.join(root, 'llms-full.txt'), llmsFull);
   fs.writeFileSync(path.join(root, 'sitemap.xml'), sitemap);
+  const machineCatalog = {
+    name: "MetricGrid",
+    siteUrl: baseUrl,
+    updatedAt: updated,
+    apifyProfileUrl,
+    githubOrgUrl,
+    mcpPackage: catalog.mcpPackage,
+    mcpVersion: catalog.mcpVersion,
+    mcpRegistryName: "io.github.metricgrid/metricgrid-mcp",
+    actorCount: actors.length,
+    liveCount,
+    actors: actors.map((a) => {
+      const sc = (schemas.actors && schemas.actors[a.slug]) || schemas[a.slug] || {};
+      return {
+        slug: a.slug,
+        actorId: "metricgrid/" + a.slug,
+        name: a.name,
+        shortName: a.shortName,
+        status: a.status,
+        launchLabel: a.launchLabel || a.status,
+        category: a.category,
+        tagline: a.tagline,
+        summary: a.summary,
+        url: baseUrl + "/actors/" + a.slug + "/",
+        apifyUrl: a.apifyUrl || (apifyProfileUrl + "/" + a.slug),
+        syncEndpoint: "https://api.apify.com/v2/acts/metricgrid~" + a.slug + "/run-sync-get-dataset-items",
+        mcpTool: a.mcpTool || null,
+        pricing: {
+          model: "pay-per-event",
+          event: a.ppeEvent,
+          startFeeUsd: 0,
+          perRecordUsd: a.pricePerRecord,
+          per1kUsd: Number((a.pricePerRecord * 1000).toFixed(2)),
+          deltaUnchangedUsd: 0
+        },
+        apiKeyRequired: a.apiKeyRequired,
+        sources: a.sources,
+        sampleInput: a.sampleInput,
+        sampleOutput: a.sampleOutput,
+        inputProperties: sc.inputProperties || sc.properties || {}
+      };
+    })
+  };
+
+  const openapiPaths = {};
+  for (const a of actors) {
+    openapiPaths["/v2/acts/metricgrid~" + a.slug + "/run-sync-get-dataset-items"] = {
+      post: {
+        operationId: "run_" + a.slug.replace(/-/g, "_"),
+        summary: a.name,
+        description: a.summary,
+        tags: [a.category],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: { type: "object", example: a.sampleInput }
+            }
+          }
+        },
+        responses: {
+          "201": {
+            description: "Normalized dataset rows returned synchronously",
+            content: {
+              "application/json": {
+                schema: { type: "array", items: { type: "object", example: a.sampleOutput } }
+              }
+            }
+          }
+        }
+      }
+    };
+  }
+  const openapiSpec = {
+    openapi: "3.1.0",
+    info: {
+      title: "MetricGrid Public-Record B2B Data API (via Apify)",
+      version: catalog.mcpVersion,
+      description: "Synchronous HTTP endpoints for MetricGrid Pay-Per-Event Apify Actors. $0.00 start fee and zero government API keys required.",
+      contact: { name: "MetricGrid", url: baseUrl }
+    },
+    servers: [{ url: "https://api.apify.com", description: "Apify Cloud API" }],
+    security: [{ apifyToken: [] }],
+    components: {
+      securitySchemes: {
+        apifyToken: { type: "apiKey", in: "query", name: "token", description: "Apify personal API token" }
+      }
+    },
+    paths: openapiPaths
+  };
+
+  fs.writeFileSync(path.join(root, "catalog.json"), JSON.stringify(machineCatalog, null, 2) + "\n");
+  fs.writeFileSync(path.join(root, "openapi.json"), JSON.stringify(openapiSpec, null, 2) + "\n");
+
 }
 
 buildHome();

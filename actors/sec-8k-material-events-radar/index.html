@@ -12,9 +12,16 @@
   <meta property="og:title" content="SEC Form 8-K C-Suite, Cyber &amp; M&amp;A Radar — Apify Actor &amp; API | MetricGrid" />
   <meta property="og:description" content="Goes beyond SEC header metadata by fetching and parsing the actual 8-K primary document body to extract departing/incoming C-Suite names and titles (Item 5.02), material cybersecurity breach disclosures (Item 1.05), M&amp;A deals (Item 1.01/2.01), and idempotent eventIds for webhooks." />
   <meta property="og:url" content="https://metricgrid.github.io/actors/sec-8k-material-events-radar/" />
+  <meta property="og:image" content="https://metricgrid.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="SEC Form 8-K C-Suite, Cyber &amp; M&amp;A Radar — Apify Actor &amp; API | MetricGrid" />
   <meta name="twitter:description" content="Goes beyond SEC header metadata by fetching and parsing the actual 8-K primary document body to extract departing/incoming C-Suite names and titles (Item 5.02), material cybersecurity breach disclosures (Item 1.05), M&amp;A deals (Item 1.01/2.01), and idempotent eventIds for webhooks." />
+  <meta name="twitter:image" content="https://metricgrid.github.io/assets/og-card.png" />
+  <link rel="alternate" type="application/json" href="https://metricgrid.github.io/catalog.json" title="MetricGrid JSON Catalog" />
+  <link rel="alternate" type="application/json" href="https://metricgrid.github.io/openapi.json" title="MetricGrid OpenAPI 3.1 Spec" />
+  <link rel="alternate" type="text/plain" href="https://metricgrid.github.io/llms.txt" title="MetricGrid llms.txt" />
   <link rel="stylesheet" href="../../assets/style.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SEC Form 8-K C-Suite, Cyber & M&A Radar","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/sec-8k-material-events-radar/","description":"Goes beyond SEC header metadata by fetching and parsing the actual 8-K primary document body to extract departing/incoming C-Suite names and titles (Item 5.02), material cybersecurity breach disclosures (Item 1.05), M&A deals (Item 1.01/2.01), and idempotent eventIds for webhooks.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.004","priceCurrency":"USD","description":"$4.00 per 1,000 filing-extracted events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"SEC 8-K Material Events","item":"https://metricgrid.github.io/actors/sec-8k-material-events-radar/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why parse the primary 8-K HTML document instead of just the EDGAR index?","acceptedAnswer":{"@type":"Answer","text":"The EDGAR index only tells you \"Item 5.02\" occurred—not whether a CEO resigned, a new CFO was appointed, or a board member retired. Parsing the primary document extracts the actual role, action, and concise summary."}},{"@type":"Question","name":"Can I wire this into n8n or Slack webhooks without duplicate alerts?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every record includes a deterministic eventId plus deltaMode: \"new_only\" so scheduled runs only emit brand-new filings and charge $0 on already-seen filings."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$0.004 per filing ($4.00 per 1,000) with a $0 start fee and automatic Bronze/Silver/Gold tier discounts."}}]}]}</script>
 </head>
@@ -35,6 +42,8 @@
       <a class="side-link" href="../../index.html#mcp"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/></svg><span>MCP Server</span></span></a>
       <a class="side-link" href="../../index.html#guides"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Guides</span></span><span class="side-count">5</span></a>
       <a class="side-link" href="../../llms.txt"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>llms.txt</span></span></a>
+      <a class="side-link" href="../../catalog.json"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>catalog.json</span></span></a>
+      <a class="side-link" href="../../openapi.json"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>openapi.json</span></span></a>
     </nav>
   </div>
 
@@ -112,8 +121,37 @@
         <section id="pricing" class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Pay-Per-Event Pricing Tiers</h2>
+              <h2 class="card-title">Pay-Per-Event Pricing &amp; Estimator</h2>
               <p class="card-sub">$0.00 start fee · $0 on unchanged deltaMode rows · automatic Apify volume discounts.</p>
+            </div>
+          </div>
+          <div class="calc-box" data-cost-calc data-fixed-rate="0.004">
+            <div class="calc-controls calc-2col">
+              <div class="calc-field">
+                <label for="actor-calc-vol">Records per Run</label>
+                <input id="actor-calc-vol" class="calc-input" type="number" min="1" max="1000000" step="100" value="1000" data-calc-volume />
+              </div>
+              <div class="calc-field">
+                <label for="actor-calc-tier">Apify Plan Tier</label>
+                <select id="actor-calc-tier" class="calc-select" data-calc-tier>
+                  <option value="1">Free / Starter (0%)</option>
+                  <option value="0.9">Bronze (−10%)</option>
+                  <option value="0.8">Silver (−20%)</option>
+                  <option value="0.7">Gold (−30%)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-presets">
+              <button type="button" class="preset-btn" data-calc-preset="250">250 rows</button>
+              <button type="button" class="preset-btn active" data-calc-preset="1000">1,000 rows</button>
+              <button type="button" class="preset-btn" data-calc-preset="5000">5,000 rows</button>
+              <button type="button" class="preset-btn" data-calc-preset="25000">25,000 rows</button>
+            </div>
+            <div class="calc-results">
+              <div><div class="calc-stat-lbl">Estimated Run Cost</div><div class="calc-stat-val" data-out-total>$4.00</div></div>
+              <div><div class="calc-stat-lbl">Effective Rate / 1k</div><div class="calc-stat-val" data-out-per1k>$4.00</div></div>
+              <div><div class="calc-stat-lbl">$5 Free Credit Covers</div><div class="calc-stat-val" data-out-free>~1,250 rows</div></div>
+              <div><div class="calc-stat-lbl">Start Fee</div><div class="calc-stat-val">$0.00</div></div>
             </div>
           </div>
           <div class="table-wrap">
@@ -182,24 +220,89 @@
           </div>
         </section>
 
-        <section id="integrate" class="card" data-tab-group>
+        <section id="integrate" class="card" data-tab-group data-playground data-slug="sec-8k-material-events-radar" data-mcp-tool="sec_8k_events">
           <div class="card-head">
             <div>
-              <h2 class="card-title">REST API, MCP, Clay &amp; n8n</h2>
-              <p class="card-sub">Copy-paste snippets ready for sync HTTP, MCP agents, or workflow tools.</p>
+              <h2 class="card-title">Interactive Request Builder (REST, Node, Python, MCP, Clay)</h2>
+              <p class="card-sub">Edit the JSON payload below and every code snippet updates in real time.</p>
             </div>
             <div class="seg-tabs">
-              <button class="stab active" type="button" data-tab="curl">REST / cURL</button>
+              <button class="stab active" type="button" data-tab="curl">cURL</button>
+              <button class="stab" type="button" data-tab="node">Node.js</button>
+              <button class="stab" type="button" data-tab="py">Python</button>
               <button class="stab" type="button" data-tab="mcp">MCP</button>
               <button class="stab" type="button" data-tab="clay">Clay &amp; n8n</button>
             </div>
           </div>
+          <div class="playground-bar">
+            <div class="playground-head">
+              <span class="playground-label">Live Input JSON Payload</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="playground-status" data-pg-status>Valid JSON · snippets synced</span>
+                <button class="copy-btn" type="button" data-pg-reset>Reset</button>
+              </div>
+            </div>
+            <textarea class="json-editor" data-pg-input spellcheck="false" aria-label="Edit Actor input JSON">{
+  &quot;items&quot;: [
+    &quot;5.02&quot;,
+    &quot;1.05&quot;
+  ],
+  &quot;daysBack&quot;: 3,
+  &quot;maxItems&quot;: 20,
+  &quot;deltaMode&quot;: &quot;new_only&quot;,
+  &quot;flattenForClay&quot;: true
+}</textarea>
+          </div>
           <div class="tab-panel active" data-panel="curl">
             <div class="code-box" style="margin-top:0;">
-              <div class="code-box-head"><span>Apify Sync Run Endpoint</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
+              <div class="code-box-head"><span>Apify Sync Run Endpoint (cURL)</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
               <pre id="snip-curl">curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~sec-8k-material-events-radar/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{&quot;items&quot;:[&quot;5.02&quot;,&quot;1.05&quot;],&quot;daysBack&quot;:3,&quot;maxItems&quot;:20,&quot;deltaMode&quot;:&quot;new_only&quot;,&quot;flattenForClay&quot;:true}'</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="node">
+            <div class="code-box" style="margin-top:0;">
+              <div class="code-box-head"><span>Node.js 18+ (fetch)</span><button class="copy-btn" type="button" data-copy-target="snip-node">Copy</button></div>
+              <pre id="snip-node">const res = await fetch(
+  `https://api.apify.com/v2/acts/metricgrid~sec-8k-material-events-radar/run-sync-get-dataset-items?token=${process.env.APIFY_TOKEN}`,
+  {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      &quot;items&quot;: [
+        &quot;5.02&quot;,
+        &quot;1.05&quot;
+      ],
+      &quot;daysBack&quot;: 3,
+      &quot;maxItems&quot;: 20,
+      &quot;deltaMode&quot;: &quot;new_only&quot;,
+      &quot;flattenForClay&quot;: true
+    }),
+  }
+);
+const rows = await res.json();
+console.log(rows);</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="py">
+            <div class="code-box" style="margin-top:0;">
+              <div class="code-box-head"><span>Python (requests)</span><button class="copy-btn" type="button" data-copy-target="snip-py">Copy</button></div>
+              <pre id="snip-py">import os, requests
+
+url = f&quot;https://api.apify.com/v2/acts/metricgrid~sec-8k-material-events-radar/run-sync-get-dataset-items?token={os.environ['APIFY_TOKEN']}&quot;
+payload = {
+  &quot;items&quot;: [
+    &quot;5.02&quot;,
+    &quot;1.05&quot;
+  ],
+  &quot;daysBack&quot;: 3,
+  &quot;maxItems&quot;: 20,
+  &quot;deltaMode&quot;: &quot;new_only&quot;,
+  &quot;flattenForClay&quot;: True
+}
+rows = requests.post(url, json=payload, timeout=120).json()
+print(rows)</pre>
             </div>
           </div>
           <div class="tab-panel" data-panel="mcp">

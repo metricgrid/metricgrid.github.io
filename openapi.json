@@ -1,0 +1,582 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MetricGrid Public-Record B2B Data API (via Apify)",
+    "version": "0.2.1",
+    "description": "Synchronous HTTP endpoints for MetricGrid Pay-Per-Event Apify Actors. $0.00 start fee and zero government API keys required.",
+    "contact": {
+      "name": "MetricGrid",
+      "url": "https://metricgrid.github.io"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.apify.com",
+      "description": "Apify Cloud API"
+    }
+  ],
+  "security": [
+    {
+      "apifyToken": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "apifyToken": {
+        "type": "apiKey",
+        "in": "query",
+        "name": "token",
+        "description": "Apify personal API token"
+      }
+    }
+  },
+  "paths": {
+    "/v2/acts/metricgrid~fmcsa-dot-carrier-extractor/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_fmcsa_dot_carrier_extractor",
+        "summary": "FMCSA US DOT + 2026 MOTUS Insurance",
+        "description": "Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals.",
+        "tags": [
+          "Logistics & SaaS"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "state": "TX",
+                  "minPowerUnits": 10,
+                  "maxItems": 25,
+                  "includeMotusInsurance": true,
+                  "flattenForClay": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Normalized dataset rows returned synchronously",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "example": {
+                      "dotNumber": "2845120",
+                      "legalName": "LONE STAR FREIGHT LINES LLC",
+                      "physicalState": "TX",
+                      "powerUnits": 42,
+                      "drivers": 48,
+                      "authorityStatus": "ACTIVE",
+                      "bipdInsuranceRequired": 750000,
+                      "bipdInsuranceOnFile": 1000000,
+                      "bipdRenewalDate": "2027-01-18",
+                      "outOfServiceOrder": false,
+                      "signal_insuranceRenewalWindow": "WITHIN_30_DAYS",
+                      "signal_carrierRiskTier": "LOW"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/metricgrid~sec-form-d-funding-extractor/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_sec_form_d_funding_extractor",
+        "summary": "SEC Form D Startups & Net-New Raises",
+        "description": "Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.",
+        "tags": [
+          "Sales & Funding"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "daysBack": 7,
+                  "excludePooledFunds": true,
+                  "minAmountSold": 1000000,
+                  "maxItems": 25,
+                  "flattenForClay": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Normalized dataset rows returned synchronously",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "example": {
+                      "cik": "0001984210",
+                      "entityName": "NORTHSTAR ROBOTICS INC.",
+                      "formType": "D/A",
+                      "filingDate": "2026-12-19",
+                      "industryGroup": "Other Technology",
+                      "state": "CA",
+                      "totalOfferingAmount": 12000000,
+                      "totalAmountSold": 8500000,
+                      "netNewCapitalSold": 3500000,
+                      "isPooledInvestmentFund": false,
+                      "signal_roundStage": "SERIES_A_LIKE",
+                      "signal_isNetNewRaise": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/metricgrid~sam-gov-contracts-extractor/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_sam_gov_contracts_extractor",
+        "summary": "SAM.gov Contracts + USAspending Incumbents",
+        "description": "Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency.",
+        "tags": [
+          "Procurement & Grants"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "naicsCode": "541512",
+                  "activeOnly": true,
+                  "includeUsaspendingIncumbent": true,
+                  "maxItems": 25,
+                  "flattenForClay": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Normalized dataset rows returned synchronously",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "example": {
+                      "solicitationNumber": "W912DY-26-R-0041",
+                      "title": "Cloud Security Operations & Zero Trust Engineering",
+                      "department": "DEPT OF DEFENSE",
+                      "naicsCode": "541512",
+                      "setAside": "SBA",
+                      "responseDeadline": "2027-01-12",
+                      "topIncumbentName": "BOOZ ALLEN HAMILTON INC",
+                      "historicalAwardsCount": 18,
+                      "signal_urgencyTier": "CLOSING_30D",
+                      "signal_smallBusinessFriendly": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/metricgrid~eu-uk-public-tenders-extractor/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_eu_uk_public_tenders_extractor",
+        "summary": "EU TED & UK Public Tenders + Buyer Contacts",
+        "description": "Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.",
+        "tags": [
+          "Procurement & Grants"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "sources": [
+                    "EU_TED",
+                    "UK_FTS"
+                  ],
+                  "cpvPrefix": "72",
+                  "maxItems": 25,
+                  "flattenForClay": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Normalized dataset rows returned synchronously",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "example": {
+                      "noticeId": "TED-2026-784120",
+                      "source": "EU_TED",
+                      "country": "DE",
+                      "title": "Managed Cloud Infrastructure and SOC Services",
+                      "cpvCode": "72222300",
+                      "buyerName": "Bundesamt für Informationstechnik",
+                      "buyerEmail": "vergabe@example.bund.de",
+                      "estimatedValueEur": 2400000,
+                      "submissionDeadline": "2027-01-25",
+                      "signal_hasDirectBuyerEmail": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/metricgrid~uk-companies-house-extractor/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_uk_companies_house_extractor",
+        "summary": "UK Companies House + London Gazette KYB",
+        "description": "Extracts UK Companies House company profiles, SIC codes, directors, and overdue-accounts flags, then checks The London Gazette for winding-up petitions and insolvency notices to compute a deterministic 0–100 KYB health score.",
+        "tags": [
+          "Compliance & KYB"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "companyNumbers": [
+                    "00000006",
+                    "00445790"
+                  ],
+                  "includeGazetteInsolvency": true,
+                  "flattenForClay": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Normalized dataset rows returned synchronously",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "example": {
+                      "companyNumber": "00445790",
+                      "companyName": "TESCO PLC",
+                      "companyStatus": "active",
+                      "incorporationDate": "1947-11-27",
+                      "sicCodes": [
+                        "47110"
+                      ],
+                      "accountsOverdue": false,
+                      "gazetteInsolvencyNoticesCount": 0,
+                      "signal_healthScore": 98,
+                      "signal_kybVerdict": "HEALTHY"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/metricgrid~eu-global-kyb-sanctions-verifier/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_eu_global_kyb_sanctions_verifier",
+        "summary": "EU & Global KYB, VAT & Sanctions Verifier",
+        "description": "Accepts messy EU VAT IDs, LEIs, registry numbers, or company names, routes each query across official national registries + GLEIF + EU VIES + OFAC/EU sanctions with fuzzy accent/suffix matching, and outputs an audit-ready PASS / REVIEW / FAIL verdict.",
+        "tags": [
+          "Compliance & KYB"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "queries": [
+                    "FR40303265045",
+                    "NO:923609016",
+                    "FI:0112038-9",
+                    "529900S21EQ1BO4ESM68"
+                  ],
+                  "flattenForClay": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Normalized dataset rows returned synchronously",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "example": {
+                      "inputQuery": "FR40303265045",
+                      "legalName": "SODIMAS",
+                      "primaryRegistry": "FR_SIRENE",
+                      "lei": "969500GZTMR1IRVURM23",
+                      "viesStatus": "VALID",
+                      "sanctionsStatus": "CLEAR",
+                      "verdict": "PASS",
+                      "readyToInvoice": true,
+                      "auditTimestampUtc": "2026-12-22T10:25:00Z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/metricgrid~us-nonprofit-990-grants-extractor/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_us_nonprofit_990_grants_extractor",
+        "summary": "US Nonprofits (IRS 990) & Grants.gov Radar",
+        "description": "Supports nonprofit prospecting (IRS 990 multi-year revenue, assets, 3-yr CAGR, NTEE codes), live federal grant monitoring (Grants.gov ceilings, deadlines, contact emails), and EIN-to-grant matching in a single Clay-ready schema.",
+        "tags": [
+          "Procurement & Grants"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "mode": "ein_grant_match",
+                  "eins": [
+                    "53-0196605"
+                  ],
+                  "flattenForClay": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Normalized dataset rows returned synchronously",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "example": {
+                      "ein": "53-0196605",
+                      "organizationName": "AMERICAN NATIONAL RED CROSS",
+                      "latestRevenueUsd": 3800000000,
+                      "revenueTier": "ENTERPRISE_50M_PLUS",
+                      "revenue3YrCagrPct": 5.42,
+                      "matchedGrantsCount": 5,
+                      "topMatchedGrantTitle": "Public Health Crisis Response Cooperative Agreement",
+                      "topMatchedGrantCloseDate": "2027-02-15"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/metricgrid~sec-8k-material-events-radar/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_sec_8k_material_events_radar",
+        "summary": "SEC Form 8-K C-Suite, Cyber & M&A Radar",
+        "description": "Goes beyond SEC header metadata by fetching and parsing the actual 8-K primary document body to extract departing/incoming C-Suite names and titles (Item 5.02), material cybersecurity breach disclosures (Item 1.05), M&A deals (Item 1.01/2.01), and idempotent eventIds for webhooks.",
+        "tags": [
+          "Sales & Funding"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "items": [
+                    "5.02",
+                    "1.05"
+                  ],
+                  "daysBack": 3,
+                  "maxItems": 20,
+                  "deltaMode": "new_only",
+                  "flattenForClay": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Normalized dataset rows returned synchronously",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "example": {
+                      "eventId": "0001193125-26-301944:5.02",
+                      "ticker": "ACME",
+                      "companyName": "ACME TECHNOLOGIES INC",
+                      "filingDate": "2026-12-21",
+                      "itemCodes": [
+                        "5.02"
+                      ],
+                      "eventCategory": "EXECUTIVE_CHANGE",
+                      "executiveAction": "APPOINTMENT",
+                      "executiveRole": "Chief Information Security Officer",
+                      "signal_highPriorityTrigger": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/metricgrid~biotech-medtech-clinical-fda-radar/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_biotech_medtech_clinical_fda_radar",
+        "summary": "Biotech & MedTech Clinical Trials + FDA 510(k) Radar",
+        "description": "Combines pre-recruiting and active clinical trials from ClinicalTrials.gov v2 with OpenFDA device clearances and drug approvals, automatically classifying sponsors as FIRST_TIME_OR_EMERGING vs ESTABLISHED_INCUMBENT to surface high-intent CRO, lab, and regulatory consulting leads.",
+        "tags": [
+          "Sales & Funding"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "mode": "clinical_trials",
+                  "condition": "oncology",
+                  "statuses": [
+                    "NOT_YET_RECRUITING",
+                    "RECRUITING"
+                  ],
+                  "maxItems": 20,
+                  "flattenForClay": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Normalized dataset rows returned synchronously",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "example": {
+                      "nctId": "NCT06781234",
+                      "briefTitle": "Phase 1/2 Study of Novel Targeted Therapy in Solid Tumors",
+                      "overallStatus": "NOT_YET_RECRUITING",
+                      "phase": "PHASE1, PHASE2",
+                      "leadSponsorName": "HELIX ONCOLOGY THERAPEUTICS INC",
+                      "sponsorClass": "INDUSTRY",
+                      "signal_sponsorTier": "FIRST_TIME_OR_EMERGING",
+                      "signal_preRecruitingCroTrigger": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/acts/metricgrid~shopify-app-store-extractor/run-sync-get-dataset-items": {
+      "post": {
+        "operationId": "run_shopify_app_store_extractor",
+        "summary": "Shopify App Store Listings, Pricing & Reviews",
+        "description": "Extracts clean, structured Shopify App Store records—app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings—at $2.00 per 1,000 apps with a $0 start fee.",
+        "tags": [
+          "Logistics & SaaS"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "example": {
+                  "category": "marketing",
+                  "maxItems": 50
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Normalized dataset rows returned synchronously",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "example": {
+                      "appSlug": "klaviyo-email-marketing",
+                      "appName": "Klaviyo: Email Marketing & SMS",
+                      "developerName": "Klaviyo",
+                      "rating": 4.7,
+                      "reviewsCount": 2480,
+                      "builtForShopify": true,
+                      "hasFreePlan": true,
+                      "startingPriceUsd": 20
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

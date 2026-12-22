@@ -12,9 +12,16 @@
   <meta property="og:title" content="Biotech &amp; MedTech Clinical Trials + FDA 510(k) Radar — Apify Actor &amp; API | MetricGrid" />
   <meta property="og:description" content="Combines pre-recruiting and active clinical trials from ClinicalTrials.gov v2 with OpenFDA device clearances and drug approvals, automatically classifying sponsors as FIRST_TIME_OR_EMERGING vs ESTABLISHED_INCUMBENT to surface high-intent CRO, lab, and regulatory consulting leads." />
   <meta property="og:url" content="https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/" />
+  <meta property="og:image" content="https://metricgrid.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Biotech &amp; MedTech Clinical Trials + FDA 510(k) Radar — Apify Actor &amp; API | MetricGrid" />
   <meta name="twitter:description" content="Combines pre-recruiting and active clinical trials from ClinicalTrials.gov v2 with OpenFDA device clearances and drug approvals, automatically classifying sponsors as FIRST_TIME_OR_EMERGING vs ESTABLISHED_INCUMBENT to surface high-intent CRO, lab, and regulatory consulting leads." />
+  <meta name="twitter:image" content="https://metricgrid.github.io/assets/og-card.png" />
+  <link rel="alternate" type="application/json" href="https://metricgrid.github.io/catalog.json" title="MetricGrid JSON Catalog" />
+  <link rel="alternate" type="application/json" href="https://metricgrid.github.io/openapi.json" title="MetricGrid OpenAPI 3.1 Spec" />
+  <link rel="alternate" type="text/plain" href="https://metricgrid.github.io/llms.txt" title="MetricGrid llms.txt" />
   <link rel="stylesheet" href="../../assets/style.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Biotech & MedTech Clinical Trials + FDA 510(k) Radar","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/","description":"Combines pre-recruiting and active clinical trials from ClinicalTrials.gov v2 with OpenFDA device clearances and drug approvals, automatically classifying sponsors as FIRST_TIME_OR_EMERGING vs ESTABLISHED_INCUMBENT to surface high-intent CRO, lab, and regulatory consulting leads.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.0045","priceCurrency":"USD","description":"$4.50 per 1,000 record-extracted events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"Biotech Trials + FDA Radar","item":"https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the FIRST_TIME_OR_EMERGING sponsor classifier work?","acceptedAnswer":{"@type":"Answer","text":"It cross-checks each industry sponsor against historical trial counts and incumbent pharma patterns so CROs and MedTech vendors can separate emerging biotechs needing outside help from Big Pharma with in-house teams."}},{"@type":"Question","name":"Does it cover both clinical trials and FDA device clearances?","acceptedAnswer":{"@type":"Answer","text":"Yes. It supports ClinicalTrials.gov v2 studies as well as OpenFDA 510(k), PMA, and Drugs@FDA clearances in one normalized schema."}},{"@type":"Question","name":"What is the price per record?","acceptedAnswer":{"@type":"Answer","text":"$0.0045 per record ($4.50 per 1,000) with a $0 start fee and $0 on unchanged records in deltaMode."}}]}]}</script>
 </head>
@@ -35,6 +42,8 @@
       <a class="side-link" href="../../index.html#mcp"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/></svg><span>MCP Server</span></span></a>
       <a class="side-link" href="../../index.html#guides"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Guides</span></span><span class="side-count">5</span></a>
       <a class="side-link" href="../../llms.txt"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>llms.txt</span></span></a>
+      <a class="side-link" href="../../catalog.json"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>catalog.json</span></span></a>
+      <a class="side-link" href="../../openapi.json"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>openapi.json</span></span></a>
     </nav>
   </div>
 
@@ -112,8 +121,37 @@
         <section id="pricing" class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Pay-Per-Event Pricing Tiers</h2>
+              <h2 class="card-title">Pay-Per-Event Pricing &amp; Estimator</h2>
               <p class="card-sub">$0.00 start fee · $0 on unchanged deltaMode rows · automatic Apify volume discounts.</p>
+            </div>
+          </div>
+          <div class="calc-box" data-cost-calc data-fixed-rate="0.0045">
+            <div class="calc-controls calc-2col">
+              <div class="calc-field">
+                <label for="actor-calc-vol">Records per Run</label>
+                <input id="actor-calc-vol" class="calc-input" type="number" min="1" max="1000000" step="100" value="1000" data-calc-volume />
+              </div>
+              <div class="calc-field">
+                <label for="actor-calc-tier">Apify Plan Tier</label>
+                <select id="actor-calc-tier" class="calc-select" data-calc-tier>
+                  <option value="1">Free / Starter (0%)</option>
+                  <option value="0.9">Bronze (−10%)</option>
+                  <option value="0.8">Silver (−20%)</option>
+                  <option value="0.7">Gold (−30%)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-presets">
+              <button type="button" class="preset-btn" data-calc-preset="250">250 rows</button>
+              <button type="button" class="preset-btn active" data-calc-preset="1000">1,000 rows</button>
+              <button type="button" class="preset-btn" data-calc-preset="5000">5,000 rows</button>
+              <button type="button" class="preset-btn" data-calc-preset="25000">25,000 rows</button>
+            </div>
+            <div class="calc-results">
+              <div><div class="calc-stat-lbl">Estimated Run Cost</div><div class="calc-stat-val" data-out-total>$4.50</div></div>
+              <div><div class="calc-stat-lbl">Effective Rate / 1k</div><div class="calc-stat-val" data-out-per1k>$4.50</div></div>
+              <div><div class="calc-stat-lbl">$5 Free Credit Covers</div><div class="calc-stat-val" data-out-free>~1,111 rows</div></div>
+              <div><div class="calc-stat-lbl">Start Fee</div><div class="calc-stat-val">$0.00</div></div>
             </div>
           </div>
           <div class="table-wrap">
@@ -179,24 +217,89 @@
           </div>
         </section>
 
-        <section id="integrate" class="card" data-tab-group>
+        <section id="integrate" class="card" data-tab-group data-playground data-slug="biotech-medtech-clinical-fda-radar" data-mcp-tool="biotech_clinical_fda">
           <div class="card-head">
             <div>
-              <h2 class="card-title">REST API, MCP, Clay &amp; n8n</h2>
-              <p class="card-sub">Copy-paste snippets ready for sync HTTP, MCP agents, or workflow tools.</p>
+              <h2 class="card-title">Interactive Request Builder (REST, Node, Python, MCP, Clay)</h2>
+              <p class="card-sub">Edit the JSON payload below and every code snippet updates in real time.</p>
             </div>
             <div class="seg-tabs">
-              <button class="stab active" type="button" data-tab="curl">REST / cURL</button>
+              <button class="stab active" type="button" data-tab="curl">cURL</button>
+              <button class="stab" type="button" data-tab="node">Node.js</button>
+              <button class="stab" type="button" data-tab="py">Python</button>
               <button class="stab" type="button" data-tab="mcp">MCP</button>
               <button class="stab" type="button" data-tab="clay">Clay &amp; n8n</button>
             </div>
           </div>
+          <div class="playground-bar">
+            <div class="playground-head">
+              <span class="playground-label">Live Input JSON Payload</span>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="playground-status" data-pg-status>Valid JSON · snippets synced</span>
+                <button class="copy-btn" type="button" data-pg-reset>Reset</button>
+              </div>
+            </div>
+            <textarea class="json-editor" data-pg-input spellcheck="false" aria-label="Edit Actor input JSON">{
+  &quot;mode&quot;: &quot;clinical_trials&quot;,
+  &quot;condition&quot;: &quot;oncology&quot;,
+  &quot;statuses&quot;: [
+    &quot;NOT_YET_RECRUITING&quot;,
+    &quot;RECRUITING&quot;
+  ],
+  &quot;maxItems&quot;: 20,
+  &quot;flattenForClay&quot;: true
+}</textarea>
+          </div>
           <div class="tab-panel active" data-panel="curl">
             <div class="code-box" style="margin-top:0;">
-              <div class="code-box-head"><span>Apify Sync Run Endpoint</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
+              <div class="code-box-head"><span>Apify Sync Run Endpoint (cURL)</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
               <pre id="snip-curl">curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~biotech-medtech-clinical-fda-radar/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{&quot;mode&quot;:&quot;clinical_trials&quot;,&quot;condition&quot;:&quot;oncology&quot;,&quot;statuses&quot;:[&quot;NOT_YET_RECRUITING&quot;,&quot;RECRUITING&quot;],&quot;maxItems&quot;:20,&quot;flattenForClay&quot;:true}'</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="node">
+            <div class="code-box" style="margin-top:0;">
+              <div class="code-box-head"><span>Node.js 18+ (fetch)</span><button class="copy-btn" type="button" data-copy-target="snip-node">Copy</button></div>
+              <pre id="snip-node">const res = await fetch(
+  `https://api.apify.com/v2/acts/metricgrid~biotech-medtech-clinical-fda-radar/run-sync-get-dataset-items?token=${process.env.APIFY_TOKEN}`,
+  {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      &quot;mode&quot;: &quot;clinical_trials&quot;,
+      &quot;condition&quot;: &quot;oncology&quot;,
+      &quot;statuses&quot;: [
+        &quot;NOT_YET_RECRUITING&quot;,
+        &quot;RECRUITING&quot;
+      ],
+      &quot;maxItems&quot;: 20,
+      &quot;flattenForClay&quot;: true
+    }),
+  }
+);
+const rows = await res.json();
+console.log(rows);</pre>
+            </div>
+          </div>
+          <div class="tab-panel" data-panel="py">
+            <div class="code-box" style="margin-top:0;">
+              <div class="code-box-head"><span>Python (requests)</span><button class="copy-btn" type="button" data-copy-target="snip-py">Copy</button></div>
+              <pre id="snip-py">import os, requests
+
+url = f&quot;https://api.apify.com/v2/acts/metricgrid~biotech-medtech-clinical-fda-radar/run-sync-get-dataset-items?token={os.environ['APIFY_TOKEN']}&quot;
+payload = {
+  &quot;mode&quot;: &quot;clinical_trials&quot;,
+  &quot;condition&quot;: &quot;oncology&quot;,
+  &quot;statuses&quot;: [
+    &quot;NOT_YET_RECRUITING&quot;,
+    &quot;RECRUITING&quot;
+  ],
+  &quot;maxItems&quot;: 20,
+  &quot;flattenForClay&quot;: True
+}
+rows = requests.post(url, json=payload, timeout=120).json()
+print(rows)</pre>
             </div>
           </div>
           <div class="tab-panel" data-panel="mcp">

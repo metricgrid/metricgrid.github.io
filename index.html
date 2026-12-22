@@ -12,9 +12,16 @@
   <meta property="og:title" content="MetricGrid — Public-Record B2B Data Apify Actors &amp; MCP Server" />
   <meta property="og:description" content="Production Pay-Per-Event Apify Actors and an open-source MCP server returning normalized B2B intelligence from US, UK, and EU government registries with $0 start fee and zero API keys." />
   <meta property="og:url" content="https://metricgrid.github.io/" />
+  <meta property="og:image" content="https://metricgrid.github.io/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="MetricGrid — Public-Record B2B Data Apify Actors &amp; MCP Server" />
   <meta name="twitter:description" content="Production Pay-Per-Event Apify Actors and an open-source MCP server returning normalized B2B intelligence from US, UK, and EU government registries with $0 start fee and zero API keys." />
+  <meta name="twitter:image" content="https://metricgrid.github.io/assets/og-card.png" />
+  <link rel="alternate" type="application/json" href="https://metricgrid.github.io/catalog.json" title="MetricGrid JSON Catalog" />
+  <link rel="alternate" type="application/json" href="https://metricgrid.github.io/openapi.json" title="MetricGrid OpenAPI 3.1 Spec" />
+  <link rel="alternate" type="text/plain" href="https://metricgrid.github.io/llms.txt" title="MetricGrid llms.txt" />
   <link rel="stylesheet" href="assets/style.css" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io","sameAs":["https://apify.com/metricgrid","https://github.com/metricgrid","https://www.npmjs.com/package/@metricgrid/mcp-server"],"description":"Production Pay-Per-Event Apify Actors and an open-source MCP server returning normalized B2B intelligence from US, UK, and EU government registries with $0 start fee and zero API keys."},{"@type":"ItemList","name":"MetricGrid Apify Actor Catalog","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"name":"FMCSA US DOT + 2026 MOTUS Insurance","url":"https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/"},{"@type":"ListItem","position":2,"name":"SEC Form D Startups & Net-New Raises","url":"https://metricgrid.github.io/actors/sec-form-d-funding-extractor/"},{"@type":"ListItem","position":3,"name":"SAM.gov Contracts + USAspending Incumbents","url":"https://metricgrid.github.io/actors/sam-gov-contracts-extractor/"},{"@type":"ListItem","position":4,"name":"EU TED & UK Public Tenders + Buyer Contacts","url":"https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/"},{"@type":"ListItem","position":5,"name":"UK Companies House + London Gazette KYB","url":"https://metricgrid.github.io/actors/uk-companies-house-extractor/"},{"@type":"ListItem","position":6,"name":"EU & Global KYB, VAT & Sanctions Verifier","url":"https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/"},{"@type":"ListItem","position":7,"name":"US Nonprofits (IRS 990) & Grants.gov Radar","url":"https://metricgrid.github.io/actors/us-nonprofit-990-grants-extractor/"},{"@type":"ListItem","position":8,"name":"SEC Form 8-K C-Suite, Cyber & M&A Radar","url":"https://metricgrid.github.io/actors/sec-8k-material-events-radar/"},{"@type":"ListItem","position":9,"name":"Biotech & MedTech Clinical Trials + FDA 510(k) Radar","url":"https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/"},{"@type":"ListItem","position":10,"name":"Shopify App Store Listings, Pricing & Reviews","url":"https://metricgrid.github.io/actors/shopify-app-store-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do MetricGrid Actors require government or registry API keys?","acceptedAnswer":{"@type":"Answer","text":"No. Every MetricGrid Actor queries official public endpoints directly or normalizes open bulk/REST feeds with zero user API keys required."}},{"@type":"Question","name":"How does Pay-Per-Event pricing work?","acceptedAnswer":{"@type":"Answer","text":"Every Actor has a $0.00 start fee and charges only per extracted or verified record. Apify automatically applies Bronze (−10%), Silver (−20%), and Gold (−30%) discounts. Unchanged deltaMode rows cost $0."}},{"@type":"Question","name":"How can AI agents call MetricGrid Actors?","acceptedAnswer":{"@type":"Answer","text":"Install @metricgrid/mcp-server from npm (npx -y @metricgrid/mcp-server) in Claude Desktop, Cursor, or any MCP client, or discover endpoints via llms.txt and llms-full.txt."}},{"@type":"Question","name":"Can I use MetricGrid inside Clay, n8n, or Make?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every Actor exposes Apify’s synchronous HTTP endpoint (/run-sync-get-dataset-items) and single-record lookup parameters so Clay HTTP enrichments and n8n workflows return clean JSON in one step."}}]}]}</script>
 </head>
@@ -35,6 +42,8 @@
       <a class="side-link" href="index.html#mcp"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/></svg><span>MCP Server</span></span></a>
       <a class="side-link" href="index.html#guides"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Guides</span></span><span class="side-count">5</span></a>
       <a class="side-link" href="llms.txt"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>llms.txt</span></span></a>
+      <a class="side-link" href="catalog.json"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>catalog.json</span></span></a>
+      <a class="side-link" href="openapi.json"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>openapi.json</span></span></a>
     </nav>
   </div>
 
@@ -264,8 +273,43 @@
       <section id="pricing" class="card">
         <div class="card-head">
           <div>
-            <h2 class="card-title">Pay-Per-Event Pricing Schedule</h2>
+            <h2 class="card-title">Pay-Per-Event Pricing &amp; Cost Estimator</h2>
             <p class="card-sub">Zero monthly subscription and $0.00 start fee. Apify applies Bronze (−10%), Silver (−20%), and Gold (−30%) discounts automatically.</p>
+          </div>
+        </div>
+        <div class="calc-box" data-cost-calc>
+          <div class="calc-controls">
+            <div class="calc-field">
+              <label for="calc-actor">Actor</label>
+              <select id="calc-actor" class="calc-select" data-calc-actor>
+                <option value="0.003">FMCSA US DOT + MOTUS ($3.00/1k)</option><option value="0.003">SEC Form D Startups ($3.00/1k)</option><option value="0.0025">SAM.gov + USAspending ($2.50/1k)</option><option value="0.004">EU TED &amp; UK Tenders ($4.00/1k)</option><option value="0.0025">UK Companies House + Gazette ($2.50/1k)</option><option value="0.02">EU &amp; Global KYB + Sanctions ($20.00/1k)</option><option value="0.003">US Nonprofits 990 + Grants ($3.00/1k)</option><option value="0.004">SEC 8-K Material Events ($4.00/1k)</option><option value="0.0045">Biotech Trials + FDA Radar ($4.50/1k)</option><option value="0.002">Shopify App Store ($2.00/1k)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-vol">Records per Run</label>
+              <input id="calc-vol" class="calc-input" type="number" min="1" max="1000000" step="100" value="1000" data-calc-volume />
+            </div>
+            <div class="calc-field">
+              <label for="calc-tier">Apify Plan Tier</label>
+              <select id="calc-tier" class="calc-select" data-calc-tier>
+                <option value="1">Free / Starter (0%)</option>
+                <option value="0.9">Bronze (−10%)</option>
+                <option value="0.8">Silver (−20%)</option>
+                <option value="0.7">Gold (−30%)</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-presets">
+            <button type="button" class="preset-btn" data-calc-preset="500">500 rows</button>
+            <button type="button" class="preset-btn active" data-calc-preset="1000">1,000 rows</button>
+            <button type="button" class="preset-btn" data-calc-preset="5000">5,000 rows</button>
+            <button type="button" class="preset-btn" data-calc-preset="25000">25,000 rows</button>
+          </div>
+          <div class="calc-results">
+            <div><div class="calc-stat-lbl">Estimated Run Cost</div><div class="calc-stat-val" data-out-total>$0.00</div></div>
+            <div><div class="calc-stat-lbl">Effective Rate / 1k</div><div class="calc-stat-val" data-out-per1k>$0.00</div></div>
+            <div><div class="calc-stat-lbl">$5 Free Credit Covers</div><div class="calc-stat-val" data-out-free>—</div></div>
+            <div><div class="calc-stat-lbl">Start Fee &amp; Delta Unchanged</div><div class="calc-stat-val">$0.00</div></div>
           </div>
         </div>
         <div class="table-wrap">
