@@ -1,8 +1,9 @@
 # MetricGrid — Catalog & Technical Guides
 
-**Live site:** [https://metricgrid.github.io](https://metricgrid.github.io/)
+[![Open Live Website — metricgrid.github.io](https://img.shields.io/badge/Open_Live_Website-metricgrid.github.io-0f766e?style=for-the-badge&logo=googlechrome&logoColor=white)](https://metricgrid.github.io/)
+[![View Actors on Apify](https://img.shields.io/badge/View_Actors_on_Apify-Pay--Per--Event-111827?style=for-the-badge)](https://apify.com/metricgrid)
 
-This repository hosts the GitHub Pages site for **MetricGrid** — Pay-Per-Event B2B public-record Apify Actors, technical guides, and agent-readable references (`llms.txt` and `llms-full.txt`).
+> **Looking for the website?** Click **Open Live Website** above to launch **[https://metricgrid.github.io](https://metricgrid.github.io/)** — this repository holds the source files served by GitHub Pages.
 
 ## Quick Links
 
