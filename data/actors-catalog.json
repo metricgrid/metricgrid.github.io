@@ -21,14 +21,22 @@
       "apifyUrl": "https://apify.com/metricgrid/fmcsa-dot-carrier-extractor",
       "mcpTool": "fmcsa_carriers",
       "pricePerRecord": 0.003,
-      "pricePer1k": "$3.00",
+      "pricePer1k": 1.9,
       "ppeEvent": "record-extracted",
       "singleRowKey": "dotNumber",
       "apiKeyRequired": "None (0 government API keys)",
-      "sources": ["FMCSA Motor Carrier Census", "DOT Socrata 2026 MOTUS Insurance", "FMCSA Authority & Out-of-Service Orders"],
+      "sources": [
+        "FMCSA Motor Carrier Census",
+        "DOT Socrata 2026 MOTUS Insurance",
+        "FMCSA Authority & Out-of-Service Orders"
+      ],
       "tagline": "US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.",
       "summary": "Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals.",
-      "idealBuyers": ["Commercial trucking insurance brokers", "Freight brokerages & 3PL carrier onboarding", "Fleet software & fuel-card sales teams"],
+      "idealBuyers": [
+        "Commercial trucking insurance brokers",
+        "Freight brokerages & 3PL carrier onboarding",
+        "Fleet software & fuel-card sales teams"
+      ],
       "relatedGuide": {
         "href": "guides/fmcsa-motus-migration-2026.html",
         "title": "2026 FMCSA MOTUS Migration Guide"
@@ -67,7 +75,8 @@
           "q": "Can I enrich a single USDOT number from Clay.com?",
           "a": "Yes. Pass dotNumber with flattenForClay: true to receive flat top-level columns for insurance renewal window, authority status, and fleet size without writing nested JSON formulas."
         }
-      ]
+      ],
+      "pricePerRow": 0.0019
     },
     {
       "slug": "sec-form-d-funding-extractor",
@@ -89,10 +98,17 @@
       "ppeEvent": "record-extracted",
       "singleRowKey": "cik",
       "apiKeyRequired": "None (direct SEC EDGAR XML)",
-      "sources": ["SEC EDGAR Form D & Form D/A XML", "Historical Form D Amendment Diffs"],
+      "sources": [
+        "SEC EDGAR Form D & Form D/A XML",
+        "Historical Form D Amendment Diffs"
+      ],
       "tagline": "Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.",
       "summary": "Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.",
-      "idealBuyers": ["B2B SaaS outbound & RevOps teams", "VC & angel deal-sourcing analysts", "Recruiting agencies targeting newly funded startups"],
+      "idealBuyers": [
+        "B2B SaaS outbound & RevOps teams",
+        "VC & angel deal-sourcing analysts",
+        "Recruiting agencies targeting newly funded startups"
+      ],
       "relatedGuide": {
         "href": "guides/sec-form-d-startup-filtering.html",
         "title": "Filtering SEC Form D Filings for Operating Startups"
@@ -153,10 +169,17 @@
       "ppeEvent": "record-extracted",
       "singleRowKey": "solicitationNumber",
       "apiKeyRequired": "None (0 SAM.gov API keys required)",
-      "sources": ["SAM.gov Contract Opportunities", "USAspending.gov Historical Award API"],
+      "sources": [
+        "SAM.gov Contract Opportunities",
+        "USAspending.gov Historical Award API"
+      ],
       "tagline": "Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.",
       "summary": "Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency.",
-      "idealBuyers": ["GovCon business development & capture teams", "Federal IT & staffing contractors", "Defense & aerospace proposal teams"],
+      "idealBuyers": [
+        "GovCon business development & capture teams",
+        "Federal IT & staffing contractors",
+        "Defense & aerospace proposal teams"
+      ],
       "relatedGuide": {
         "href": "guides/sam-gov-usaspending-incumbents.html",
         "title": "Matching SAM.gov RFPs to USAspending Incumbents"
@@ -211,20 +234,30 @@
       "apifyUrl": "https://apify.com/metricgrid/eu-uk-public-tenders-extractor",
       "mcpTool": "eu_uk_tenders",
       "pricePerRecord": 0.004,
-      "pricePer1k": "$4.00",
+      "pricePer1k": 2.5,
       "ppeEvent": "result-item",
       "singleRowKey": "noticeId",
       "apiKeyRequired": "None (TED Search v3 + UK FTS OCDS)",
-      "sources": ["EU Tenders Electronic Daily (TED API v3)", "UK Find a Tender Service (OCDS)"],
+      "sources": [
+        "EU Tenders Electronic Daily (TED API v3)",
+        "UK Find a Tender Service (OCDS)"
+      ],
       "tagline": "Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values.",
       "summary": "Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.",
-      "idealBuyers": ["European & UK B2G sales teams", "Bid intelligence & tender alert SaaS platforms", "Engineering, medical, and IT consultancies"],
+      "idealBuyers": [
+        "European & UK B2G sales teams",
+        "Bid intelligence & tender alert SaaS platforms",
+        "Engineering, medical, and IT consultancies"
+      ],
       "relatedGuide": {
         "href": "guides/clay-single-row-enrichment.html",
         "title": "Clay.com Single-Row Enrichment Recipes"
       },
       "sampleInput": {
-        "sources": ["EU_TED", "UK_FTS"],
+        "sources": [
+          "EU_TED",
+          "UK_FTS"
+        ],
         "cpvPrefix": "72",
         "maxItems": 25,
         "flattenForClay": true
@@ -254,7 +287,8 @@
           "q": "How much does it cost?",
           "a": "$0.004 per notice ($4.00 per 1,000) with a $0 start fee, automatic 10/20/30% Apify tier discounts, and $0 on unchanged notices in deltaMode."
         }
-      ]
+      ],
+      "pricePerRow": 0.0025
     },
     {
       "slug": "uk-companies-house-extractor",
@@ -276,16 +310,26 @@
       "ppeEvent": "result-item",
       "singleRowKey": "companyNumber",
       "apiKeyRequired": "None (0 Companies House keys required)",
-      "sources": ["UK Companies House Public Registry", "The London Gazette Insolvency Notices"],
+      "sources": [
+        "UK Companies House Public Registry",
+        "The London Gazette Insolvency Notices"
+      ],
       "tagline": "UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0–100 counterparty health score.",
       "summary": "Extracts UK Companies House company profiles, SIC codes, directors, and overdue-accounts flags, then checks The London Gazette for winding-up petitions and insolvency notices to compute a deterministic 0–100 KYB health score.",
-      "idealBuyers": ["UK B2B fintech & credit underwriting teams", "KYB & supplier onboarding workflows", "UK commercial sales & insolvency researchers"],
+      "idealBuyers": [
+        "UK B2B fintech & credit underwriting teams",
+        "KYB & supplier onboarding workflows",
+        "UK commercial sales & insolvency researchers"
+      ],
       "relatedGuide": {
         "href": "guides/uk-companies-house-gazette-kyb.html",
         "title": "UK Companies House + London Gazette KYB Scoring"
       },
       "sampleInput": {
-        "companyNumbers": ["00000006", "00445790"],
+        "companyNumbers": [
+          "00000006",
+          "00445790"
+        ],
         "includeGazetteInsolvency": true,
         "flattenForClay": true
       },
@@ -294,7 +338,9 @@
         "companyName": "TESCO PLC",
         "companyStatus": "active",
         "incorporationDate": "1947-11-27",
-        "sicCodes": ["47110"],
+        "sicCodes": [
+          "47110"
+        ],
         "accountsOverdue": false,
         "gazetteInsolvencyNoticesCount": 0,
         "signal_healthScore": 98,
@@ -335,13 +381,29 @@
       "ppeEvent": "company-verified",
       "singleRowKey": "queries",
       "apiKeyRequired": "None (6 free official registries + sanctions)",
-      "sources": ["EU VIES VAT REST", "GLEIF LEI API", "France SIRENE", "Norway Brreg", "Finland PRH YTJ v3", "OFAC SDN & EU Consolidated Sanctions"],
+      "sources": [
+        "EU VIES VAT REST",
+        "GLEIF LEI API",
+        "France SIRENE",
+        "Norway Brreg",
+        "Finland PRH YTJ v3",
+        "OFAC SDN & EU Consolidated Sanctions"
+      ],
       "tagline": "One-call European & global KYB verification returning a deterministic PASS / REVIEW / FAIL verdict with audit proof and VIES downtime protection.",
       "summary": "Accepts messy EU VAT IDs, LEIs, registry numbers, or company names, routes each query across official national registries + GLEIF + EU VIES + OFAC/EU sanctions with fuzzy accent/suffix matching, and outputs an audit-ready PASS / REVIEW / FAIL verdict.",
-      "idealBuyers": ["EU fintechs, payment processors & marketplace onboarding", "B2B SaaS invoicing & VAT compliance teams", "Procurement & vendor due-diligence workflows"],
+      "idealBuyers": [
+        "EU fintechs, payment processors & marketplace onboarding",
+        "B2B SaaS invoicing & VAT compliance teams",
+        "Procurement & vendor due-diligence workflows"
+      ],
       "relatedGuide": null,
       "sampleInput": {
-        "queries": ["FR40303265045", "NO:923609016", "FI:0112038-9", "529900S21EQ1BO4ESM68"],
+        "queries": [
+          "FR40303265045",
+          "NO:923609016",
+          "FI:0112038-9",
+          "529900S21EQ1BO4ESM68"
+        ],
         "flattenForClay": true
       },
       "sampleOutput": {
@@ -390,14 +452,23 @@
       "ppeEvent": "record-extracted",
       "singleRowKey": "eins",
       "apiKeyRequired": "None (ProPublica 990 + Grants.gov)",
-      "sources": ["ProPublica IRS Form 990 Multi-Year Filings", "Grants.gov Search2 & Opportunity Detail API"],
+      "sources": [
+        "ProPublica IRS Form 990 Multi-Year Filings",
+        "Grants.gov Search2 & Opportunity Detail API"
+      ],
       "tagline": "Three-mode US nonprofit financial intelligence and federal grant monitor with 3-year revenue CAGR, funding tiers, and EIN-to-grant matching.",
       "summary": "Supports nonprofit prospecting (IRS 990 multi-year revenue, assets, 3-yr CAGR, NTEE codes), live federal grant monitoring (Grants.gov ceilings, deadlines, contact emails), and EIN-to-grant matching in a single Clay-ready schema.",
-      "idealBuyers": ["Grant writers & nonprofit fundraising consultants", "B2B vendors selling to hospitals, universities & foundations", "Philanthropic research & civic-tech teams"],
+      "idealBuyers": [
+        "Grant writers & nonprofit fundraising consultants",
+        "B2B vendors selling to hospitals, universities & foundations",
+        "Philanthropic research & civic-tech teams"
+      ],
       "relatedGuide": null,
       "sampleInput": {
         "mode": "ein_grant_match",
-        "eins": ["53-0196605"],
+        "eins": [
+          "53-0196605"
+        ],
         "flattenForClay": true
       },
       "sampleOutput": {
@@ -445,13 +516,23 @@
       "ppeEvent": "filing-extracted",
       "singleRowKey": "tickers",
       "apiKeyRequired": "None (direct SEC EDGAR EFTS + Primary Docs)",
-      "sources": ["SEC EDGAR Form 8-K Index", "Primary 8-K HTML Filing Body Parser"],
+      "sources": [
+        "SEC EDGAR Form 8-K Index",
+        "Primary 8-K HTML Filing Body Parser"
+      ],
       "tagline": "Real-time SEC Form 8-K event radar parsing full filing text for Item 5.02 executive changes, Item 1.05 cyber incidents, and M&A triggers.",
       "summary": "Goes beyond SEC header metadata by fetching and parsing the actual 8-K primary document body to extract departing/incoming C-Suite names and titles (Item 5.02), material cybersecurity breach disclosures (Item 1.05), M&A deals (Item 1.01/2.01), and idempotent eventIds for webhooks.",
-      "idealBuyers": ["Enterprise B2B sales & RevOps teams (new-exec triggers)", "Cybersecurity & incident-response vendors", "Event-driven equities & legal analysts"],
+      "idealBuyers": [
+        "Enterprise B2B sales & RevOps teams (new-exec triggers)",
+        "Cybersecurity & incident-response vendors",
+        "Event-driven equities & legal analysts"
+      ],
       "relatedGuide": null,
       "sampleInput": {
-        "items": ["5.02", "1.05"],
+        "items": [
+          "5.02",
+          "1.05"
+        ],
         "daysBack": 3,
         "maxItems": 20,
         "deltaMode": "new_only",
@@ -462,7 +543,9 @@
         "ticker": "ACME",
         "companyName": "ACME TECHNOLOGIES INC",
         "filingDate": "2026-12-21",
-        "itemCodes": ["5.02"],
+        "itemCodes": [
+          "5.02"
+        ],
         "eventCategory": "EXECUTIVE_CHANGE",
         "executiveAction": "APPOINTMENT",
         "executiveRole": "Chief Information Security Officer",
@@ -503,15 +586,26 @@
       "ppeEvent": "record-extracted",
       "singleRowKey": "nctIds",
       "apiKeyRequired": "None (ClinicalTrials.gov v2 + OpenFDA)",
-      "sources": ["ClinicalTrials.gov API v2", "OpenFDA 510(k) & PMA Device Clearances", "OpenFDA Drugs@FDA"],
+      "sources": [
+        "ClinicalTrials.gov API v2",
+        "OpenFDA 510(k) & PMA Device Clearances",
+        "OpenFDA Drugs@FDA"
+      ],
       "tagline": "ClinicalTrials.gov v2 studies joined with OpenFDA 510(k)/PMA/Drugs@FDA approvals and a FIRST_TIME_OR_EMERGING sponsor classifier.",
       "summary": "Combines pre-recruiting and active clinical trials from ClinicalTrials.gov v2 with OpenFDA device clearances and drug approvals, automatically classifying sponsors as FIRST_TIME_OR_EMERGING vs ESTABLISHED_INCUMBENT to surface high-intent CRO, lab, and regulatory consulting leads.",
-      "idealBuyers": ["Contract Research Organizations (CROs) & trial-recruitment vendors", "MedTech regulatory & QA consultants", "Life-sciences lab supply & eClinical SaaS sales teams"],
+      "idealBuyers": [
+        "Contract Research Organizations (CROs) & trial-recruitment vendors",
+        "MedTech regulatory & QA consultants",
+        "Life-sciences lab supply & eClinical SaaS sales teams"
+      ],
       "relatedGuide": null,
       "sampleInput": {
         "mode": "clinical_trials",
         "condition": "oncology",
-        "statuses": ["NOT_YET_RECRUITING", "RECRUITING"],
+        "statuses": [
+          "NOT_YET_RECRUITING",
+          "RECRUITING"
+        ],
         "maxItems": 20,
         "flattenForClay": true
       },
@@ -560,10 +654,16 @@
       "ppeEvent": "result-item",
       "singleRowKey": "appUrl",
       "apiKeyRequired": "None",
-      "sources": ["Shopify App Store Category & App Pages"],
+      "sources": [
+        "Shopify App Store Category & App Pages"
+      ],
       "tagline": "Structured Shopify App Store listings with developer details, pricing tiers, review counts, star ratings, and Built for Shopify badges.",
       "summary": "Extracts clean, structured Shopify App Store records—app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings—at $2.00 per 1,000 apps with a $0 start fee.",
-      "idealBuyers": ["Shopify app developers & competitive intelligence teams", "Ecommerce agencies & SaaS M&A scouts", "Micro-PE buyers tracking Shopify ecosystem traction"],
+      "idealBuyers": [
+        "Shopify app developers & competitive intelligence teams",
+        "Ecommerce agencies & SaaS M&A scouts",
+        "Micro-PE buyers tracking Shopify ecosystem traction"
+      ],
       "relatedGuide": null,
       "sampleInput": {
         "category": "marketing",
