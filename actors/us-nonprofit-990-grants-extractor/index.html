@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>US Nonprofits (IRS 990) &amp; Grants.gov Radar — MetricGrid Apify Actor ($3.00/1k)</title>
+  <meta name="description" content="Three-mode US nonprofit financial intelligence and federal grant monitor with 3-year revenue CAGR, funding tiers, and EIN-to-grant matching. Pay-Per-Event at $3.00/1k with $0 start fee and zero government API keys." />
+  <link rel="canonical" href="https://metricgrid.github.io/actors/us-nonprofit-990-grants-extractor/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="US Nonprofits (IRS 990) &amp; Grants.gov Radar — MetricGrid" />
+  <meta property="og:description" content="Three-mode US nonprofit financial intelligence and federal grant monitor with 3-year revenue CAGR, funding tiers, and EIN-to-grant matching." />
+  <meta property="og:url" content="https://metricgrid.github.io/actors/us-nonprofit-990-grants-extractor/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"US Nonprofits (IRS 990) & Grants.gov Radar","item":"https://metricgrid.github.io/actors/us-nonprofit-990-grants-extractor/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MetricGrid US Nonprofits (IRS 990) & Grants.gov Radar","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud / Apify Platform / MCP","softwareVersion":"0.1","url":"https://metricgrid.github.io/actors/us-nonprofit-990-grants-extractor/","description":"Supports nonprofit prospecting (IRS 990 multi-year revenue, assets, 3-yr CAGR, NTEE codes), live federal grant monitoring (Grants.gov ceilings, deadlines, contact emails), and EIN-to-grant matching in a single Clay-ready schema.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD","description":"$3.00 per 1,000 records (record-extracted), $0 start fee, $0 on unchanged deltaMode rows."}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the three operating modes?","acceptedAnswer":{"@type":"Answer","text":"nonprofit_prospecting searches IRS 990 organizations by keyword/state/revenue; grants_monitor tracks live open Grants.gov opportunities with urgency tiers; ein_grant_match enriches specific EINs with multi-year 990 financials and matched active federal grants."}},{"@type":"Question","name":"How does it handle messy EIN formats and multi-year 990 filings?","acceptedAnswer":{"@type":"Answer","text":"EINs are automatically zero-padded and normalized to XX-XXXXXXX, and filings are deduplicated by tax year in descending order to compute accurate 3-year revenue CAGR."}},{"@type":"Question","name":"What does it cost per record?","acceptedAnswer":{"@type":"Answer","text":"$0.003 per record ($3.00 per 1,000) with a $0 start fee and $0 on unchanged rows in deltaMode."}}]}]</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../../index.html">Metric<span>Grid</span></a>
+      <nav>
+        <a href="../../index.html#catalog">Actors (10)</a>
+        <a href="../../index.html#pricing">Pricing</a>
+        <a href="../../index.html#mcp">MCP &amp; Skills</a>
+        <a href="../../index.html#guides">Guides</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="breadcrumb"><a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / US Nonprofits 990 + Grants</div>
+    <h1>US Nonprofits (IRS 990) &amp; Grants.gov Radar</h1>
+    <p class="lead">Three-mode US nonprofit financial intelligence and federal grant monitor with 3-year revenue CAGR, funding tiers, and EIN-to-grant matching.</p>
+    <div class="badge-row">
+      <span class="badge badge-soon">Verified Locally (8/8 tests) · Launches Jan 22</span>
+      <span class="badge">metricgrid/us-nonprofit-990-grants-extractor</span>
+      <span class="badge">$3.00 / 1k · $0 start fee</span>
+      <span class="badge">Procurement &amp; Grants</span>
+    </div>
+
+    <div class="cta-row">
+      <span class="btn">Launching Jan 22, 2027 on Apify Store</span>
+      <a class="btn" href="#integrations">API, MCP &amp; Clay Snippets</a>
+      <a class="btn" href="#schema">Input Schema (17 fields)</a>
+      
+    </div>
+
+    <section class="aeo-box" aria-label="Quick technical summary">
+      <strong>Direct Technical Summary</strong>
+      <p style="margin:6px 0 0;">Supports nonprofit prospecting (IRS 990 multi-year revenue, assets, 3-yr CAGR, NTEE codes), live federal grant monitoring (Grants.gov ceilings, deadlines, contact emails), and EIN-to-grant matching in a single Clay-ready schema.</p>
+      <div class="aeo-grid">
+        <div class="aeo-kv"><strong>Official Data Sources</strong>ProPublica IRS Form 990 Multi-Year Filings · Grants.gov Search2 &amp; Opportunity Detail API</div>
+        <div class="aeo-kv"><strong>Base Pricing</strong>$0.003/record ($3.00/1k) · $0 start fee</div>
+        <div class="aeo-kv"><strong>API Keys Needed</strong>None (ProPublica 990 + Grants.gov)</div>
+        <div class="aeo-kv"><strong>Single-Row Lookup Key</strong><code>eins</code></div>
+        <div class="aeo-kv"><strong>Billing Event &amp; Delta</strong><code>record-extracted</code> · $0 on unchanged rows</div>
+        <div class="aeo-kv"><strong>Verification Status</strong>Live-verified across all 3 modes (ProPublica IRS 990 + Grants.gov Search2/Detail).</div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Pay-Per-Event Pricing</h2>
+      <p>Billed directly through Apify with a <strong>$0 start fee</strong>, automatic Apify Store tier discounts, and <strong>$0 charge on unchanged records</strong> when using <code>deltaMode</code>. Apify's $5/month free credit covers approximately <strong>1,666 records</strong> on this Actor.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PPE Event</th>
+              <th>Free / Starter</th>
+              <th>Bronze (-10%)</th>
+              <th>Silver (-20%)</th>
+              <th>Gold (-30%)</th>
+              <th>Start Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>record-extracted</code></td>
+              <td><strong>$0.003</strong> ($3.00/1k)</td>
+              <td>$0.0027 ($2.70/1k)</td>
+              <td>$0.0024 ($2.40/1k)</td>
+              <td>$0.0021 ($2.10/1k)</td>
+              <td>$0.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="examples">
+      <h2>Sample Input &amp; Output JSON</h2>
+      <p>Example request payload (with <code>flattenForClay: true</code> where supported so nested signals hoist to flat top-level columns):</p>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
+  &quot;mode&quot;: &quot;ein_grant_match&quot;,
+  &quot;eins&quot;: [
+    &quot;53-0196605&quot;
+  ],
+  &quot;flattenForClay&quot;: true
+}</code></pre></div>
+      <p>Representative structured output record:</p>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
+  &quot;ein&quot;: &quot;53-0196605&quot;,
+  &quot;organizationName&quot;: &quot;AMERICAN NATIONAL RED CROSS&quot;,
+  &quot;latestRevenueUsd&quot;: 3800000000,
+  &quot;revenueTier&quot;: &quot;ENTERPRISE_50M_PLUS&quot;,
+  &quot;revenue3YrCagrPct&quot;: 5.42,
+  &quot;matchedGrantsCount&quot;: 5,
+  &quot;topMatchedGrantTitle&quot;: &quot;Public Health Crisis Response Cooperative Agreement&quot;,
+  &quot;topMatchedGrantCloseDate&quot;: &quot;2027-02-15&quot;
+}</code></pre></div>
+    </section>
+
+    <section id="schema">
+      <h2>Auto-Synced Input Parameters</h2>
+      <p>Generated directly from <code>metricgrid/us-nonprofit-990-grants-extractor</code>'s <code>.actor/input_schema.json</code> (v0.1).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+        <td><code>mode</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;nonprofit_prospecting&quot;</code></td>
+        <td>'nonprofit_prospecting' searches IRS 990 nonprofits with financial filters; 'grants_monitor' searches live Grants.gov calls; 'ein_grant_match' profiles one or more EINs and attaches matching open Grants.gov opportunities. Options: <code>nonprofit_prospecting</code>, <code>grants_monitor</code>, <code>ein_grant_match</code>.</td>
+      </tr>
+<tr>
+        <td><code>query</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>Keyword for nonprofit name/mission or grant title/topic (e.g. 'community health', 'cybersecurity education').</td>
+      </tr>
+<tr>
+        <td><code>eins</code></td>
+        <td><code>array</code></td>
+        <td>—</td>
+        <td>Optional list of 9-digit US EINs (with or without hyphen, e.g. '53-0196605').</td>
+      </tr>
+<tr>
+        <td><code>state</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;&quot;</code></td>
+        <td>Filter nonprofits by 2-letter US state code (e.g. CA, NY, TX).</td>
+      </tr>
+<tr>
+        <td><code>nteeMajorGroup</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;&quot;</code></td>
+        <td>Optional ProPublica NTEE major group: 1=Arts, 2=Education, 3=Environment, 4=Health, 5=Human Services, 6=International, 7=Public Benefit, 8=Religion, 9=Mutual Benefit, 10=Unknown.</td>
+      </tr>
+<tr>
+        <td><code>minAnnualRevenueUsd</code></td>
+        <td><code>integer</code></td>
+        <td>—</td>
+        <td>Keep only nonprofits whose latest IRS Form 990 total revenue is at least this amount (e.g. 1000000 for $1M+ budget).</td>
+      </tr>
+<tr>
+        <td><code>minNetAssetsUsd</code></td>
+        <td><code>integer</code></td>
+        <td>—</td>
+        <td>Keep only nonprofits whose latest IRS Form 990 end-of-year net assets are at least this amount.</td>
+      </tr>
+<tr>
+        <td><code>grantStatuses</code></td>
+        <td><code>array</code></td>
+        <td><code>[&quot;posted&quot;]</code></td>
+        <td>Statuses to include in grants_monitor / ein_grant_match: 'posted', 'forecasted'.</td>
+      </tr>
+<tr>
+        <td><code>grantAgencyCode</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;&quot;</code></td>
+        <td>Optional Grants.gov agency code (e.g. 'HHS', 'NSF', 'DOE', 'ED').</td>
+      </tr>
+<tr>
+        <td><code>minAwardCeilingUsd</code></td>
+        <td><code>integer</code></td>
+        <td>—</td>
+        <td>Keep only grants with awardCeiling &gt;= this amount.</td>
+      </tr>
+<tr>
+        <td><code>maxDaysUntilClose</code></td>
+        <td><code>integer</code></td>
+        <td>—</td>
+        <td>Optional urgency filter (e.g. 30 keeps grants closing within 30 days).</td>
+      </tr>
+<tr>
+        <td><code>includeGrantDetails</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Fetch award ceiling/floor, applicant eligibility types, and agency contact emails via Grants.gov fetchOpportunity API. Defaults to true.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td><code>integer</code></td>
+        <td><code>50</code></td>
+        <td>Hard cap on saved records (1 to 500). Default 50.</td>
+      </tr>
+<tr>
+        <td><code>deltaMode</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;off&quot;</code></td>
+        <td>Track newly posted grants or newly filed 990 years. Unchanged rows are skipped and cost $0. Options: <code>off</code>, <code>new_only</code>, <code>new_and_changed</code>.</td>
+      </tr>
+<tr>
+        <td><code>stateStoreName</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;&quot;</code></td>
+        <td>Optional Named KV Store. Defaults to metricgrid-delta-us-nonprofit-990-grants-extractor.</td>
+      </tr>
+<tr>
+        <td><code>webhookUrl</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;&quot;</code></td>
+        <td>Optional HTTPS endpoint receiving JSON POST only on new or changed records.</td>
+      </tr>
+<tr>
+        <td><code>flattenForClay</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Hoists financial health signals, top grant match, and contact fields into top-level scalar columns.</td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="integrations">
+      <h2>Copy-Paste Integrations (REST API, MCP, Clay &amp; n8n)</h2>
+      <h3>1. Apify Synchronous REST API (cURL / n8n HTTP Request)</h3>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~us-nonprofit-990-grants-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;mode&quot;:&quot;ein_grant_match&quot;,&quot;eins&quot;:[&quot;53-0196605&quot;],&quot;flattenForClay&quot;:true}'</code></pre></div>
+      <h3>2. Claude, Cursor &amp; Windsurf via <code>@metricgrid/mcp-server</code></h3>
+      <p>Install the open-source MIT MCP server (<code>@metricgrid/mcp-server@0.2.1</code>) to call MetricGrid Actors as native AI agent tools:</p>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;metricgrid&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@metricgrid/mcp-server&quot;],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre></div>
+      <h3>3. Who Uses This Actor</h3>
+      <ul>
+        <li>Grant writers &amp; nonprofit fundraising consultants</li>
+        <li>B2B vendors selling to hospitals, universities &amp; foundations</li>
+        <li>Philanthropic research &amp; civic-tech teams</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What are the three operating modes?</h3>
+          <p>nonprofit_prospecting searches IRS 990 organizations by keyword/state/revenue; grants_monitor tracks live open Grants.gov opportunities with urgency tiers; ein_grant_match enriches specific EINs with multi-year 990 financials and matched active federal grants.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does it handle messy EIN formats and multi-year 990 filings?</h3>
+          <p>EINs are automatically zero-padded and normalized to XX-XXXXXXX, and filings are deduplicated by tax year in descending order to compute accurate 3-year revenue CAGR.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What does it cost per record?</h3>
+          <p>$0.003 per record ($3.00 per 1,000) with a $0 start fee and $0 on unchanged rows in deltaMode.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Related MetricGrid Actors</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="badge badge-ok">Live v0.2</span>
+            <h3><a href="../fmcsa-dot-carrier-extractor/index.html">FMCSA US DOT + MOTUS</a></h3>
+            <p>US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$3.00 / 1k</span>
+            <a href="../fmcsa-dot-carrier-extractor/index.html">View docs &rarr;</a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="badge badge-ok">Live v0.2</span>
+            <h3><a href="../sec-form-d-funding-extractor/index.html">SEC Form D Startups</a></h3>
+            <p>Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$3.00 / 1k</span>
+            <a href="../sec-form-d-funding-extractor/index.html">View docs &rarr;</a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="badge badge-ok">Live v0.2</span>
+            <h3><a href="../sam-gov-contracts-extractor/index.html">SAM.gov + USAspending</a></h3>
+            <p>Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$2.50 / 1k</span>
+            <a href="../sam-gov-contracts-extractor/index.html">View docs &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>MetricGrid · Public-Record B2B Data Pipelines · Updated 22 Dec 2026</span>
+      <span>
+        <a href="https://apify.com/metricgrid">Apify Store</a> ·
+        <a href="https://www.npmjs.com/package/@metricgrid/mcp-server">npm MCP Server</a> ·
+        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub</a> ·
+        <a href="../../llms.txt">llms.txt</a> ·
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </span>
+    </div>
+  </footer>
+  <script src="../../assets/affiliate.js"></script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EU &amp; Global KYB, VAT &amp; Sanctions Verifier — MetricGrid Apify Actor ($20.00/1k)</title>
+  <meta name="description" content="One-call European &amp; global KYB verification returning a deterministic PASS / REVIEW / FAIL verdict with audit proof and VIES downtime protection. Pay-Per-Event at $20.00/1k with $0 start fee and zero government API keys." />
+  <link rel="canonical" href="https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EU &amp; Global KYB, VAT &amp; Sanctions Verifier — MetricGrid" />
+  <meta property="og:description" content="One-call European &amp; global KYB verification returning a deterministic PASS / REVIEW / FAIL verdict with audit proof and VIES downtime protection." />
+  <meta property="og:url" content="https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"EU & Global KYB, VAT & Sanctions Verifier","item":"https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MetricGrid EU & Global KYB, VAT & Sanctions Verifier","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud / Apify Platform / MCP","softwareVersion":"0.1","url":"https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/","description":"Accepts messy EU VAT IDs, LEIs, registry numbers, or company names, routes each query across official national registries + GLEIF + EU VIES + OFAC/EU sanctions with fuzzy accent/suffix matching, and outputs an audit-ready PASS / REVIEW / FAIL verdict.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.02","priceCurrency":"USD","description":"$20.00 per 1,000 records (company-verified), $0 start fee, $0 on unchanged deltaMode rows."}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens when EU VIES returns MS_UNAVAILABLE or MS_MAX_CONCURRENT_REQ?","acceptedAnswer":{"@type":"Answer","text":"Unlike naive VAT checkers that throw an error or mark a real customer as invalid, this Actor retries once after 1,500ms and then sets vies.status = \"UNAVAILABLE\" with verdict = \"REVIEW\" (VIES_UNAVAILABLE_RETRY)—never a false FAIL."}},{"@type":"Question","name":"Which registries and sanctions lists are checked in one call?","acceptedAnswer":{"@type":"Answer","text":"EU VIES, GLEIF LEI, France SIRENE, Norway Brreg (including all 3 insolvency flags), Finland PRH YTJ v3, plus US OFAC SDN and the EU Consolidated Sanctions CSV with accent and legal-suffix normalization."}},{"@type":"Question","name":"How is it priced?","acceptedAnswer":{"@type":"Answer","text":"$0.02 per verified company ($20 per 1,000) with a $0 start fee, 10/20/30% Apify tier discounts, and $0 on unchanged companies in deltaMode."}}]}]</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../../index.html">Metric<span>Grid</span></a>
+      <nav>
+        <a href="../../index.html#catalog">Actors (10)</a>
+        <a href="../../index.html#pricing">Pricing</a>
+        <a href="../../index.html#mcp">MCP &amp; Skills</a>
+        <a href="../../index.html#guides">Guides</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="breadcrumb"><a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / EU &amp; Global KYB + Sanctions</div>
+    <h1>EU &amp; Global KYB, VAT &amp; Sanctions Verifier</h1>
+    <p class="lead">One-call European &amp; global KYB verification returning a deterministic PASS / REVIEW / FAIL verdict with audit proof and VIES downtime protection.</p>
+    <div class="badge-row">
+      <span class="badge badge-soon">Verified Locally (11/11 tests) · Launches Jan 22</span>
+      <span class="badge">metricgrid/eu-global-kyb-sanctions-verifier</span>
+      <span class="badge">$20.00 / 1k · $0 start fee</span>
+      <span class="badge">Compliance &amp; KYB</span>
+    </div>
+
+    <div class="cta-row">
+      <span class="btn">Launching Jan 22, 2027 on Apify Store</span>
+      <a class="btn" href="#integrations">API, MCP &amp; Clay Snippets</a>
+      <a class="btn" href="#schema">Input Schema (11 fields)</a>
+      
+    </div>
+
+    <section class="aeo-box" aria-label="Quick technical summary">
+      <strong>Direct Technical Summary</strong>
+      <p style="margin:6px 0 0;">Accepts messy EU VAT IDs, LEIs, registry numbers, or company names, routes each query across official national registries + GLEIF + EU VIES + OFAC/EU sanctions with fuzzy accent/suffix matching, and outputs an audit-ready PASS / REVIEW / FAIL verdict.</p>
+      <div class="aeo-grid">
+        <div class="aeo-kv"><strong>Official Data Sources</strong>EU VIES VAT REST · GLEIF LEI API · France SIRENE · Norway Brreg · Finland PRH YTJ v3 · OFAC SDN &amp; EU Consolidated Sanctions</div>
+        <div class="aeo-kv"><strong>Base Pricing</strong>$0.02/record ($20.00/1k) · $0 start fee</div>
+        <div class="aeo-kv"><strong>API Keys Needed</strong>None (6 free official registries + sanctions)</div>
+        <div class="aeo-kv"><strong>Single-Row Lookup Key</strong><code>queries</code></div>
+        <div class="aeo-kv"><strong>Billing Event &amp; Delta</strong><code>company-verified</code> · $0 on unchanged rows</div>
+        <div class="aeo-kv"><strong>Verification Status</strong>Live-verified against FR SIRENE, NO Brreg, FI PRH YTJ, GLEIF LEI, EU VIES, and OFAC/EU sanctions.</div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Pay-Per-Event Pricing</h2>
+      <p>Billed directly through Apify with a <strong>$0 start fee</strong>, automatic Apify Store tier discounts, and <strong>$0 charge on unchanged records</strong> when using <code>deltaMode</code>. Apify's $5/month free credit covers approximately <strong>250 records</strong> on this Actor.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PPE Event</th>
+              <th>Free / Starter</th>
+              <th>Bronze (-10%)</th>
+              <th>Silver (-20%)</th>
+              <th>Gold (-30%)</th>
+              <th>Start Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>company-verified</code></td>
+              <td><strong>$0.02</strong> ($20.00/1k)</td>
+              <td>$0.018 ($18.00/1k)</td>
+              <td>$0.016 ($16.00/1k)</td>
+              <td>$0.014 ($14.00/1k)</td>
+              <td>$0.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="examples">
+      <h2>Sample Input &amp; Output JSON</h2>
+      <p>Example request payload (with <code>flattenForClay: true</code> where supported so nested signals hoist to flat top-level columns):</p>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
+  &quot;queries&quot;: [
+    &quot;FR40303265045&quot;,
+    &quot;NO:923609016&quot;,
+    &quot;FI:0112038-9&quot;,
+    &quot;529900S21EQ1BO4ESM68&quot;
+  ],
+  &quot;flattenForClay&quot;: true
+}</code></pre></div>
+      <p>Representative structured output record:</p>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
+  &quot;inputQuery&quot;: &quot;FR40303265045&quot;,
+  &quot;legalName&quot;: &quot;SODIMAS&quot;,
+  &quot;primaryRegistry&quot;: &quot;FR_SIRENE&quot;,
+  &quot;lei&quot;: &quot;969500GZTMR1IRVURM23&quot;,
+  &quot;viesStatus&quot;: &quot;VALID&quot;,
+  &quot;sanctionsStatus&quot;: &quot;CLEAR&quot;,
+  &quot;verdict&quot;: &quot;PASS&quot;,
+  &quot;readyToInvoice&quot;: true,
+  &quot;auditTimestampUtc&quot;: &quot;2026-12-22T10:25:00Z&quot;
+}</code></pre></div>
+    </section>
+
+    <section id="schema">
+      <h2>Auto-Synced Input Parameters</h2>
+      <p>Generated directly from <code>metricgrid/eu-global-kyb-sanctions-verifier</code>'s <code>.actor/input_schema.json</code> (v0.1).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+        <td><code>queries</code> *</td>
+        <td><code>array</code></td>
+        <td>—</td>
+        <td>Up to 100 items per run. Accepts EU VAT IDs (e.g. 'FR40303265045'), country-prefixed registry IDs ('NO:923609016', 'FI:0112038-9'), 20-char LEIs, or plain company names ('Airbus SAS').</td>
+      </tr>
+<tr>
+        <td><code>defaultCountry</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;&quot;</code></td>
+        <td>Optional 2-letter ISO country code (e.g. FR, NO, FI, DE) applied to plain company names that lack a country prefix.</td>
+      </tr>
+<tr>
+        <td><code>includeVatCheck</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Validate EU VAT numbers via official EU VIES REST API. Automatically runs for any EU VAT input or derived French/Finnish VAT.</td>
+      </tr>
+<tr>
+        <td><code>requesterVatNumber</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;&quot;</code></td>
+        <td>Optional. Pass your own EU VAT ID (e.g. 'RO12345678') so VIES returns an official audit-proof consultationNumber.</td>
+      </tr>
+<tr>
+        <td><code>includeSanctionsCheck</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Screen the resolved legal name and aliases against official US OFAC SDN and EU Consolidated Sanctions lists.</td>
+      </tr>
+<tr>
+        <td><code>sanctionsFuzzyThreshold</code></td>
+        <td><code>number</code></td>
+        <td><code>0.88</code></td>
+        <td>Normalized token similarity threshold to flag a sanctions hit for REVIEW/FAIL. Default 0.88 reduces false positives.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td><code>integer</code></td>
+        <td><code>25</code></td>
+        <td>Hard cap on verified companies saved per run (1 to 100).</td>
+      </tr>
+<tr>
+        <td><code>deltaMode</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;off&quot;</code></td>
+        <td>Monitor suppliers/customers on a schedule. 'new_only' emits unseen companies; 'new_and_changed' emits new companies plus status/insolvency/VAT/sanctions changes. Unchanged rows cost $0. Options: <code>off</code>, <code>new_only</code>, <code>new_and_changed</code>.</td>
+      </tr>
+<tr>
+        <td><code>stateStoreName</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;&quot;</code></td>
+        <td>Optional Named Key-Value Store for delta state. Defaults to metricgrid-delta-eu-global-kyb-sanctions-verifier.</td>
+      </tr>
+<tr>
+        <td><code>webhookUrl</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;&quot;</code></td>
+        <td>Optional HTTPS endpoint receiving JSON POST only when new or changed compliance records are detected.</td>
+      </tr>
+<tr>
+        <td><code>flattenForClay</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Hoists verdict, reason codes, VAT validity, sanctions status, and registry proof URLs into top-level scalar columns.</td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="integrations">
+      <h2>Copy-Paste Integrations (REST API, MCP, Clay &amp; n8n)</h2>
+      <h3>1. Apify Synchronous REST API (cURL / n8n HTTP Request)</h3>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~eu-global-kyb-sanctions-verifier/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;queries&quot;:[&quot;FR40303265045&quot;,&quot;NO:923609016&quot;,&quot;FI:0112038-9&quot;,&quot;529900S21EQ1BO4ESM68&quot;],&quot;flattenForClay&quot;:true}'</code></pre></div>
+      <h3>2. Claude, Cursor &amp; Windsurf via <code>@metricgrid/mcp-server</code></h3>
+      <p>Install the open-source MIT MCP server (<code>@metricgrid/mcp-server@0.2.1</code>) to call MetricGrid Actors as native AI agent tools:</p>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;metricgrid&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@metricgrid/mcp-server&quot;],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre></div>
+      <h3>3. Who Uses This Actor</h3>
+      <ul>
+        <li>EU fintechs, payment processors &amp; marketplace onboarding</li>
+        <li>B2B SaaS invoicing &amp; VAT compliance teams</li>
+        <li>Procurement &amp; vendor due-diligence workflows</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What happens when EU VIES returns MS_UNAVAILABLE or MS_MAX_CONCURRENT_REQ?</h3>
+          <p>Unlike naive VAT checkers that throw an error or mark a real customer as invalid, this Actor retries once after 1,500ms and then sets vies.status = &quot;UNAVAILABLE&quot; with verdict = &quot;REVIEW&quot; (VIES_UNAVAILABLE_RETRY)—never a false FAIL.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Which registries and sanctions lists are checked in one call?</h3>
+          <p>EU VIES, GLEIF LEI, France SIRENE, Norway Brreg (including all 3 insolvency flags), Finland PRH YTJ v3, plus US OFAC SDN and the EU Consolidated Sanctions CSV with accent and legal-suffix normalization.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How is it priced?</h3>
+          <p>$0.02 per verified company ($20 per 1,000) with a $0 start fee, 10/20/30% Apify tier discounts, and $0 on unchanged companies in deltaMode.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Related MetricGrid Actors</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="badge badge-ok">Live v0.2</span>
+            <h3><a href="../fmcsa-dot-carrier-extractor/index.html">FMCSA US DOT + MOTUS</a></h3>
+            <p>US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$3.00 / 1k</span>
+            <a href="../fmcsa-dot-carrier-extractor/index.html">View docs &rarr;</a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="badge badge-ok">Live v0.2</span>
+            <h3><a href="../sec-form-d-funding-extractor/index.html">SEC Form D Startups</a></h3>
+            <p>Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$3.00 / 1k</span>
+            <a href="../sec-form-d-funding-extractor/index.html">View docs &rarr;</a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="badge badge-ok">Live v0.2</span>
+            <h3><a href="../sam-gov-contracts-extractor/index.html">SAM.gov + USAspending</a></h3>
+            <p>Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$2.50 / 1k</span>
+            <a href="../sam-gov-contracts-extractor/index.html">View docs &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>MetricGrid · Public-Record B2B Data Pipelines · Updated 22 Dec 2026</span>
+      <span>
+        <a href="https://apify.com/metricgrid">Apify Store</a> ·
+        <a href="https://www.npmjs.com/package/@metricgrid/mcp-server">npm MCP Server</a> ·
+        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub</a> ·
+        <a href="../../llms.txt">llms.txt</a> ·
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </span>
+    </div>
+  </footer>
+  <script src="../../assets/affiliate.js"></script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

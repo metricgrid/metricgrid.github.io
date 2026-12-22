@@ -3,157 +3,352 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MetricGrid — B2B Public-Record Data Pipelines for Apify, MCP, Clay &amp; n8n</title>
-  <meta name="description" content="Five production v0.2 public-record data pipelines on Apify with multi-source joins, deterministic intent signals, $0-on-unchanged deltaMode, and zero government API keys." />
+  <title>MetricGrid — Public-Record B2B Data Pipelines for Apify, MCP, Clay &amp; n8n</title>
+  <meta name="description" content="10 public-record B2B Apify Actors (5 live, 5 launching Jan 22) with multi-source joins, $0 start fee Pay-Per-Event pricing, $0 unchanged deltaMode, and an MIT MCP server." />
+  <link rel="canonical" href="https://metricgrid.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MetricGrid — Public-Record B2B Data Pipelines" />
+  <meta property="og:description" content="10 production Apify Actors + MIT MCP server for KYB, SEC filings, FMCSA MOTUS, federal tenders, nonprofits, and clinical trials. $0 start fee." />
+  <meta property="og:url" content="https://metricgrid.github.io/" />
+  <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="assets/style.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io","sameAs":["https://apify.com/metricgrid","https://github.com/metricgrid/metricgrid-mcp","https://www.npmjs.com/package/@metricgrid/mcp-server"]},{"@context":"https://schema.org","@type":"ItemList","name":"MetricGrid B2B Public-Record Apify Actors","itemListElement":[{"@type":"ListItem","position":1,"name":"FMCSA US DOT + 2026 MOTUS Insurance","url":"https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/"},{"@type":"ListItem","position":2,"name":"SEC Form D Startups & Net-New Raises","url":"https://metricgrid.github.io/actors/sec-form-d-funding-extractor/"},{"@type":"ListItem","position":3,"name":"SAM.gov Contracts + USAspending Incumbents","url":"https://metricgrid.github.io/actors/sam-gov-contracts-extractor/"},{"@type":"ListItem","position":4,"name":"EU TED & UK Public Tenders + Buyer Contacts","url":"https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/"},{"@type":"ListItem","position":5,"name":"UK Companies House + London Gazette KYB","url":"https://metricgrid.github.io/actors/uk-companies-house-extractor/"},{"@type":"ListItem","position":6,"name":"EU & Global KYB, VAT & Sanctions Verifier","url":"https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/"},{"@type":"ListItem","position":7,"name":"US Nonprofits (IRS 990) & Grants.gov Radar","url":"https://metricgrid.github.io/actors/us-nonprofit-990-grants-extractor/"},{"@type":"ListItem","position":8,"name":"SEC Form 8-K C-Suite, Cyber & M&A Radar","url":"https://metricgrid.github.io/actors/sec-8k-material-events-radar/"},{"@type":"ListItem","position":9,"name":"Biotech & MedTech Clinical Trials + FDA 510(k) Radar","url":"https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/"},{"@type":"ListItem","position":10,"name":"Shopify App Store Listings, Pricing & Reviews","url":"https://metricgrid.github.io/actors/shopify-app-store-extractor/"}]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do MetricGrid Actors require government API keys?","acceptedAnswer":{"@type":"Answer","text":"No. Every MetricGrid Actor queries public official registries directly (FMCSA MOTUS, SEC EDGAR, SAM.gov, USAspending, EU TED, UK Find a Tender, Companies House, EU VIES, GLEIF, OFAC/EU Sanctions, ProPublica 990, Grants.gov, ClinicalTrials.gov, OpenFDA) with zero user API keys required."}},{"@type":"Question","name":"How does MetricGrid Pay-Per-Event pricing work?","acceptedAnswer":{"@type":"Answer","text":"Every Actor has a $0 start fee, transparent per-record pricing ($2.00 to $20.00 per 1,000 records depending on registry depth), automatic 10%/20%/30% Bronze/Silver/Gold Apify tier discounts, and $0 charge on unchanged records in deltaMode."}},{"@type":"Question","name":"How do I use MetricGrid inside Clay.com, n8n, or Claude/Cursor?","acceptedAnswer":{"@type":"Answer","text":"Pass flattenForClay: true for flat Clay columns, call Apify's synchronous REST endpoint from n8n or Make, or add npx -y @metricgrid/mcp-server to Claude Desktop, Claude Code, Cursor, or Windsurf."}},{"@type":"Question","name":"When do the 5 new Wave 3 & Shopify Actors go public on Apify Store?","acceptedAnswer":{"@type":"Answer","text":"All 5 are built and verified locally or privately and are scheduled for the Jan 22, 2027 Apify Store publish-cap reset."}}]}]</script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="brand" href="index.html">Metric<span>Grid</span></a>
       <nav>
-        <a href="#catalog">Actors</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#mcp">MCP &amp; Skills</a>
-        <a href="#guides">Technical Guides</a>
+        <a href="index.html#catalog">Actors (10)</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="index.html#mcp">MCP &amp; Skills</a>
+        <a href="index.html#guides">Guides</a>
         <a href="llms.txt">llms.txt</a>
       </nav>
     </div>
   </header>
-
   <main class="wrap">
     <h1>Public-Record B2B Data Pipelines</h1>
-    <p class="lead">Production v0.2 Apify Actors and an open-source MCP server for RevOps, Clay, n8n, and AI coding agents. Multi-source joins, deterministic signals, <code>$0</code>-on-unchanged delta diffs, and zero government API keys.</p>
+    <p class="lead">Production Apify Actors and an open-source MIT MCP server for RevOps, compliance, Clay, n8n, and AI coding agents. Multi-source official registry joins, deterministic signals, <code>$0</code> start fees, <code>$0</code> on unchanged delta diffs, and zero government API keys.</p>
     <div class="badge-row">
-      <span class="badge">5 Live v0.2 Actors</span>
-      <span class="badge">Pay-Per-Event ($2.50–$4/1k)</span>
+      <span class="badge badge-ok">5 Live v0.2 Actors (Verified OK)</span>
+      <span class="badge badge-soon">5 Verified · Launching Jan 22</span>
+      <span class="badge">$0 Start Fee · Pay-Per-Event</span>
       <span class="badge">Zero API Keys Required</span>
-      <span class="badge">MCP + MIT SKILL.md Packs</span>
-      <span class="badge">Clay &amp; n8n Ready</span>
+      <span class="badge">@metricgrid/mcp-server v0.2.1</span>
     </div>
 
     <section id="catalog">
-      <h2>Live Actor Portfolio (v0.2)</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Actor</th>
-              <th>Multi-Source Join &amp; Signals</th>
-              <th>Single-Row Key</th>
-              <th>Base Price</th>
-              <th>Store</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>FMCSA US DOT + 2026 MOTUS</strong><br /><code>metricgrid/fmcsa-dot-carrier-extractor</code></td>
-              <td>FMCSA Census + live 2026 DOT Socrata MOTUS Insurance, Authority &amp; OOS Orders; 30/60-day BIPD renewal window</td>
-              <td><code>dotNumber</code></td>
-              <td>$3.00 / 1k</td>
-              <td><a href="https://apify.com/metricgrid/fmcsa-dot-carrier-extractor">Open Actor</a></td>
-            </tr>
-            <tr>
-              <td><strong>SEC Form D Startups &amp; Net-New Raises</strong><br /><code>metricgrid/sec-form-d-funding-extractor</code></td>
-              <td>EDGAR Form D &amp; D/A + <code>excludePooledFunds</code> (strips ~60–70% funds/REITs/SPVs) + net-new capital math</td>
-              <td><code>cik</code></td>
-              <td>$3.00 / 1k</td>
-              <td><a href="https://apify.com/metricgrid/sec-form-d-funding-extractor">Open Actor</a></td>
-            </tr>
-            <tr>
-              <td><strong>SAM.gov Contracts + USAspending</strong><br /><code>metricgrid/sam-gov-contracts-extractor</code></td>
-              <td>Active US federal RFPs + live USAspending.gov top incumbent &amp; historical award count + urgency tier</td>
-              <td><code>solicitationNumber</code></td>
-              <td>$2.50 / 1k</td>
-              <td><a href="https://apify.com/metricgrid/sam-gov-contracts-extractor">Open Actor</a></td>
-            </tr>
-            <tr>
-              <td><strong>EU TED &amp; UK Public Tenders</strong><br /><code>metricgrid/eu-uk-public-tenders-extractor</code></td>
-              <td>EU Tenders Electronic Daily + UK Find a Tender + normalized buyer emails, phones &amp; CPV prefixes</td>
-              <td><code>noticeId</code></td>
-              <td>$4.00 / 1k</td>
-              <td><a href="https://apify.com/metricgrid/eu-uk-public-tenders-extractor">Open Actor</a></td>
-            </tr>
-            <tr>
-              <td><strong>UK Companies House + London Gazette</strong><br /><code>metricgrid/uk-companies-house-extractor</code></td>
-              <td>Companies House profiles, officers &amp; filings + London Gazette insolvency notices + 0–100 health score</td>
-              <td><code>companyNumber</code></td>
-              <td>$2.50 / 1k</td>
-              <td><a href="https://apify.com/metricgrid/uk-companies-house-extractor">Open Actor</a></td>
-            </tr>
-          </tbody>
-        </table>
+      <h2>Actor Catalog (10 Pipelines)</h2>
+      <p>Click any Actor for its auto-synced input schema, real JSON examples, copy-paste API/MCP/Clay snippets, and transparent tier pricing.</p>
+      <div class="filter-bar" role="group" aria-label="Filter Actors">
+        <button class="filter-btn active" type="button" data-filter="all">All (10)</button>
+        <button class="filter-btn" type="button" data-filter="live">Live Now (5)</button>
+        <button class="filter-btn" type="button" data-filter="launching_jan_22">Launching Jan 22 (5)</button>
+        <button class="filter-btn" type="button" data-filter="Logistics &amp; SaaS">Logistics &amp; SaaS</button>
+        <button class="filter-btn" type="button" data-filter="Sales &amp; Funding">Sales &amp; Funding</button>
+        <button class="filter-btn" type="button" data-filter="Procurement &amp; Grants">Procurement &amp; Grants</button>
+        <button class="filter-btn" type="button" data-filter="Compliance &amp; KYB">Compliance &amp; KYB</button>
+      </div>
+      <div class="actor-grid">
+      <article class="card actor-card" data-status="live" data-category="Logistics &amp; SaaS">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Verified OK · 22 Dec 2026</span>
+            <span class="badge">Logistics &amp; SaaS</span>
+          </div>
+          <h3><a href="actors/fmcsa-dot-carrier-extractor/index.html">FMCSA US DOT + 2026 MOTUS Insurance</a></h3>
+          <p>US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.</p>
+          <div class="meta">Key: <code>dotNumber</code> · Event: <code>record-extracted</code></div>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">$3.00 / 1k · $0 start</span>
+          <span>
+            <a href="actors/fmcsa-dot-carrier-extractor/index.html">Docs &amp; Schema</a> · <a href="https://apify.com/metricgrid/fmcsa-dot-carrier-extractor">Apify Store</a>
+          </span>
+        </div>
+      </article>
+      <article class="card actor-card" data-status="live" data-category="Sales &amp; Funding">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Verified OK · 22 Dec 2026</span>
+            <span class="badge">Sales &amp; Funding</span>
+          </div>
+          <h3><a href="actors/sec-form-d-funding-extractor/index.html">SEC Form D Startups &amp; Net-New Raises</a></h3>
+          <p>Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
+          <div class="meta">Key: <code>cik</code> · Event: <code>record-extracted</code></div>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">$3.00 / 1k · $0 start</span>
+          <span>
+            <a href="actors/sec-form-d-funding-extractor/index.html">Docs &amp; Schema</a> · <a href="https://apify.com/metricgrid/sec-form-d-funding-extractor">Apify Store</a>
+          </span>
+        </div>
+      </article>
+      <article class="card actor-card" data-status="live" data-category="Procurement &amp; Grants">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Verified OK · 22 Dec 2026</span>
+            <span class="badge">Procurement &amp; Grants</span>
+          </div>
+          <h3><a href="actors/sam-gov-contracts-extractor/index.html">SAM.gov Contracts + USAspending Incumbents</a></h3>
+          <p>Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
+          <div class="meta">Key: <code>solicitationNumber</code> · Event: <code>record-extracted</code></div>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">$2.50 / 1k · $0 start</span>
+          <span>
+            <a href="actors/sam-gov-contracts-extractor/index.html">Docs &amp; Schema</a> · <a href="https://apify.com/metricgrid/sam-gov-contracts-extractor">Apify Store</a>
+          </span>
+        </div>
+      </article>
+      <article class="card actor-card" data-status="live" data-category="Procurement &amp; Grants">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Verified OK · 22 Dec 2026</span>
+            <span class="badge">Procurement &amp; Grants</span>
+          </div>
+          <h3><a href="actors/eu-uk-public-tenders-extractor/index.html">EU TED &amp; UK Public Tenders + Buyer Contacts</a></h3>
+          <p>Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values.</p>
+          <div class="meta">Key: <code>noticeId</code> · Event: <code>result-item</code></div>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">$4.00 / 1k · $0 start</span>
+          <span>
+            <a href="actors/eu-uk-public-tenders-extractor/index.html">Docs &amp; Schema</a> · <a href="https://apify.com/metricgrid/eu-uk-public-tenders-extractor">Apify Store</a>
+          </span>
+        </div>
+      </article>
+      <article class="card actor-card" data-status="live" data-category="Compliance &amp; KYB">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Verified OK · 22 Dec 2026</span>
+            <span class="badge">Compliance &amp; KYB</span>
+          </div>
+          <h3><a href="actors/uk-companies-house-extractor/index.html">UK Companies House + London Gazette KYB</a></h3>
+          <p>UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0–100 counterparty health score.</p>
+          <div class="meta">Key: <code>companyNumber</code> · Event: <code>result-item</code></div>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">$2.50 / 1k · $0 start</span>
+          <span>
+            <a href="actors/uk-companies-house-extractor/index.html">Docs &amp; Schema</a> · <a href="https://apify.com/metricgrid/uk-companies-house-extractor">Apify Store</a>
+          </span>
+        </div>
+      </article>
+      <article class="card actor-card" data-status="launching_jan_22" data-category="Compliance &amp; KYB">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-soon">Verified Locally (11/11 tests) · Launches Jan 22</span>
+            <span class="badge">Compliance &amp; KYB</span>
+          </div>
+          <h3><a href="actors/eu-global-kyb-sanctions-verifier/index.html">EU &amp; Global KYB, VAT &amp; Sanctions Verifier</a></h3>
+          <p>One-call European &amp; global KYB verification returning a deterministic PASS / REVIEW / FAIL verdict with audit proof and VIES downtime protection.</p>
+          <div class="meta">Key: <code>queries</code> · Event: <code>company-verified</code></div>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">$20.00 / 1k · $0 start</span>
+          <span>
+            <a href="actors/eu-global-kyb-sanctions-verifier/index.html">Docs &amp; Schema</a>
+          </span>
+        </div>
+      </article>
+      <article class="card actor-card" data-status="launching_jan_22" data-category="Procurement &amp; Grants">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-soon">Verified Locally (8/8 tests) · Launches Jan 22</span>
+            <span class="badge">Procurement &amp; Grants</span>
+          </div>
+          <h3><a href="actors/us-nonprofit-990-grants-extractor/index.html">US Nonprofits (IRS 990) &amp; Grants.gov Radar</a></h3>
+          <p>Three-mode US nonprofit financial intelligence and federal grant monitor with 3-year revenue CAGR, funding tiers, and EIN-to-grant matching.</p>
+          <div class="meta">Key: <code>eins</code> · Event: <code>record-extracted</code></div>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">$3.00 / 1k · $0 start</span>
+          <span>
+            <a href="actors/us-nonprofit-990-grants-extractor/index.html">Docs &amp; Schema</a>
+          </span>
+        </div>
+      </article>
+      <article class="card actor-card" data-status="launching_jan_22" data-category="Sales &amp; Funding">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-soon">Verified Locally (10/10 tests) · Launches Jan 22</span>
+            <span class="badge">Sales &amp; Funding</span>
+          </div>
+          <h3><a href="actors/sec-8k-material-events-radar/index.html">SEC Form 8-K C-Suite, Cyber &amp; M&amp;A Radar</a></h3>
+          <p>Real-time SEC Form 8-K event radar parsing full filing text for Item 5.02 executive changes, Item 1.05 cyber incidents, and M&amp;A triggers.</p>
+          <div class="meta">Key: <code>tickers</code> · Event: <code>filing-extracted</code></div>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">$4.00 / 1k · $0 start</span>
+          <span>
+            <a href="actors/sec-8k-material-events-radar/index.html">Docs &amp; Schema</a>
+          </span>
+        </div>
+      </article>
+      <article class="card actor-card" data-status="launching_jan_22" data-category="Sales &amp; Funding">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-soon">Verified Locally (7/7 tests) · Launches Jan 22</span>
+            <span class="badge">Sales &amp; Funding</span>
+          </div>
+          <h3><a href="actors/biotech-medtech-clinical-fda-radar/index.html">Biotech &amp; MedTech Clinical Trials + FDA 510(k) Radar</a></h3>
+          <p>ClinicalTrials.gov v2 studies joined with OpenFDA 510(k)/PMA/Drugs@FDA approvals and a FIRST_TIME_OR_EMERGING sponsor classifier.</p>
+          <div class="meta">Key: <code>nctIds</code> · Event: <code>record-extracted</code></div>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">$4.50 / 1k · $0 start</span>
+          <span>
+            <a href="actors/biotech-medtech-clinical-fda-radar/index.html">Docs &amp; Schema</a>
+          </span>
+        </div>
+      </article>
+      <article class="card actor-card" data-status="launching_jan_22" data-category="Logistics &amp; SaaS">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-soon">Verified Private (0.1.2) · Launches Jan 22</span>
+            <span class="badge">Logistics &amp; SaaS</span>
+          </div>
+          <h3><a href="actors/shopify-app-store-extractor/index.html">Shopify App Store Listings, Pricing &amp; Reviews</a></h3>
+          <p>Structured Shopify App Store listings with developer details, pricing tiers, review counts, star ratings, and Built for Shopify badges.</p>
+          <div class="meta">Key: <code>appUrl</code> · Event: <code>result-item</code></div>
+        </div>
+        <div class="card-footer">
+          <span class="price-tag">$2.00 / 1k · $0 start</span>
+          <span>
+            <a href="actors/shopify-app-store-extractor/index.html">Docs &amp; Schema</a>
+          </span>
+        </div>
+      </article>
       </div>
     </section>
 
     <section id="standard">
-      <h2>The MetricGrid v0.2 Standard</h2>
+      <h2>The MetricGrid Engineering Standard</h2>
       <div class="grid">
         <div class="card">
-          <h3>Multi-Source Joins</h3>
-          <p>Every Actor enriches raw registry rows against a second live public source (MOTUS, USAspending, London Gazette, prior Form D/A filings) in one call.</p>
+          <h3>Multi-Source Official Joins</h3>
+          <p>Every Actor enriches primary registry rows against a second live public source (MOTUS, USAspending, London Gazette, EU VIES + OFAC, OpenFDA, Grants.gov) in one call.</p>
         </div>
         <div class="card">
           <h3>Stateful Delta Mode ($0 Unchanged)</h3>
           <p>Set <code>deltaMode: "new_only"</code> or <code>"new_and_changed"</code> with a <code>stateStoreName</code>. Unchanged records emit zero billable events.</p>
         </div>
         <div class="card">
-          <h3>Clay &amp; n8n Ready</h3>
-          <p>Pass <code>flattenForClay: true</code> to hoist <code>_signals</code>, <code>_delta</code>, and contacts to flat top-level columns—zero JSON formulas required.</p>
+          <h3>Clay, n8n &amp; MCP Ready</h3>
+          <p>Pass <code>flattenForClay: true</code> for flat columns, call Apify's sync REST API from n8n, or connect Claude/Cursor via <code>@metricgrid/mcp-server</code>.</p>
         </div>
       </div>
     </section>
 
     <section id="pricing">
-      <h2>Transparent Pay-Per-Event Pricing</h2>
-      <p>All five Actors are paid Apify Actors billed directly by Apify to your Apify account on a Pay-Per-Event basis, with automatic Apify Store tier discounts and zero monthly subscription lock-in. Free Apify accounts include $5/month in platform credit (used first); this site and the MIT MCP server are free.</p>
+      <h2>Transparent Pay-Per-Event Pricing (per 1,000 records)</h2>
+      <p>Synced with our live Apify pricing policy (22 Dec 2026): <strong>$0 start fee</strong> on every Actor, automatic Bronze (-10%), Silver (-20%), and Gold (-30%) Apify tier discounts, and <strong>$0 on unchanged rows</strong> in <code>deltaMode</code>. Free Apify accounts include $5/month in platform credit.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Actor</th>
+              <th>Actor &amp; Event</th>
+              <th>Status</th>
               <th>Free / Starter</th>
-              <th>Bronze</th>
-              <th>Silver</th>
-              <th>Gold</th>
+              <th>Bronze (-10%)</th>
+              <th>Silver (-20%)</th>
+              <th>Gold (-30%)</th>
+              <th>Start Fee</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>SAM.gov Contracts + USAspending</td>
-              <td>$2.50 / 1k</td>
-              <td>Discounted</td>
-              <td>Discounted</td>
-              <td>Discounted</td>
-            </tr>
+        <td><a href="actors/fmcsa-dot-carrier-extractor/index.html"><strong>FMCSA US DOT + MOTUS</strong></a><br /><code>record-extracted</code></td>
+        <td><span class="badge badge-ok">Live v0.2</span></td>
+        <td><strong>$3.00</strong></td>
+        <td>$2.70</td>
+        <td>$2.40</td>
+        <td>$2.10</td>
+        <td>$0.00</td>
+      </tr>
             <tr>
-              <td>UK Companies House + Gazette</td>
-              <td>$2.50 / 1k</td>
-              <td>Discounted</td>
-              <td>Discounted</td>
-              <td>Discounted</td>
-            </tr>
+        <td><a href="actors/sec-form-d-funding-extractor/index.html"><strong>SEC Form D Startups</strong></a><br /><code>record-extracted</code></td>
+        <td><span class="badge badge-ok">Live v0.2</span></td>
+        <td><strong>$3.00</strong></td>
+        <td>$2.70</td>
+        <td>$2.40</td>
+        <td>$2.10</td>
+        <td>$0.00</td>
+      </tr>
             <tr>
-              <td>FMCSA US DOT + 2026 MOTUS</td>
-              <td>$3.00 / 1k</td>
-              <td>Discounted</td>
-              <td>Discounted</td>
-              <td>Discounted</td>
-            </tr>
+        <td><a href="actors/sam-gov-contracts-extractor/index.html"><strong>SAM.gov + USAspending</strong></a><br /><code>record-extracted</code></td>
+        <td><span class="badge badge-ok">Live v0.2</span></td>
+        <td><strong>$2.50</strong></td>
+        <td>$2.25</td>
+        <td>$2.00</td>
+        <td>$1.75</td>
+        <td>$0.00</td>
+      </tr>
             <tr>
-              <td>SEC Form D Startups</td>
-              <td>$3.00 / 1k</td>
-              <td>Discounted</td>
-              <td>Discounted</td>
-              <td>Discounted</td>
-            </tr>
+        <td><a href="actors/eu-uk-public-tenders-extractor/index.html"><strong>EU TED &amp; UK Tenders</strong></a><br /><code>result-item</code></td>
+        <td><span class="badge badge-ok">Live v0.2</span></td>
+        <td><strong>$4.00</strong></td>
+        <td>$3.60</td>
+        <td>$3.20</td>
+        <td>$2.80</td>
+        <td>$0.00</td>
+      </tr>
             <tr>
-              <td>EU TED &amp; UK Public Tenders</td>
-              <td>$4.00 / 1k</td>
-              <td>Discounted</td>
-              <td>Discounted</td>
-              <td>Discounted</td>
-            </tr>
+        <td><a href="actors/uk-companies-house-extractor/index.html"><strong>UK Companies House + Gazette</strong></a><br /><code>result-item</code></td>
+        <td><span class="badge badge-ok">Live v0.2</span></td>
+        <td><strong>$2.50</strong></td>
+        <td>$2.25</td>
+        <td>$2.00</td>
+        <td>$1.75</td>
+        <td>$0.00</td>
+      </tr>
+            <tr>
+        <td><a href="actors/eu-global-kyb-sanctions-verifier/index.html"><strong>EU &amp; Global KYB + Sanctions</strong></a><br /><code>company-verified</code></td>
+        <td><span class="badge badge-soon">Launching Jan 22</span></td>
+        <td><strong>$20.00</strong></td>
+        <td>$18.00</td>
+        <td>$16.00</td>
+        <td>$14.00</td>
+        <td>$0.00</td>
+      </tr>
+            <tr>
+        <td><a href="actors/us-nonprofit-990-grants-extractor/index.html"><strong>US Nonprofits 990 + Grants</strong></a><br /><code>record-extracted</code></td>
+        <td><span class="badge badge-soon">Launching Jan 22</span></td>
+        <td><strong>$3.00</strong></td>
+        <td>$2.70</td>
+        <td>$2.40</td>
+        <td>$2.10</td>
+        <td>$0.00</td>
+      </tr>
+            <tr>
+        <td><a href="actors/sec-8k-material-events-radar/index.html"><strong>SEC 8-K Material Events</strong></a><br /><code>filing-extracted</code></td>
+        <td><span class="badge badge-soon">Launching Jan 22</span></td>
+        <td><strong>$4.00</strong></td>
+        <td>$3.60</td>
+        <td>$3.20</td>
+        <td>$2.80</td>
+        <td>$0.00</td>
+      </tr>
+            <tr>
+        <td><a href="actors/biotech-medtech-clinical-fda-radar/index.html"><strong>Biotech Trials + FDA Radar</strong></a><br /><code>record-extracted</code></td>
+        <td><span class="badge badge-soon">Launching Jan 22</span></td>
+        <td><strong>$4.50</strong></td>
+        <td>$4.05</td>
+        <td>$3.60</td>
+        <td>$3.15</td>
+        <td>$0.00</td>
+      </tr>
+            <tr>
+        <td><a href="actors/shopify-app-store-extractor/index.html"><strong>Shopify App Store</strong></a><br /><code>result-item</code></td>
+        <td><span class="badge badge-soon">Launching Jan 22</span></td>
+        <td><strong>$2.00</strong></td>
+        <td>$1.80</td>
+        <td>$1.60</td>
+        <td>$1.40</td>
+        <td>$0.00</td>
+      </tr>
           </tbody>
         </table>
       </div>
@@ -161,19 +356,19 @@
 
     <section id="mcp">
       <h2>MCP Server &amp; MIT Agent Skill Packs</h2>
-      <p>Connect all five Actors directly to Claude Desktop, Claude Code, Cursor, or Windsurf using <code>@metricgrid/mcp-server</code> (MIT License):</p>
-<pre><code>{
-  "mcpServers": {
-    "metricgrid": {
-      "command": "npx",
-      "args": ["-y", "@metricgrid/mcp-server"],
-      "env": {
-        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      <p>Connect MetricGrid directly to Claude Desktop, Claude Code, Cursor, or Windsurf using <a href="https://www.npmjs.com/package/@metricgrid/mcp-server"><code>@metricgrid/mcp-server</code></a> (v0.2.1, MIT License):</p>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;metricgrid&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@metricgrid/mcp-server&quot;],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
       }
     }
   }
-}</code></pre>
-      <p>For autonomous coding and RevOps agents, copy the MIT <code>SKILL.md</code> packs from <code>github.com/metricgrid/metricgrid-mcp/tree/main/skills</code> or point your crawler to <a href="llms.txt"><code>/llms.txt</code></a> and <a href="llms-full.txt"><code>/llms-full.txt</code></a>.</p>
+}</code></pre></div>
+      <p>For autonomous coding and RevOps agents, use the MIT <code>SKILL.md</code> packs on <a href="https://github.com/metricgrid/metricgrid-mcp/tree/main/skills">GitHub</a> or point your agent to <a href="llms.txt"><code>/llms.txt</code></a> and <a href="llms-full.txt"><code>/llms-full.txt</code></a>.</p>
     </section>
 
     <section id="guides">
@@ -197,23 +392,46 @@
         </div>
         <div class="card">
           <h3><a href="guides/clay-single-row-enrichment.html">Clay.com Single-Row Enrichment</a></h3>
-          <p>Copy-paste HTTP &amp; Apify recipes using <code>flattenForClay: true</code> for USDOT, CIK, UK Company Number, and Notice ID.</p>
+          <p>Copy-paste HTTP &amp; Apify recipes using flattenForClay: true for USDOT, CIK, UK Company Number, and Notice ID.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Do MetricGrid Actors require government API keys?</h3>
+          <p>No. Every MetricGrid Actor queries public official registries directly (FMCSA MOTUS, SEC EDGAR, SAM.gov, USAspending, EU TED, UK Find a Tender, Companies House, EU VIES, GLEIF, OFAC/EU Sanctions, ProPublica 990, Grants.gov, ClinicalTrials.gov, OpenFDA) with zero user API keys required.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How does MetricGrid Pay-Per-Event pricing work?</h3>
+          <p>Every Actor has a $0 start fee, transparent per-record pricing ($2.00 to $20.00 per 1,000 records depending on registry depth), automatic 10%/20%/30% Bronze/Silver/Gold Apify tier discounts, and $0 charge on unchanged records in deltaMode.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I use MetricGrid inside Clay.com, n8n, or Claude/Cursor?</h3>
+          <p>Pass flattenForClay: true for flat Clay columns, call Apify's synchronous REST endpoint from n8n or Make, or add npx -y @metricgrid/mcp-server to Claude Desktop, Claude Code, Cursor, or Windsurf.</p>
+        </div>
+        <div class="faq-item">
+          <h3>When do the 5 new Wave 3 &amp; Shopify Actors go public on Apify Store?</h3>
+          <p>All 5 are built and verified locally or privately and are scheduled for the Jan 22, 2027 Apify Store publish-cap reset.</p>
         </div>
       </div>
     </section>
   </main>
-
   <footer>
     <div class="wrap footer-row">
-      <span>MetricGrid · Public-Record B2B Data Pipelines</span>
+      <span>MetricGrid · Public-Record B2B Data Pipelines · Updated 22 Dec 2026</span>
       <span>
         <a href="https://apify.com/metricgrid">Apify Store</a> ·
-        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub MCP</a> ·
+        <a href="https://www.npmjs.com/package/@metricgrid/mcp-server">npm MCP Server</a> ·
+        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub</a> ·
         <a href="llms.txt">llms.txt</a> ·
-        <a href="llms-full.txt">llms-full.txt</a>
+        <a href="sitemap.xml">sitemap.xml</a>
       </span>
     </div>
   </footer>
   <script src="assets/affiliate.js"></script>
+  <script src="assets/site.js"></script>
 </body>
 </html>

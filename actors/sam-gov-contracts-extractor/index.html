@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SAM.gov Contracts + USAspending Incumbents — MetricGrid Apify Actor ($2.50/1k)</title>
+  <meta name="description" content="Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers. Pay-Per-Event at $2.50/1k with $0 start fee and zero government API keys." />
+  <link rel="canonical" href="https://metricgrid.github.io/actors/sam-gov-contracts-extractor/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SAM.gov Contracts + USAspending Incumbents — MetricGrid" />
+  <meta property="og:description" content="Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers." />
+  <meta property="og:url" content="https://metricgrid.github.io/actors/sam-gov-contracts-extractor/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"SAM.gov Contracts + USAspending Incumbents","item":"https://metricgrid.github.io/actors/sam-gov-contracts-extractor/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MetricGrid SAM.gov Contracts + USAspending Incumbents","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud / Apify Platform / MCP","softwareVersion":"0.2","url":"https://metricgrid.github.io/actors/sam-gov-contracts-extractor/","description":"Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.0025","priceCurrency":"USD","description":"$2.50 per 1,000 records (record-extracted), $0 start fee, $0 on unchanged deltaMode rows."}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a SAM.gov API key to run this Actor?","acceptedAnswer":{"@type":"Answer","text":"No. It works out of the box with zero government API keys or registration delays."}},{"@type":"Question","name":"How are USAspending.gov incumbents matched?","acceptedAnswer":{"@type":"Answer","text":"Each active solicitation is enriched live against USAspending.gov using its NAICS code and awarding agency to surface the top historical recipient and prior contract count."}},{"@type":"Question","name":"What is the cost per solicitation?","acceptedAnswer":{"@type":"Answer","text":"$0.0025 per record ($2.50 per 1,000) with a $0 start fee. Apify's $5 free monthly credit covers up to 2,000 solicitations."}}]}]</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../../index.html">Metric<span>Grid</span></a>
+      <nav>
+        <a href="../../index.html#catalog">Actors (10)</a>
+        <a href="../../index.html#pricing">Pricing</a>
+        <a href="../../index.html#mcp">MCP &amp; Skills</a>
+        <a href="../../index.html#guides">Guides</a>
+        <a href="../../llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="breadcrumb"><a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / SAM.gov + USAspending</div>
+    <h1>SAM.gov Contracts + USAspending Incumbents</h1>
+    <p class="lead">Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
+    <div class="badge-row">
+      <span class="badge badge-ok">Verified OK · 22 Dec 2026</span>
+      <span class="badge">metricgrid/sam-gov-contracts-extractor</span>
+      <span class="badge">$2.50 / 1k · $0 start fee</span>
+      <span class="badge">Procurement &amp; Grants</span>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://apify.com/metricgrid/sam-gov-contracts-extractor">Run on Apify Store</a>
+      <a class="btn" href="#integrations">API, MCP &amp; Clay Snippets</a>
+      <a class="btn" href="#schema">Input Schema (14 fields)</a>
+      <a class="btn" href="../../guides/sam-gov-usaspending-incumbents.html">Read Guide</a>
+    </div>
+
+    <section class="aeo-box" aria-label="Quick technical summary">
+      <strong>Direct Technical Summary</strong>
+      <p style="margin:6px 0 0;">Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency.</p>
+      <div class="aeo-grid">
+        <div class="aeo-kv"><strong>Official Data Sources</strong>SAM.gov Contract Opportunities · USAspending.gov Historical Award API</div>
+        <div class="aeo-kv"><strong>Base Pricing</strong>$0.0025/record ($2.50/1k) · $0 start fee</div>
+        <div class="aeo-kv"><strong>API Keys Needed</strong>None (0 SAM.gov API keys required)</div>
+        <div class="aeo-kv"><strong>Single-Row Lookup Key</strong><code>solicitationNumber</code></div>
+        <div class="aeo-kv"><strong>Billing Event &amp; Delta</strong><code>record-extracted</code> · $0 on unchanged rows</div>
+        <div class="aeo-kv"><strong>Verification Status</strong>Latest Apify canary run succeeded on 22 Dec 2026.</div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Pay-Per-Event Pricing</h2>
+      <p>Billed directly through Apify with a <strong>$0 start fee</strong>, automatic Apify Store tier discounts, and <strong>$0 charge on unchanged records</strong> when using <code>deltaMode</code>. Apify's $5/month free credit covers approximately <strong>2,000 records</strong> on this Actor.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>PPE Event</th>
+              <th>Free / Starter</th>
+              <th>Bronze (-10%)</th>
+              <th>Silver (-20%)</th>
+              <th>Gold (-30%)</th>
+              <th>Start Fee</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>record-extracted</code></td>
+              <td><strong>$0.0025</strong> ($2.50/1k)</td>
+              <td>$0.0023 ($2.25/1k)</td>
+              <td>$0.002 ($2.00/1k)</td>
+              <td>$0.0017 ($1.75/1k)</td>
+              <td>$0.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="examples">
+      <h2>Sample Input &amp; Output JSON</h2>
+      <p>Example request payload (with <code>flattenForClay: true</code> where supported so nested signals hoist to flat top-level columns):</p>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
+  &quot;naicsCode&quot;: &quot;541512&quot;,
+  &quot;activeOnly&quot;: true,
+  &quot;includeUsaspendingIncumbent&quot;: true,
+  &quot;maxItems&quot;: 25,
+  &quot;flattenForClay&quot;: true
+}</code></pre></div>
+      <p>Representative structured output record:</p>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
+  &quot;solicitationNumber&quot;: &quot;W912DY-26-R-0041&quot;,
+  &quot;title&quot;: &quot;Cloud Security Operations &amp; Zero Trust Engineering&quot;,
+  &quot;department&quot;: &quot;DEPT OF DEFENSE&quot;,
+  &quot;naicsCode&quot;: &quot;541512&quot;,
+  &quot;setAside&quot;: &quot;SBA&quot;,
+  &quot;responseDeadline&quot;: &quot;2027-01-12&quot;,
+  &quot;topIncumbentName&quot;: &quot;BOOZ ALLEN HAMILTON INC&quot;,
+  &quot;historicalAwardsCount&quot;: 18,
+  &quot;signal_urgencyTier&quot;: &quot;CLOSING_30D&quot;,
+  &quot;signal_smallBusinessFriendly&quot;: true
+}</code></pre></div>
+    </section>
+
+    <section id="schema">
+      <h2>Auto-Synced Input Parameters</h2>
+      <p>Generated directly from <code>metricgrid/sam-gov-contracts-extractor</code>'s <code>.actor/input_schema.json</code> (v0.2).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Type</th>
+              <th>Default</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+        <td><code>keywords</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>Search text sent as the q parameter. Example: fasteners.</td>
+      </tr>
+<tr>
+        <td><code>naicsCodes</code></td>
+        <td><code>array</code></td>
+        <td>—</td>
+        <td>2 to 6 digit NAICS codes. Example: 332722.</td>
+      </tr>
+<tr>
+        <td><code>setAsideTypes</code></td>
+        <td><code>array</code></td>
+        <td>—</td>
+        <td>SBA (small business), 8A, HZC (HUBZone), SDVOSBC, WOSB, EDWOSB, or VSA.</td>
+      </tr>
+<tr>
+        <td><code>noticeTypes</code></td>
+        <td><code>array</code></td>
+        <td>—</td>
+        <td>presolicitation, solicitation, combined, award, justification, sources-sought, or special-notice.</td>
+      </tr>
+<tr>
+        <td><code>postedFrom</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>Inclusive start date, YYYY-MM-DD.</td>
+      </tr>
+<tr>
+        <td><code>postedTo</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>Inclusive end date, YYYY-MM-DD.</td>
+      </tr>
+<tr>
+        <td><code>activeOnly</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>When true (the default), the request sends is_active=true.</td>
+      </tr>
+<tr>
+        <td><code>solicitationNumber</code></td>
+        <td><code>string</code></td>
+        <td>—</td>
+        <td>Exact solicitation number for a one-row lookup (Clay, n8n). Overrides keywords and returns only exact matches.</td>
+      </tr>
+<tr>
+        <td><code>maxItems</code></td>
+        <td><code>integer</code></td>
+        <td><code>100</code></td>
+        <td>Hard cap. The first request asks only for this many rows, and the run stops when that many unique notice IDs are saved. Cannot exceed 2000.</td>
+      </tr>
+<tr>
+        <td><code>includePastAwards</code></td>
+        <td><code>boolean</code></td>
+        <td><code>true</code></td>
+        <td>Enriches each opportunity with live USAspending.gov historical awards for the matching NAICS code (top incumbent, award count, median &amp; total USD).</td>
+      </tr>
+<tr>
+        <td><code>deltaMode</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;off&quot;</code></td>
+        <td>Compare records against previous runs stored in Named KV Store. 'new_only' emits only unseen records; 'new_and_changed' emits new records plus field-level diffs (_delta.changedFields / previousValues). Unchanged rows are skipped and cost $0. Options: <code>off</code>, <code>new_only</code>, <code>new_and_changed</code>.</td>
+      </tr>
+<tr>
+        <td><code>stateStoreName</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;&quot;</code></td>
+        <td>Optional Named Key-Value Store for delta state between scheduled runs. Leave empty to use metricgrid-delta-&lt;actor-name&gt;.</td>
+      </tr>
+<tr>
+        <td><code>webhookUrl</code></td>
+        <td><code>string</code></td>
+        <td><code>&quot;&quot;</code></td>
+        <td>Optional HTTPS endpoint that receives a JSON POST only when new or changed records are detected.</td>
+      </tr>
+<tr>
+        <td><code>flattenForClay</code></td>
+        <td><code>boolean</code></td>
+        <td><code>false</code></td>
+        <td>Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.</td>
+      </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="integrations">
+      <h2>Copy-Paste Integrations (REST API, MCP, Clay &amp; n8n)</h2>
+      <h3>1. Apify Synchronous REST API (cURL / n8n HTTP Request)</h3>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~sam-gov-contracts-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;naicsCode&quot;:&quot;541512&quot;,&quot;activeOnly&quot;:true,&quot;includeUsaspendingIncumbent&quot;:true,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}'</code></pre></div>
+      <h3>2. Claude, Cursor &amp; Windsurf via <code>@metricgrid/mcp-server</code></h3>
+      <p>Install the open-source MIT MCP server (<code>@metricgrid/mcp-server@0.2.1</code>) to call MetricGrid Actors as native AI agent tools:</p>
+      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;metricgrid&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@metricgrid/mcp-server&quot;],
+      &quot;env&quot;: {
+        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+      }
+    }
+  }
+}</code></pre></div>
+      <h3>3. Who Uses This Actor</h3>
+      <ul>
+        <li>GovCon business development &amp; capture teams</li>
+        <li>Federal IT &amp; staffing contractors</li>
+        <li>Defense &amp; aerospace proposal teams</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Do I need a SAM.gov API key to run this Actor?</h3>
+          <p>No. It works out of the box with zero government API keys or registration delays.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How are USAspending.gov incumbents matched?</h3>
+          <p>Each active solicitation is enriched live against USAspending.gov using its NAICS code and awarding agency to surface the top historical recipient and prior contract count.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the cost per solicitation?</h3>
+          <p>$0.0025 per record ($2.50 per 1,000) with a $0 start fee. Apify's $5 free monthly credit covers up to 2,000 solicitations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Related MetricGrid Actors</h2>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <span class="badge badge-ok">Live v0.2</span>
+            <h3><a href="../fmcsa-dot-carrier-extractor/index.html">FMCSA US DOT + MOTUS</a></h3>
+            <p>US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$3.00 / 1k</span>
+            <a href="../fmcsa-dot-carrier-extractor/index.html">View docs &rarr;</a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="badge badge-ok">Live v0.2</span>
+            <h3><a href="../sec-form-d-funding-extractor/index.html">SEC Form D Startups</a></h3>
+            <p>Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$3.00 / 1k</span>
+            <a href="../sec-form-d-funding-extractor/index.html">View docs &rarr;</a>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="badge badge-ok">Live v0.2</span>
+            <h3><a href="../eu-uk-public-tenders-extractor/index.html">EU TED &amp; UK Tenders</a></h3>
+            <p>Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values.</p>
+          </div>
+          <div class="card-footer">
+            <span class="price-tag">$4.00 / 1k</span>
+            <a href="../eu-uk-public-tenders-extractor/index.html">View docs &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>MetricGrid · Public-Record B2B Data Pipelines · Updated 22 Dec 2026</span>
+      <span>
+        <a href="https://apify.com/metricgrid">Apify Store</a> ·
+        <a href="https://www.npmjs.com/package/@metricgrid/mcp-server">npm MCP Server</a> ·
+        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub</a> ·
+        <a href="../../llms.txt">llms.txt</a> ·
+        <a href="../../sitemap.xml">sitemap.xml</a>
+      </span>
+    </div>
+  </footer>
+  <script src="../../assets/affiliate.js"></script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

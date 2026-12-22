@@ -1,54 +1,174 @@
-# MetricGrid — Full Agent & Developer Catalog (v0.2)
+# MetricGrid — Full Technical & AEO Reference
 
-Homepage: https://metricgrid.github.io
-Apify Profile: https://apify.com/metricgrid
-MCP Server: npx -y @metricgrid/mcp-server (env: APIFY_TOKEN)
-Sync REST Endpoint: POST https://api.apify.com/v2/acts/{actorId}/run-sync-get-dataset-items?clean=true&format=json
+Site: https://metricgrid.github.io
+Updated: 2026-12-22
+MCP Server: npx -y @metricgrid/mcp-server (v0.2.1, MIT, requires APIFY_TOKEN)
+Pricing Standard: Pay-Per-Event, $0 start fee, automatic Bronze (-10%) / Silver (-20%) / Gold (-30%) Apify tier discounts, $0 charge on unchanged records in deltaMode.
 
-## Shared v0.2 Parameters (All 5 Actors)
-- `deltaMode`: "off" (default) | "new_only" | "new_and_changed" — $0 billed on unchanged rows; returns `[{"_status":"no_changes"}]` when no delta exists
-- `stateStoreName`: string — Apify Named Key-Value Store for persisting delta snapshots across scheduled runs
-- `webhookUrl`: string — HTTPS URL receiving a JSON POST only when new or changed records exist
-- `flattenForClay`: boolean (default false) — Hoists `_signals`, `_delta`, contacts, and enrichment summaries to flat top-level columns
+## FMCSA US DOT + 2026 MOTUS Insurance (metricgrid/fmcsa-dot-carrier-extractor)
+- Docs URL: https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/
+- Apify URL: https://apify.com/metricgrid/fmcsa-dot-carrier-extractor
+- Status: Live v0.2 (Verified OK · 22 Dec 2026)
+- Category: Logistics & SaaS
+- Official Sources: FMCSA Motor Carrier Census; DOT Socrata 2026 MOTUS Insurance; FMCSA Authority & Out-of-Service Orders
+- Pricing: $0.003/record ($3.00/1k), event `record-extracted`, $0 start fee
+- Single-Row Key: `dotNumber` | API Keys Needed: None (0 government API keys)
+- Summary: Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals.
+- Input Parameters (16): phyState (string), minPowerUnits (integer), maxPowerUnits (integer), minDrivers (integer), maxDrivers (integer), carrierOperation (string), addedAfter (string), addedBefore (string), cargo (array), dotNumber (string), maxItems (integer), includeMotusJoin (boolean), deltaMode (string), stateStoreName (string), webhookUrl (string), flattenForClay (boolean)
+- Q: Does this work after the 2026 FMCSA SAFER to MOTUS migration?
+  A: Yes. It queries the official DOT Socrata MOTUS datasets directly for insurance filings, authority status, and out-of-service orders instead of scraping deprecated SAFER HTML tables.
+- Q: How much does it cost to enrich 1,000 USDOT carriers?
+  A: $3.00 per 1,000 records ($0.003 per carrier) with a $0 start fee. Apify's $5 free monthly credit covers about 1,666 carriers, and Bronze/Silver/Gold tiers receive automatic 10%, 20%, and 30% discounts.
+- Q: Can I enrich a single USDOT number from Clay.com?
+  A: Yes. Pass dotNumber with flattenForClay: true to receive flat top-level columns for insurance renewal window, authority status, and fleet size without writing nested JSON formulas.
 
----
+## SEC Form D Startups & Net-New Raises (metricgrid/sec-form-d-funding-extractor)
+- Docs URL: https://metricgrid.github.io/actors/sec-form-d-funding-extractor/
+- Apify URL: https://apify.com/metricgrid/sec-form-d-funding-extractor
+- Status: Live v0.2 (Verified OK · 22 Dec 2026)
+- Category: Sales & Funding
+- Official Sources: SEC EDGAR Form D & Form D/A XML; Historical Form D Amendment Diffs
+- Pricing: $0.003/record ($3.00/1k), event `record-extracted`, $0 start fee
+- Single-Row Key: `cik` | API Keys Needed: None (direct SEC EDGAR XML)
+- Summary: Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.
+- Input Parameters (13): startDate (string), endDate (string), minOfferingAmount (integer), maxOfferingAmount (integer), industryGroup (string), state (string), cik (string), maxItems (integer), excludePooledFunds (boolean), deltaMode (string), stateStoreName (string), webhookUrl (string), flattenForClay (boolean)
+- Q: How does excludePooledFunds filter out hedge funds and SPVs?
+  A: It inspects the SEC Form D XML industryGroupType, federalExemptionsExclusions (3C.1 / 3C.7), and entity-name patterns to remove pooled investment funds, REITs, and SPVs—typically cutting 60–70% of non-startup noise.
+- Q: Why does Form D/A net-new capital matter?
+  A: Form D/A amendments report cumulative totalAmountSold, not incremental dollars. This Actor compares prior filings for the same issuer to compute netNewCapitalSold so you never double-count an old round.
+- Q: How does deltaMode prevent paying twice for the same filing?
+  A: Set deltaMode: "new_only" with a stateStoreName. Previously seen accession numbers emit zero billable events ($0 cost).
 
-## 1. FMCSA US DOT + 2026 MOTUS Insurance & Authority
-- Slug: `metricgrid/fmcsa-dot-carrier-extractor`
-- Actor ID: `WDGGrFaaUrFBqWQCS`
-- MCP Tool: `lookup_fmcsa_carrier`
-- Base Price: $3.00 / 1,000 carriers (no API key)
-- Inputs: `dotNumber` (single lookup), `phyState`, `minPowerUnits`, `maxPowerUnits`, `minDrivers`, `maxDrivers`, `carrierOperation` ("A"|"B"|"C"), `addedAfter`, `addedBefore`, `cargo` (string[]), `maxItems` (1..5000, default 100), `includeMotusJoin` (default true), plus shared v0.2 params
-- Key Output Signals: `_signals.fleetSizeTier`, `_signals.authorityAgeDays`, `_signals.isNewAuthority30d`, `_signals.bipdRenewalWindowDays`, `_signals.daysToBipdRenewal`, `_signals.hasOutOfServiceFlag`, `_signals.motusAuthorityStatus`, `motusInsurance`, `motusAuthority`, `outOfServiceOrder`
+## SAM.gov Contracts + USAspending Incumbents (metricgrid/sam-gov-contracts-extractor)
+- Docs URL: https://metricgrid.github.io/actors/sam-gov-contracts-extractor/
+- Apify URL: https://apify.com/metricgrid/sam-gov-contracts-extractor
+- Status: Live v0.2 (Verified OK · 22 Dec 2026)
+- Category: Procurement & Grants
+- Official Sources: SAM.gov Contract Opportunities; USAspending.gov Historical Award API
+- Pricing: $0.0025/record ($2.50/1k), event `record-extracted`, $0 start fee
+- Single-Row Key: `solicitationNumber` | API Keys Needed: None (0 SAM.gov API keys required)
+- Summary: Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency.
+- Input Parameters (14): keywords (string), naicsCodes (array), setAsideTypes (array), noticeTypes (array), postedFrom (string), postedTo (string), activeOnly (boolean), solicitationNumber (string), maxItems (integer), includePastAwards (boolean), deltaMode (string), stateStoreName (string), webhookUrl (string), flattenForClay (boolean)
+- Q: Do I need a SAM.gov API key to run this Actor?
+  A: No. It works out of the box with zero government API keys or registration delays.
+- Q: How are USAspending.gov incumbents matched?
+  A: Each active solicitation is enriched live against USAspending.gov using its NAICS code and awarding agency to surface the top historical recipient and prior contract count.
+- Q: What is the cost per solicitation?
+  A: $0.0025 per record ($2.50 per 1,000) with a $0 start fee. Apify's $5 free monthly credit covers up to 2,000 solicitations.
 
-## 2. SEC Form D Startups & Net-New Raises
-- Slug: `metricgrid/sec-form-d-funding-extractor`
-- Actor ID: `dprP72ocPDHIp5Y5b`
-- MCP Tool: `search_sec_form_d`
-- Base Price: $3.00 / 1,000 filings (no API key)
-- Inputs: `cik` (single lookup), `startDate`, `endDate` (YYYY-MM-DD), `minOfferingAmount`, `maxOfferingAmount`, `industryGroup`, `state`, `maxItems` (1..500, default 50), `excludePooledFunds` (default false), plus shared v0.2 params
-- Key Output Signals: `_signals.entityClass`, `_signals.isOperatingStartup`, `_signals.isAmendment`, `_signals.priorAmountSold`, `_signals.netNewAmountSold`, `_signals.percentSold`, `_signals.roundSizeTier`, `priorFilingAccession`
+## EU TED & UK Public Tenders + Buyer Contacts (metricgrid/eu-uk-public-tenders-extractor)
+- Docs URL: https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/
+- Apify URL: https://apify.com/metricgrid/eu-uk-public-tenders-extractor
+- Status: Live v0.2 (Verified OK · 22 Dec 2026)
+- Category: Procurement & Grants
+- Official Sources: EU Tenders Electronic Daily (TED API v3); UK Find a Tender Service (OCDS)
+- Pricing: $0.004/record ($4.00/1k), event `result-item`, $0 start fee
+- Single-Row Key: `noticeId` | API Keys Needed: None (TED Search v3 + UK FTS OCDS)
+- Summary: Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.
+- Input Parameters (11): noticeId (string), sourceMode (string), keywords (string), country (string), cpvCode (string), publishedSinceDays (integer), maxItems (integer), deltaMode (string), stateStoreName (string), webhookUrl (string), flattenForClay (boolean)
+- Q: Does it cover both EU member states and post-Brexit UK tenders?
+  A: Yes. It queries both EU TED Search API v3 and UK Find a Tender (OCDS) in one run and normalizes both into identical output fields.
+- Q: Can I filter by CPV sector code and country?
+  A: Yes. Pass cpvPrefix (such as "72" for IT services or "33" for medical equipment) and country codes to pull only relevant tenders.
+- Q: How much does it cost?
+  A: $0.004 per notice ($4.00 per 1,000) with a $0 start fee, automatic 10/20/30% Apify tier discounts, and $0 on unchanged notices in deltaMode.
 
-## 3. SAM.gov Contracts + USAspending Incumbents
-- Slug: `metricgrid/sam-gov-contracts-extractor`
-- Actor ID: `rBfY4nammhKe9o21q`
-- MCP Tool: `search_sam_gov`
-- Base Price: $2.50 / 1,000 notices (no API key)
-- Inputs: `solicitationNumber` (single lookup), `keywords`, `naicsCodes` (string[]), `setAsideTypes` (string[]), `noticeTypes` (string[]), `postedFrom`, `postedTo` (YYYY-MM-DD), `activeOnly` (default true), `maxItems` (1..2000, default 100), `includePastAwards` (default true), plus shared v0.2 params
-- Key Output Signals: `_signals.daysToDeadline`, `_signals.urgencyTier`, `_signals.isSetAside`, `_signals.hasIncumbentHistory`, `_signals.incumbentName`, `pastAwardsBrief`, `contactHygiene.email`
+## UK Companies House + London Gazette KYB (metricgrid/uk-companies-house-extractor)
+- Docs URL: https://metricgrid.github.io/actors/uk-companies-house-extractor/
+- Apify URL: https://apify.com/metricgrid/uk-companies-house-extractor
+- Status: Live v0.2 (Verified OK · 22 Dec 2026)
+- Category: Compliance & KYB
+- Official Sources: UK Companies House Public Registry; The London Gazette Insolvency Notices
+- Pricing: $0.0025/record ($2.50/1k), event `result-item`, $0 start fee
+- Single-Row Key: `companyNumber` | API Keys Needed: None (0 Companies House keys required)
+- Summary: Extracts UK Companies House company profiles, SIC codes, directors, and overdue-accounts flags, then checks The London Gazette for winding-up petitions and insolvency notices to compute a deterministic 0–100 KYB health score.
+- Input Parameters (14): companyNumber (string), searchQuery (string), companyStatus (string), includeOfficers (boolean), maxOfficersPerCompany (integer), includeFilings (boolean), maxFilingsPerCompany (integer), apiKey (string), maxItems (integer), includeGazetteInsolvency (boolean), deltaMode (string), stateStoreName (string), webhookUrl (string), flattenForClay (boolean)
+- Q: Why join Companies House with The London Gazette?
+  A: Winding-up petitions and administration notices often appear in The London Gazette days or weeks before a company's status flips to liquidation on Companies House.
+- Q: Do I need a Companies House API key?
+  A: No. The Actor works out of the box with zero registration or API keys.
+- Q: How is the 0–100 health score calculated?
+  A: It is a deterministic rule-based score deducting points for non-active status, overdue accounts or confirmation statements, insolvency flags, and recent London Gazette notices.
 
-## 4. EU TED & UK Find a Tender Public Procurement
-- Slug: `metricgrid/eu-uk-public-tenders-extractor`
-- Actor ID: `1IME0dAbg0DjdfR1u`
-- MCP Tool: `search_eu_uk_tenders`
-- Base Price: $4.00 / 1,000 notices (no API key)
-- Inputs: `noticeId` (single lookup), `sourceMode` ("BOTH"|"EU_TED"|"UK_FTS", default "BOTH"), `keywords`, `country` (ISO-3), `cpvCode`, `publishedSinceDays` (1..365, default 14), `maxItems` (1..1000, default 25), plus shared v0.2 params
-- Key Output Fields: `source`, `noticeId`, `title`, `buyerName`, `buyerEmail`, `buyerPhone`, `country`, `publicationDate`, `primary_email`, `primary_email_domain`, `signal_has_buyer_contact`, `delta_status`
+## EU & Global KYB, VAT & Sanctions Verifier (metricgrid/eu-global-kyb-sanctions-verifier)
+- Docs URL: https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/
+- Apify URL: https://apify.com/metricgrid/eu-global-kyb-sanctions-verifier
+- Status: Launching Jan 22 (Verified Locally (11/11 tests) · Launches Jan 22)
+- Category: Compliance & KYB
+- Official Sources: EU VIES VAT REST; GLEIF LEI API; France SIRENE; Norway Brreg; Finland PRH YTJ v3; OFAC SDN & EU Consolidated Sanctions
+- Pricing: $0.02/record ($20.00/1k), event `company-verified`, $0 start fee
+- Single-Row Key: `queries` | API Keys Needed: None (6 free official registries + sanctions)
+- Summary: Accepts messy EU VAT IDs, LEIs, registry numbers, or company names, routes each query across official national registries + GLEIF + EU VIES + OFAC/EU sanctions with fuzzy accent/suffix matching, and outputs an audit-ready PASS / REVIEW / FAIL verdict.
+- Input Parameters (11): queries (array), defaultCountry (string), includeVatCheck (boolean), requesterVatNumber (string), includeSanctionsCheck (boolean), sanctionsFuzzyThreshold (number), maxItems (integer), deltaMode (string), stateStoreName (string), webhookUrl (string), flattenForClay (boolean)
+- Q: What happens when EU VIES returns MS_UNAVAILABLE or MS_MAX_CONCURRENT_REQ?
+  A: Unlike naive VAT checkers that throw an error or mark a real customer as invalid, this Actor retries once after 1,500ms and then sets vies.status = "UNAVAILABLE" with verdict = "REVIEW" (VIES_UNAVAILABLE_RETRY)—never a false FAIL.
+- Q: Which registries and sanctions lists are checked in one call?
+  A: EU VIES, GLEIF LEI, France SIRENE, Norway Brreg (including all 3 insolvency flags), Finland PRH YTJ v3, plus US OFAC SDN and the EU Consolidated Sanctions CSV with accent and legal-suffix normalization.
+- Q: How is it priced?
+  A: $0.02 per verified company ($20 per 1,000) with a $0 start fee, 10/20/30% Apify tier discounts, and $0 on unchanged companies in deltaMode.
 
-## 5. UK Companies House + London Gazette KYB
-- Slug: `metricgrid/uk-companies-house-extractor`
-- Actor ID: `sEd1yI3BxAykiWEP0`
-- MCP Tool: `lookup_uk_company`
-- Base Price: $2.50 / 1,000 companies (no API key)
-- Inputs: `companyNumber` (single lookup), `searchQuery` (default "tesco"), `companyStatus` ("all"|"active"|"dissolved"|"liquidation"), `includeOfficers` (default true), `maxOfficersPerCompany` (0..50, default 5), `includeFilings` (default true), `maxFilingsPerCompany` (0..50, default 5), `apiKey` (optional), `maxItems` (1..1000, default 25), `includeGazetteInsolvency` (default true), plus shared v0.2 params
-- Key Output Signals: `signal_health_score` (0..100), `signal_health_band`, `signal_company_age_years`, `gazetteInsolvency`, `accountsOverdue`, `confirmationOverdue`, `hasCharges`
+## US Nonprofits (IRS 990) & Grants.gov Radar (metricgrid/us-nonprofit-990-grants-extractor)
+- Docs URL: https://metricgrid.github.io/actors/us-nonprofit-990-grants-extractor/
+- Apify URL: https://apify.com/metricgrid/us-nonprofit-990-grants-extractor
+- Status: Launching Jan 22 (Verified Locally (8/8 tests) · Launches Jan 22)
+- Category: Procurement & Grants
+- Official Sources: ProPublica IRS Form 990 Multi-Year Filings; Grants.gov Search2 & Opportunity Detail API
+- Pricing: $0.003/record ($3.00/1k), event `record-extracted`, $0 start fee
+- Single-Row Key: `eins` | API Keys Needed: None (ProPublica 990 + Grants.gov)
+- Summary: Supports nonprofit prospecting (IRS 990 multi-year revenue, assets, 3-yr CAGR, NTEE codes), live federal grant monitoring (Grants.gov ceilings, deadlines, contact emails), and EIN-to-grant matching in a single Clay-ready schema.
+- Input Parameters (17): mode (string), query (string), eins (array), state (string), nteeMajorGroup (string), minAnnualRevenueUsd (integer), minNetAssetsUsd (integer), grantStatuses (array), grantAgencyCode (string), minAwardCeilingUsd (integer), maxDaysUntilClose (integer), includeGrantDetails (boolean), maxItems (integer), deltaMode (string), stateStoreName (string), webhookUrl (string), flattenForClay (boolean)
+- Q: What are the three operating modes?
+  A: nonprofit_prospecting searches IRS 990 organizations by keyword/state/revenue; grants_monitor tracks live open Grants.gov opportunities with urgency tiers; ein_grant_match enriches specific EINs with multi-year 990 financials and matched active federal grants.
+- Q: How does it handle messy EIN formats and multi-year 990 filings?
+  A: EINs are automatically zero-padded and normalized to XX-XXXXXXX, and filings are deduplicated by tax year in descending order to compute accurate 3-year revenue CAGR.
+- Q: What does it cost per record?
+  A: $0.003 per record ($3.00 per 1,000) with a $0 start fee and $0 on unchanged rows in deltaMode.
+
+## SEC Form 8-K C-Suite, Cyber & M&A Radar (metricgrid/sec-8k-material-events-radar)
+- Docs URL: https://metricgrid.github.io/actors/sec-8k-material-events-radar/
+- Apify URL: https://apify.com/metricgrid/sec-8k-material-events-radar
+- Status: Launching Jan 22 (Verified Locally (10/10 tests) · Launches Jan 22)
+- Category: Sales & Funding
+- Official Sources: SEC EDGAR Form 8-K Index; Primary 8-K HTML Filing Body Parser
+- Pricing: $0.004/record ($4.00/1k), event `filing-extracted`, $0 start fee
+- Single-Row Key: `tickers` | API Keys Needed: None (direct SEC EDGAR EFTS + Primary Docs)
+- Summary: Goes beyond SEC header metadata by fetching and parsing the actual 8-K primary document body to extract departing/incoming C-Suite names and titles (Item 5.02), material cybersecurity breach disclosures (Item 1.05), M&A deals (Item 1.01/2.01), and idempotent eventIds for webhooks.
+- Input Parameters (13): startDate (string), endDate (string), itemCodes (array), tickers (array), ciks (array), keyword (string), parsePrimaryDocument (boolean), enrichCompanyMeta (boolean), maxItems (integer), deltaMode (string), stateStoreName (string), webhookUrl (string), flattenForClay (boolean)
+- Q: Why parse the primary 8-K HTML document instead of just the EDGAR index?
+  A: The EDGAR index only tells you "Item 5.02" occurred—not whether a CEO resigned, a new CFO was appointed, or a board member retired. Parsing the primary document extracts the actual role, action, and concise summary.
+- Q: Can I wire this into n8n or Slack webhooks without duplicate alerts?
+  A: Yes. Every record includes a deterministic eventId plus deltaMode: "new_only" so scheduled runs only emit brand-new filings and charge $0 on already-seen filings.
+- Q: How much does it cost?
+  A: $0.004 per filing ($4.00 per 1,000) with a $0 start fee and automatic Bronze/Silver/Gold tier discounts.
+
+## Biotech & MedTech Clinical Trials + FDA 510(k) Radar (metricgrid/biotech-medtech-clinical-fda-radar)
+- Docs URL: https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/
+- Apify URL: https://apify.com/metricgrid/biotech-medtech-clinical-fda-radar
+- Status: Launching Jan 22 (Verified Locally (7/7 tests) · Launches Jan 22)
+- Category: Sales & Funding
+- Official Sources: ClinicalTrials.gov API v2; OpenFDA 510(k) & PMA Device Clearances; OpenFDA Drugs@FDA
+- Pricing: $0.0045/record ($4.50/1k), event `record-extracted`, $0 start fee
+- Single-Row Key: `nctIds` | API Keys Needed: None (ClinicalTrials.gov v2 + OpenFDA)
+- Summary: Combines pre-recruiting and active clinical trials from ClinicalTrials.gov v2 with OpenFDA device clearances and drug approvals, automatically classifying sponsors as FIRST_TIME_OR_EMERGING vs ESTABLISHED_INCUMBENT to surface high-intent CRO, lab, and regulatory consulting leads.
+- Input Parameters (13): mode (string), conditionOrKeyword (string), trialStatuses (array), industrySponsorsOnly (boolean), emergingSponsorsOnly (boolean), fdaSources (array), lookbackDays (integer), openFdaApiKey (string), maxItems (integer), deltaMode (string), stateStoreName (string), webhookUrl (string), flattenForClay (boolean)
+- Q: How does the FIRST_TIME_OR_EMERGING sponsor classifier work?
+  A: It cross-checks each industry sponsor against historical trial counts and incumbent pharma patterns so CROs and MedTech vendors can separate emerging biotechs needing outside help from Big Pharma with in-house teams.
+- Q: Does it cover both clinical trials and FDA device clearances?
+  A: Yes. It supports ClinicalTrials.gov v2 studies as well as OpenFDA 510(k), PMA, and Drugs@FDA clearances in one normalized schema.
+- Q: What is the price per record?
+  A: $0.0045 per record ($4.50 per 1,000) with a $0 start fee and $0 on unchanged records in deltaMode.
+
+## Shopify App Store Listings, Pricing & Reviews (metricgrid/shopify-app-store-extractor)
+- Docs URL: https://metricgrid.github.io/actors/shopify-app-store-extractor/
+- Apify URL: https://apify.com/metricgrid/shopify-app-store-extractor
+- Status: Launching Jan 22 (Verified Private (0.1.2) · Launches Jan 22)
+- Category: Logistics & SaaS
+- Official Sources: Shopify App Store Category & App Pages
+- Pricing: $0.002/record ($2.00/1k), event `result-item`, $0 start fee
+- Single-Row Key: `appUrl` | API Keys Needed: None
+- Summary: Extracts clean, structured Shopify App Store records—app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings—at $2.00 per 1,000 apps with a $0 start fee.
+- Input Parameters (6): appUrlOrSlug (string), searchQuery (string), categoryUrl (string), includeReviews (boolean), maxReviewsPerApp (integer), maxItems (integer)
+- Q: When will Shopify App Store Extractor be public on Apify Store?
+  A: It is already built and verified privately (v0.1.2) and holds Slot #1 in our Jan 22, 2027 Apify Store publish batch.
+- Q: How does pricing compare to other Shopify App Store scrapers?
+  A: It is priced at $0.002 per app record ($2.00 per 1,000) with a $0 start fee—less than 1/20th the cost of $0.05/app competitors—and includes automatic 10/20/30% tier discounts.
