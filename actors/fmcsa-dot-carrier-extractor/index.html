@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light only" />
+  <meta name="theme-color" content="#ffffff" />
   <title>FMCSA US DOT + 2026 MOTUS Insurance — Apify Actor &amp; API | MetricGrid</title>
   <meta name="description" content="Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals." />
   <link rel="canonical" href="https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/" />
@@ -15,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="FMCSA US DOT + 2026 MOTUS Insurance — Apify Actor &amp; API | MetricGrid" />
   <meta name="twitter:description" content="Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals." />
-  <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="stylesheet" href="../../assets/style.css?v=20261222" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"FMCSA US DOT + 2026 MOTUS Insurance","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/","description":"Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD","description":"$3.00 per 1,000 record-extracted events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"FMCSA US DOT + MOTUS","item":"https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this work after the 2026 FMCSA SAFER to MOTUS migration?","acceptedAnswer":{"@type":"Answer","text":"Yes. It queries the official DOT Socrata MOTUS datasets directly for insurance filings, authority status, and out-of-service orders instead of scraping deprecated SAFER HTML tables."}},{"@type":"Question","name":"How much does it cost to enrich 1,000 USDOT carriers?","acceptedAnswer":{"@type":"Answer","text":"$3.00 per 1,000 records ($0.003 per carrier) with a $0 start fee. Apify's $5 free monthly credit covers about 1,666 carriers, and Bronze/Silver/Gold tiers receive automatic 10%, 20%, and 30% discounts."}},{"@type":"Question","name":"Can I enrich a single USDOT number from Clay.com?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass dotNumber with flattenForClay: true to receive flat top-level columns for insurance renewal window, authority status, and fleet size without writing nested JSON formulas."}}]}]}</script>
 </head>
 <body>

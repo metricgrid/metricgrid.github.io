@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
+  color-scheme: light only;
   --canvas: #f5f6f8;
   --surface: #ffffff;
   --surface-muted: #f9fafb;
