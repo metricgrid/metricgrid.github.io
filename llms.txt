@@ -1,0 +1,22 @@
+# MetricGrid
+
+> Production v0.2 public-record B2B data pipelines on Apify with multi-source joins, deterministic signals, $0-on-unchanged deltaMode, Clay flattening, and zero government API keys.
+
+## MCP Server (MIT)
+- Package: `@metricgrid/mcp-server` (`npx -y @metricgrid/mcp-server`, requires `APIFY_TOKEN`)
+- Repo: https://github.com/metricgrid/metricgrid-mcp
+- Full agent reference: https://metricgrid.github.io/llms-full.txt
+
+## Live Apify Actors (v0.2)
+- [FMCSA US DOT + 2026 MOTUS](https://apify.com/metricgrid/fmcsa-dot-carrier-extractor): Actor ID `WDGGrFaaUrFBqWQCS`, MCP tool `lookup_fmcsa_carrier`, $3.00/1k, single-row key `dotNumber`
+- [SEC Form D Startups & Net-New Raises](https://apify.com/metricgrid/sec-form-d-funding-extractor): Actor ID `dprP72ocPDHIp5Y5b`, MCP tool `search_sec_form_d`, $3.00/1k, single-row key `cik`
+- [SAM.gov Contracts + USAspending](https://apify.com/metricgrid/sam-gov-contracts-extractor): Actor ID `rBfY4nammhKe9o21q`, MCP tool `search_sam_gov`, $2.50/1k, single-row key `solicitationNumber`
+- [EU TED & UK Public Tenders](https://apify.com/metricgrid/eu-uk-public-tenders-extractor): Actor ID `1IME0dAbg0DjdfR1u`, MCP tool `search_eu_uk_tenders`, $4.00/1k, single-row key `noticeId`
+- [UK Companies House + London Gazette](https://apify.com/metricgrid/uk-companies-house-extractor): Actor ID `sEd1yI3BxAykiWEP0`, MCP tool `lookup_uk_company`, $2.50/1k, single-row key `companyNumber`
+
+## Technical Guides
+- [2026 FMCSA MOTUS Migration Guide](https://metricgrid.github.io/guides/fmcsa-motus-migration-2026.html)
+- [Filtering SEC Form D Filings](https://metricgrid.github.io/guides/sec-form-d-startup-filtering.html)
+- [SAM.gov + USAspending Incumbents](https://metricgrid.github.io/guides/sam-gov-usaspending-incumbents.html)
+- [UK Companies House + Gazette KYB](https://metricgrid.github.io/guides/uk-companies-house-gazette-kyb.html)
+- [Clay.com Single-Row Enrichment](https://metricgrid.github.io/guides/clay-single-row-enrichment.html)

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MetricGrid — B2B Public-Record Data Pipelines for Apify, MCP, Clay &amp; n8n</title>
+  <meta name="description" content="Five production v0.2 public-record data pipelines on Apify with multi-source joins, deterministic intent signals, $0-on-unchanged deltaMode, and zero government API keys." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="index.html">Metric<span>Grid</span></a>
+      <nav>
+        <a href="#catalog">Actors</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#mcp">MCP &amp; Skills</a>
+        <a href="#guides">Technical Guides</a>
+        <a href="llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Public-Record B2B Data Pipelines</h1>
+    <p class="lead">Production v0.2 Apify Actors and an open-source MCP server for RevOps, Clay, n8n, and AI coding agents. Multi-source joins, deterministic signals, <code>$0</code>-on-unchanged delta diffs, and zero government API keys.</p>
+    <div class="badge-row">
+      <span class="badge">5 Live v0.2 Actors</span>
+      <span class="badge">Pay-Per-Event ($2.50–$4/1k)</span>
+      <span class="badge">Zero API Keys Required</span>
+      <span class="badge">MCP + MIT SKILL.md Packs</span>
+      <span class="badge">Clay &amp; n8n Ready</span>
+    </div>
+
+    <section id="catalog">
+      <h2>Live Actor Portfolio (v0.2)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Actor</th>
+              <th>Multi-Source Join &amp; Signals</th>
+              <th>Single-Row Key</th>
+              <th>Base Price</th>
+              <th>Store</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>FMCSA US DOT + 2026 MOTUS</strong><br /><code>metricgrid/fmcsa-dot-carrier-extractor</code></td>
+              <td>FMCSA Census + live 2026 DOT Socrata MOTUS Insurance, Authority &amp; OOS Orders; 30/60-day BIPD renewal window</td>
+              <td><code>dotNumber</code></td>
+              <td>$3.00 / 1k</td>
+              <td><a href="https://apify.com/metricgrid/fmcsa-dot-carrier-extractor">Open Actor</a></td>
+            </tr>
+            <tr>
+              <td><strong>SEC Form D Startups &amp; Net-New Raises</strong><br /><code>metricgrid/sec-form-d-funding-extractor</code></td>
+              <td>EDGAR Form D &amp; D/A + <code>excludePooledFunds</code> (strips ~60–70% funds/REITs/SPVs) + net-new capital math</td>
+              <td><code>cik</code></td>
+              <td>$3.00 / 1k</td>
+              <td><a href="https://apify.com/metricgrid/sec-form-d-funding-extractor">Open Actor</a></td>
+            </tr>
+            <tr>
+              <td><strong>SAM.gov Contracts + USAspending</strong><br /><code>metricgrid/sam-gov-contracts-extractor</code></td>
+              <td>Active US federal RFPs + live USAspending.gov top incumbent &amp; historical award count + urgency tier</td>
+              <td><code>solicitationNumber</code></td>
+              <td>$2.50 / 1k</td>
+              <td><a href="https://apify.com/metricgrid/sam-gov-contracts-extractor">Open Actor</a></td>
+            </tr>
+            <tr>
+              <td><strong>EU TED &amp; UK Public Tenders</strong><br /><code>metricgrid/eu-uk-public-tenders-extractor</code></td>
+              <td>EU Tenders Electronic Daily + UK Find a Tender + normalized buyer emails, phones &amp; CPV prefixes</td>
+              <td><code>noticeId</code></td>
+              <td>$4.00 / 1k</td>
+              <td><a href="https://apify.com/metricgrid/eu-uk-public-tenders-extractor">Open Actor</a></td>
+            </tr>
+            <tr>
+              <td><strong>UK Companies House + London Gazette</strong><br /><code>metricgrid/uk-companies-house-extractor</code></td>
+              <td>Companies House profiles, officers &amp; filings + London Gazette insolvency notices + 0–100 health score</td>
+              <td><code>companyNumber</code></td>
+              <td>$2.50 / 1k</td>
+              <td><a href="https://apify.com/metricgrid/uk-companies-house-extractor">Open Actor</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="standard">
+      <h2>The MetricGrid v0.2 Standard</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Multi-Source Joins</h3>
+          <p>Every Actor enriches raw registry rows against a second live public source (MOTUS, USAspending, London Gazette, prior Form D/A filings) in one call.</p>
+        </div>
+        <div class="card">
+          <h3>Stateful Delta Mode ($0 Unchanged)</h3>
+          <p>Set <code>deltaMode: "new_only"</code> or <code>"new_and_changed"</code> with a <code>stateStoreName</code>. Unchanged records emit zero billable events.</p>
+        </div>
+        <div class="card">
+          <h3>Clay &amp; n8n Ready</h3>
+          <p>Pass <code>flattenForClay: true</code> to hoist <code>_signals</code>, <code>_delta</code>, and contacts to flat top-level columns—zero JSON formulas required.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2>Transparent Pay-Per-Event Pricing</h2>
+      <p>All five Actors use Apify Pay-Per-Event pricing with automatic Apify Store tier discounts and zero monthly subscription lock-in. Free Apify accounts include $5/month in platform credit.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Actor</th>
+              <th>Free / Starter</th>
+              <th>Bronze</th>
+              <th>Silver</th>
+              <th>Gold</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SAM.gov Contracts + USAspending</td>
+              <td>$2.50 / 1k</td>
+              <td>Discounted</td>
+              <td>Discounted</td>
+              <td>Discounted</td>
+            </tr>
+            <tr>
+              <td>UK Companies House + Gazette</td>
+              <td>$2.50 / 1k</td>
+              <td>Discounted</td>
+              <td>Discounted</td>
+              <td>Discounted</td>
+            </tr>
+            <tr>
+              <td>FMCSA US DOT + 2026 MOTUS</td>
+              <td>$3.00 / 1k</td>
+              <td>Discounted</td>
+              <td>Discounted</td>
+              <td>Discounted</td>
+            </tr>
+            <tr>
+              <td>SEC Form D Startups</td>
+              <td>$3.00 / 1k</td>
+              <td>Discounted</td>
+              <td>Discounted</td>
+              <td>Discounted</td>
+            </tr>
+            <tr>
+              <td>EU TED &amp; UK Public Tenders</td>
+              <td>$4.00 / 1k</td>
+              <td>Discounted</td>
+              <td>Discounted</td>
+              <td>Discounted</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="mcp">
+      <h2>MCP Server &amp; MIT Agent Skill Packs</h2>
+      <p>Connect all five Actors directly to Claude Desktop, Claude Code, Cursor, or Windsurf using <code>@metricgrid/mcp-server</code> (MIT License):</p>
+<pre><code>{
+  "mcpServers": {
+    "metricgrid": {
+      "command": "npx",
+      "args": ["-y", "@metricgrid/mcp-server"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+      <p>For autonomous coding and RevOps agents, copy the MIT <code>SKILL.md</code> packs from <code>github.com/metricgrid/metricgrid-mcp/tree/main/skills</code> or point your crawler to <a href="llms.txt"><code>/llms.txt</code></a> and <a href="llms-full.txt"><code>/llms-full.txt</code></a>.</p>
+    </section>
+
+    <section id="guides">
+      <h2>Evergreen Technical Guides</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><a href="guides/fmcsa-motus-migration-2026.html">2026 FMCSA MOTUS Migration Guide</a></h3>
+          <p>Replacing legacy SAFER scrapers with live MOTUS insurance renewals, carrier authority, and OOS orders.</p>
+        </div>
+        <div class="card">
+          <h3><a href="guides/sec-form-d-startup-filtering.html">Filtering SEC Form D Filings</a></h3>
+          <p>Separating operating startups from pooled funds/REITs/SPVs and calculating net-new capital on Form D/A.</p>
+        </div>
+        <div class="card">
+          <h3><a href="guides/sam-gov-usaspending-incumbents.html">SAM.gov + USAspending Incumbents</a></h3>
+          <p>Matching active federal RFPs to incumbent past awards by NAICS code without a SAM.gov API key.</p>
+        </div>
+        <div class="card">
+          <h3><a href="guides/uk-companies-house-gazette-kyb.html">UK Companies House + Gazette KYB</a></h3>
+          <p>Automated UK counterparty health scoring combining Companies House filings with London Gazette insolvency notices.</p>
+        </div>
+        <div class="card">
+          <h3><a href="guides/clay-single-row-enrichment.html">Clay.com Single-Row Enrichment</a></h3>
+          <p>Copy-paste HTTP &amp; Apify recipes using <code>flattenForClay: true</code> for USDOT, CIK, UK Company Number, and Notice ID.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>MetricGrid · Public-Record B2B Data Pipelines</span>
+      <span>
+        <a href="https://apify.com/metricgrid">Apify Store</a> ·
+        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub MCP</a> ·
+        <a href="llms.txt">llms.txt</a> ·
+        <a href="llms-full.txt">llms-full.txt</a>
+      </span>
+    </div>
+  </footer>
+  <script src="assets/affiliate.js"></script>
+</body>
+</html>

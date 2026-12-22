@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UK Companies House + London Gazette: Automated KYB & Insolvency Risk Scoring — MetricGrid</title>
+  <meta name="description" content="Run automated UK counterparty KYB checks combining Companies House profiles, officers, and filings with London Gazette insolvency notices—no API key required." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../index.html">Metric<span>Grid</span></a>
+      <nav>
+        <a href="../index.html#catalog">Actors</a>
+        <a href="../index.html#mcp">MCP &amp; Skills</a>
+        <a href="../index.html#guides">All Guides</a>
+        <a href="../llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="breadcrumb"><a href="../index.html">MetricGrid</a> / Guides</div>
+    <h1>UK Companies House + London Gazette: Automated KYB &amp; Insolvency Risk Scoring Without an API Key</h1>
+    <p class="lead">Checking only a UK company's Companies House status misses early insolvency signals. Winding-up petitions and administrator notices often appear in The Gazette (London Gazette) before Companies House updates the company profile.</p>
+
+    <h2>The KYB Blind Spot</h2>
+    <p>A counterparty can show <code>companyStatus: "active"</code> on Companies House while already facing a winding-up petition in The Gazette, overdue confirmation statements, or overdue annual accounts.</p>
+
+    <h2>Deterministic 0–100 Health Scoring</h2>
+    <p><a href="https://apify.com/metricgrid/uk-companies-house-extractor"><code>metricgrid/uk-companies-house-extractor</code></a> (<code>sEd1yI3BxAykiWEP0</code>) joins Companies House profiles, directors, and recent filings with <code>thegazette.co.uk/insolvency/notice/data.json</code> whenever <code>includeGazetteInsolvency: true</code> (default) and outputs a deterministic 0–100 score (<code>signal_health_score</code>) and band (<code>signal_health_band</code>).</p>
+
+    <h2>Example v0.2 Payload: Single-Company KYB Lookup</h2>
+<pre><code>{
+  "companyNumber": "00445790",
+  "includeOfficers": true,
+  "maxOfficersPerCompany": 5,
+  "includeFilings": true,
+  "maxFilingsPerCompany": 5,
+  "includeGazetteInsolvency": true,
+  "flattenForClay": true
+}</code></pre>
+
+    <h2>Sample Verified Output</h2>
+<pre><code>{
+  "companyNumber": "00445790",
+  "companyName": "TESCO PLC",
+  "companyStatus": "Active",
+  "dateOfCreation": "27 November 1947",
+  "accountsOverdue": false,
+  "confirmationOverdue": false,
+  "hasCharges": false,
+  "gazetteInsolvency": { "source": "thegazette.co.uk", "noticeCount": 0 },
+  "signal_health_score": 100,
+  "signal_health_band": "strong",
+  "signal_company_age_years": 79,
+  "delta_status": "new"
+}</code></pre>
+
+    <div class="callout">
+      <strong>Zero API key setup:</strong> Leave <code>apiKey</code> empty to use public Companies House endpoints, or pass your own key if you prefer. Also available via MCP tool <code>lookup_uk_company</code> ($2.50/1k).
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>MetricGrid · Public-Record B2B Data Pipelines</span>
+      <span>
+        <a href="https://apify.com/metricgrid">Apify Store</a> ·
+        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub MCP</a> ·
+        <a href="../llms.txt">llms.txt</a>
+      </span>
+    </div>
+  </footer>
+  <script src="../assets/affiliate.js"></script>
+</body>
+</html>

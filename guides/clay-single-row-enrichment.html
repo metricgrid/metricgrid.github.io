@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clay.com Single-Row Enrichment Guide — MetricGrid</title>
+  <meta name="description" content="Copy-paste Clay HTTP API and Apify integration recipes using flattenForClay: true for USDOT numbers, UK company numbers, SEC CIKs, solicitation numbers, and EU/UK tender IDs." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../index.html">Metric<span>Grid</span></a>
+      <nav>
+        <a href="../index.html#catalog">Actors</a>
+        <a href="../index.html#mcp">MCP &amp; Skills</a>
+        <a href="../index.html#guides">All Guides</a>
+        <a href="../llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="breadcrumb"><a href="../index.html">MetricGrid</a> / Guides</div>
+    <h1>Clay.com Single-Row Enrichment Guide (<code>flattenForClay: true</code>)</h1>
+    <p class="lead">Every MetricGrid v0.2 Actor supports single-row ID lookup and <code>flattenForClay: true</code>, hoisting nested <code>_signals</code>, <code>_delta</code>, contacts, and join fields to top-level columns so you never have to write nested JSON formulas in Clay.</p>
+
+    <h2>Universal Clay HTTP API Setup</h2>
+    <ol>
+      <li>In Clay, add an <strong>HTTP API</strong> enrichment column (or use Clay's native Apify integration).</li>
+      <li><strong>Method:</strong> <code>POST</code></li>
+      <li><strong>Endpoint:</strong> <code>https://api.apify.com/v2/acts/{ACTOR_ID}/run-sync-get-dataset-items?clean=true&amp;format=json</code></li>
+      <li><strong>Header:</strong> <code>Authorization: Bearer YOUR_APIFY_TOKEN</code> and <code>Content-Type: application/json</code></li>
+      <li>Set <code>"flattenForClay": true</code> in the JSON body so every signal lands in its own column.</li>
+    </ol>
+
+    <h2>Copy-Paste Single-Row Recipes (All 5 Actors)</h2>
+
+    <h3>1. Enrich by USDOT Number (FMCSA + 2026 MOTUS)</h3>
+    <p><strong>Actor ID:</strong> <code>WDGGrFaaUrFBqWQCS</code> · <a href="https://apify.com/metricgrid/fmcsa-dot-carrier-extractor">Open Actor</a></p>
+<pre><code>{
+  "dotNumber": "{{USDOT}}",
+  "includeMotusJoin": true,
+  "flattenForClay": true
+}</code></pre>
+
+    <h3>2. Enrich by UK Company Number (Companies House + Gazette KYB)</h3>
+    <p><strong>Actor ID:</strong> <code>sEd1yI3BxAykiWEP0</code> · <a href="https://apify.com/metricgrid/uk-companies-house-extractor">Open Actor</a></p>
+<pre><code>{
+  "companyNumber": "{{Company Number}}",
+  "includeOfficers": true,
+  "includeFilings": true,
+  "includeGazetteInsolvency": true,
+  "flattenForClay": true
+}</code></pre>
+
+    <h3>3. Enrich by SEC CIK (Form D Net-New Funding)</h3>
+    <p><strong>Actor ID:</strong> <code>dprP72ocPDHIp5Y5b</code> · <a href="https://apify.com/metricgrid/sec-form-d-funding-extractor">Open Actor</a></p>
+<pre><code>{
+  "cik": "{{SEC CIK}}",
+  "excludePooledFunds": true,
+  "flattenForClay": true
+}</code></pre>
+
+    <h3>4. Enrich by SAM.gov Solicitation Number (+ USAspending Incumbent)</h3>
+    <p><strong>Actor ID:</strong> <code>rBfY4nammhKe9o21q</code> · <a href="https://apify.com/metricgrid/sam-gov-contracts-extractor">Open Actor</a></p>
+<pre><code>{
+  "solicitationNumber": "{{Solicitation Number}}",
+  "includePastAwards": true,
+  "flattenForClay": true
+}</code></pre>
+
+    <h3>5. Enrich by EU TED / UK FTS Notice ID (Buyer Contacts)</h3>
+    <p><strong>Actor ID:</strong> <code>1IME0dAbg0DjdfR1u</code> · <a href="https://apify.com/metricgrid/eu-uk-public-tenders-extractor">Open Actor</a></p>
+<pre><code>{
+  "noticeId": "{{Notice ID}}",
+  "flattenForClay": true
+}</code></pre>
+
+    <div class="callout">
+      <strong>Cost check:</strong> Single-row lookups use the exact same Pay-Per-Event rates ($2.50–$4.00 per 1,000 rows—i.e., $0.0025–$0.004 per enriched Clay row).
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>MetricGrid · Public-Record B2B Data Pipelines</span>
+      <span>
+        <a href="https://apify.com/metricgrid">Apify Store</a> ·
+        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub MCP</a> ·
+        <a href="../llms.txt">llms.txt</a>
+      </span>
+    </div>
+  </footer>
+  <script src="../assets/affiliate.js"></script>
+</body>
+</html>

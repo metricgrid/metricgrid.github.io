@@ -1,0 +1,54 @@
+# MetricGrid — Full Agent & Developer Catalog (v0.2)
+
+Homepage: https://metricgrid.github.io
+Apify Profile: https://apify.com/metricgrid
+MCP Server: npx -y @metricgrid/mcp-server (env: APIFY_TOKEN)
+Sync REST Endpoint: POST https://api.apify.com/v2/acts/{actorId}/run-sync-get-dataset-items?clean=true&format=json
+
+## Shared v0.2 Parameters (All 5 Actors)
+- `deltaMode`: "off" (default) | "new_only" | "new_and_changed" — $0 billed on unchanged rows; returns `[{"_status":"no_changes"}]` when no delta exists
+- `stateStoreName`: string — Apify Named Key-Value Store for persisting delta snapshots across scheduled runs
+- `webhookUrl`: string — HTTPS URL receiving a JSON POST only when new or changed records exist
+- `flattenForClay`: boolean (default false) — Hoists `_signals`, `_delta`, contacts, and enrichment summaries to flat top-level columns
+
+---
+
+## 1. FMCSA US DOT + 2026 MOTUS Insurance & Authority
+- Slug: `metricgrid/fmcsa-dot-carrier-extractor`
+- Actor ID: `WDGGrFaaUrFBqWQCS`
+- MCP Tool: `lookup_fmcsa_carrier`
+- Base Price: $3.00 / 1,000 carriers (no API key)
+- Inputs: `dotNumber` (single lookup), `phyState`, `minPowerUnits`, `maxPowerUnits`, `minDrivers`, `maxDrivers`, `carrierOperation` ("A"|"B"|"C"), `addedAfter`, `addedBefore`, `cargo` (string[]), `maxItems` (1..5000, default 100), `includeMotusJoin` (default true), plus shared v0.2 params
+- Key Output Signals: `_signals.fleetSizeTier`, `_signals.authorityAgeDays`, `_signals.isNewAuthority30d`, `_signals.bipdRenewalWindowDays`, `_signals.daysToBipdRenewal`, `_signals.hasOutOfServiceFlag`, `_signals.motusAuthorityStatus`, `motusInsurance`, `motusAuthority`, `outOfServiceOrder`
+
+## 2. SEC Form D Startups & Net-New Raises
+- Slug: `metricgrid/sec-form-d-funding-extractor`
+- Actor ID: `dprP72ocPDHIp5Y5b`
+- MCP Tool: `search_sec_form_d`
+- Base Price: $3.00 / 1,000 filings (no API key)
+- Inputs: `cik` (single lookup), `startDate`, `endDate` (YYYY-MM-DD), `minOfferingAmount`, `maxOfferingAmount`, `industryGroup`, `state`, `maxItems` (1..500, default 50), `excludePooledFunds` (default false), plus shared v0.2 params
+- Key Output Signals: `_signals.entityClass`, `_signals.isOperatingStartup`, `_signals.isAmendment`, `_signals.priorAmountSold`, `_signals.netNewAmountSold`, `_signals.percentSold`, `_signals.roundSizeTier`, `priorFilingAccession`
+
+## 3. SAM.gov Contracts + USAspending Incumbents
+- Slug: `metricgrid/sam-gov-contracts-extractor`
+- Actor ID: `rBfY4nammhKe9o21q`
+- MCP Tool: `search_sam_gov`
+- Base Price: $2.50 / 1,000 notices (no API key)
+- Inputs: `solicitationNumber` (single lookup), `keywords`, `naicsCodes` (string[]), `setAsideTypes` (string[]), `noticeTypes` (string[]), `postedFrom`, `postedTo` (YYYY-MM-DD), `activeOnly` (default true), `maxItems` (1..2000, default 100), `includePastAwards` (default true), plus shared v0.2 params
+- Key Output Signals: `_signals.daysToDeadline`, `_signals.urgencyTier`, `_signals.isSetAside`, `_signals.hasIncumbentHistory`, `_signals.incumbentName`, `pastAwardsBrief`, `contactHygiene.email`
+
+## 4. EU TED & UK Find a Tender Public Procurement
+- Slug: `metricgrid/eu-uk-public-tenders-extractor`
+- Actor ID: `1IME0dAbg0DjdfR1u`
+- MCP Tool: `search_eu_uk_tenders`
+- Base Price: $4.00 / 1,000 notices (no API key)
+- Inputs: `noticeId` (single lookup), `sourceMode` ("BOTH"|"EU_TED"|"UK_FTS", default "BOTH"), `keywords`, `country` (ISO-3), `cpvCode`, `publishedSinceDays` (1..365, default 14), `maxItems` (1..1000, default 25), plus shared v0.2 params
+- Key Output Fields: `source`, `noticeId`, `title`, `buyerName`, `buyerEmail`, `buyerPhone`, `country`, `publicationDate`, `primary_email`, `primary_email_domain`, `signal_has_buyer_contact`, `delta_status`
+
+## 5. UK Companies House + London Gazette KYB
+- Slug: `metricgrid/uk-companies-house-extractor`
+- Actor ID: `sEd1yI3BxAykiWEP0`
+- MCP Tool: `lookup_uk_company`
+- Base Price: $2.50 / 1,000 companies (no API key)
+- Inputs: `companyNumber` (single lookup), `searchQuery` (default "tesco"), `companyStatus` ("all"|"active"|"dissolved"|"liquidation"), `includeOfficers` (default true), `maxOfficersPerCompany` (0..50, default 5), `includeFilings` (default true), `maxFilingsPerCompany` (0..50, default 5), `apiKey` (optional), `maxItems` (1..1000, default 25), `includeGazetteInsolvency` (default true), plus shared v0.2 params
+- Key Output Signals: `signal_health_score` (0..100), `signal_health_band`, `signal_company_age_years`, `gazetteInsolvency`, `accountsOverdue`, `confirmationOverdue`, `hasCharges`

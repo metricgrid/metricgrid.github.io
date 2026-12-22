@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 FMCSA MOTUS Migration Guide — MetricGrid</title>
+  <meta name="description" content="Replace brittle legacy SAFER HTML scrapers with live 2026 DOT Socrata MOTUS insurance, authority status, and Out-of-Service joins." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../index.html">Metric<span>Grid</span></a>
+      <nav>
+        <a href="../index.html#catalog">Actors</a>
+        <a href="../index.html#mcp">MCP &amp; Skills</a>
+        <a href="../index.html#guides">All Guides</a>
+        <a href="../llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="breadcrumb"><a href="../index.html">MetricGrid</a> / Guides</div>
+    <h1>2026 FMCSA MOTUS Migration Guide: Replacing Legacy SAFER with Live Authority &amp; Insurance Renewal Data</h1>
+    <p class="lead">FMCSA's 2026 MOTUS cutover broke legacy SAFER HTML scrapers and left carrier onboarding and insurance-lead pipelines serving stale authority records. Here is the exact multi-source join that replaces SAFER cleanly.</p>
+
+    <h2>Why Legacy SAFER Scrapers Fail in 2026</h2>
+    <ul>
+      <li><strong>Stale census-only snapshots:</strong> Legacy SAFER pages lag real-time BIPD insurance cancellations, authority revocations, and Out-of-Service (OOS) orders.</li>
+      <li><strong>String-typed fleet numbers:</strong> Socrata census fields frequently serialize power unit and driver counts as text, breaking naive range filters unless cast numerically.</li>
+      <li><strong>Missing renewal timing:</strong> Commercial trucking insurance brokers need the exact 30/60-day BIPD renewal window computed from the live MOTUS policy <code>effectiveDate</code>.</li>
+    </ul>
+
+    <h2>The 4-Dataset Live Join</h2>
+    <p><a href="https://apify.com/metricgrid/fmcsa-dot-carrier-extractor"><code>metricgrid/fmcsa-dot-carrier-extractor</code></a> (<code>WDGGrFaaUrFBqWQCS</code>) joins FMCSA Census rows against three live 2026 DOT Socrata MOTUS datasets whenever <code>includeMotusJoin: true</code> (default):</p>
+    <ol>
+      <li><strong>MOTUS Insurance (<code>x96h-evps</code>):</strong> Active BIPD coverage, insurer, policy number, and <code>effectiveDate</code>.</li>
+      <li><strong>MOTUS Carrier Authority:</strong> Live <code>op_auth_status</code> and business phone fallback.</li>
+      <li><strong>Out-of-Service Orders:</strong> Active OOS flags surfaced as <code>_signals.hasOutOfServiceFlag</code>.</li>
+    </ol>
+
+    <h2>Example v0.2 Payload: Texas Fleets (5–50 Power Units) on Daily Delta</h2>
+<pre><code>{
+  "phyState": "TX",
+  "minPowerUnits": 5,
+  "maxPowerUnits": 50,
+  "carrierOperation": "A",
+  "includeMotusJoin": true,
+  "deltaMode": "new_and_changed",
+  "stateStoreName": "fmcsa-tx-fleets-daily",
+  "flattenForClay": true,
+  "maxItems": 100
+}</code></pre>
+
+    <h2>Key Output Signals</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Signal Field</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>_signals.bipdRenewalWindowDays</code></td><td>Bucketed renewal window (e.g., 30d / 60d) derived from MOTUS BIPD <code>effectiveDate</code></td></tr>
+          <tr><td><code>_signals.daysToBipdRenewal</code></td><td>Exact days until next annual BIPD policy renewal</td></tr>
+          <tr><td><code>_signals.isNewAuthority30d</code></td><td><code>true</code> when <code>authorityAgeDays &lt;= 30</code></td></tr>
+          <tr><td><code>_signals.hasOutOfServiceFlag</code></td><td><code>true</code> if an active Out-of-Service order exists</td></tr>
+          <tr><td><code>_signals.motusAuthorityStatus</code></td><td>Live MOTUS operating authority status</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Single-carrier lookup:</strong> Pass <code>{"dotNumber": "1234567", "includeMotusJoin": true, "flattenForClay": true}</code> for 1-row Clay/n8n enrichment or via MCP tool <code>lookup_fmcsa_carrier</code> ($3.00/1k; $0 on unchanged rows in <code>deltaMode</code>).
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>MetricGrid · Public-Record B2B Data Pipelines</span>
+      <span>
+        <a href="https://apify.com/metricgrid">Apify Store</a> ·
+        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub MCP</a> ·
+        <a href="../llms.txt">llms.txt</a>
+      </span>
+    </div>
+  </footer>
+  <script src="../assets/affiliate.js"></script>
+</body>
+</html>

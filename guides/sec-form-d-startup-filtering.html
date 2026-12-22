@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Filtering SEC Form D Filings: Operating Startups & Net-New Raises — MetricGrid</title>
+  <meta name="description" content="Strip ~60-70% pooled investment funds, REITs, and SPVs from SEC Form D filings and calculate exact net-new capital raised on Form D/A amendments." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../index.html">Metric<span>Grid</span></a>
+      <nav>
+        <a href="../index.html#catalog">Actors</a>
+        <a href="../index.html#mcp">MCP &amp; Skills</a>
+        <a href="../index.html#guides">All Guides</a>
+        <a href="../llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="breadcrumb"><a href="../index.html">MetricGrid</a> / Guides</div>
+    <h1>Filtering SEC Form D Filings: Separating Operating Startups from Pooled Funds &amp; Calculating Net-New Raises</h1>
+    <p class="lead">Raw SEC EDGAR Form D feeds are noisy: roughly 60–70% of daily filings are hedge funds, private equity funds, REITs, and SPVs, and Form D/A amendments report cumulative rather than incremental dollars.</p>
+
+    <h2>Two Bugs in Naive Form D Pipelines</h2>
+    <ol>
+      <li><strong>Fund pollution:</strong> Pulling raw Form D XML without classifying the issuer entity dumps hundreds of Cayman/Delaware pooled funds into your SDR or VC pipeline.</li>
+      <li><strong>Double-counted amendments:</strong> When a startup files a Form D/A six months after an initial Form D, EDGAR's <code>totalAmountSold</code> is the cumulative total sold across the entire offering—not the new tranche.</li>
+    </ol>
+
+    <h2>How v0.2 Solves Both Automatically</h2>
+    <p><a href="https://apify.com/metricgrid/sec-form-d-funding-extractor"><code>metricgrid/sec-form-d-funding-extractor</code></a> (<code>dprP72ocPDHIp5Y5b</code>) classifies every issuer and cross-references prior filings for amendments:</p>
+    <ul>
+      <li><code>excludePooledFunds: true</code> removes hedge funds, PE funds, REITs, and SPVs so only operating startups are returned (<code>_signals.isOperatingStartup: true</code>).</li>
+      <li>For every Form D/A (<code>isAmendment: true</code>), the Actor looks up the prior accession (<code>priorFilingAccession</code>) for that <code>cik</code> and computes <code>netNewAmountSold = totalSold - priorAmountSold</code>.</li>
+    </ul>
+
+    <h2>Example v0.2 Payload: Daily Operating Startups Raising $1M+</h2>
+<pre><code>{
+  "startDate": "2026-12-15",
+  "endDate": "2026-12-22",
+  "excludePooledFunds": true,
+  "minOfferingAmount": 1000000,
+  "deltaMode": "new_only",
+  "stateStoreName": "sec-form-d-startups-daily",
+  "flattenForClay": true,
+  "maxItems": 100
+}</code></pre>
+
+    <h2>Key Output Signals</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>_signals.entityClass</code></td><td>Deterministic classification of the filing entity</td></tr>
+          <tr><td><code>_signals.isOperatingStartup</code></td><td><code>true</code> for operating companies (non-pooled funds)</td></tr>
+          <tr><td><code>_signals.isAmendment</code></td><td><code>true</code> for Form D/A filings</td></tr>
+          <tr><td><code>_signals.priorAmountSold</code></td><td>Cumulative amount sold from the previous Form D for that CIK</td></tr>
+          <tr><td><code>_signals.netNewAmountSold</code></td><td>Incremental capital raised in this filing (USD)</td></tr>
+          <tr><td><code>_signals.roundSizeTier</code></td><td>Normalized round size bucket</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Single-company lookup:</strong> Pass <code>{"cik": "0001812345", "flattenForClay": true}</code> or call MCP tool <code>search_sec_form_d</code> ($3.00/1k; no SEC API key required).
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>MetricGrid · Public-Record B2B Data Pipelines</span>
+      <span>
+        <a href="https://apify.com/metricgrid">Apify Store</a> ·
+        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub MCP</a> ·
+        <a href="../llms.txt">llms.txt</a>
+      </span>
+    </div>
+  </footer>
+  <script src="../assets/affiliate.js"></script>
+</body>
+</html>
