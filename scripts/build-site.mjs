@@ -1,899 +1,784 @@
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import fs from 'node:fs';
+import path from 'node:path';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..");
+const root = '/workspace/metricgrid-phase2/metricgrid.github.io';
+const catalog = JSON.parse(fs.readFileSync(path.join(root, 'data/actors-catalog.json'), 'utf8'));
+const schemas = JSON.parse(fs.readFileSync(path.join(root, 'data/schemas-snapshot.json'), 'utf8'));
 
-const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, "data/actors-catalog.json"), "utf8"));
-const schemas = JSON.parse(fs.readFileSync(path.join(ROOT, "data/schemas-snapshot.json"), "utf8"));
+const baseUrl = catalog.siteUrl.replace(/\/$/, '');
+const updated = catalog.updatedAt;
+const updatedLabel = catalog.updatedLabel;
+const apifyProfileUrl = 'https://apify.com/metricgrid';
+const githubOrgUrl = 'https://github.com/metricgrid';
+const npmMcpUrl = 'https://www.npmjs.com/package/@metricgrid/mcp-server';
+const { actors } = catalog;
 
-const SITE_URL = catalog.siteUrl.replace(/\/$/, "");
-const GUIDES = [
+const guides = [
+  { href: 'guides/fmcsa-dot-api-guide.html', title: 'FMCSA US DOT & 2026 MOTUS Insurance API Guide' },
+  { href: 'guides/sam-gov-contracts-guide.html', title: 'SAM.gov Federal Contract Awards & Set-Asides Pipeline Guide' },
+  { href: 'guides/sec-form-d-funding-guide.html', title: 'SEC Form D Net-New Startup Funding Extraction Guide' },
+  { href: 'guides/eu-uk-tenders-guide.html', title: 'EU TED & UK Find a Tender Public Procurement API Guide' },
+  { href: 'guides/uk-companies-house-guide.html', title: 'UK Companies House PSC & Officers Enrichment Guide' },
+];
+
+const homeFaq = [
   {
-    href: "guides/fmcsa-motus-migration-2026.html",
-    title: "2026 FMCSA MOTUS Migration Guide",
-    desc: "Replacing legacy SAFER scrapers with live MOTUS insurance renewals, carrier authority, and OOS orders.",
+    q: 'Do MetricGrid Actors require government or registry API keys?',
+    a: 'No. Every MetricGrid Actor queries official public endpoints directly or normalizes open bulk/REST feeds with zero user API keys required.',
   },
   {
-    href: "guides/sec-form-d-startup-filtering.html",
-    title: "Filtering SEC Form D Filings",
-    desc: "Separating operating startups from pooled funds/REITs/SPVs and calculating net-new capital on Form D/A.",
+    q: 'How does Pay-Per-Event pricing work?',
+    a: 'Every Actor has a $0.00 start fee and charges only per extracted or verified record. Apify automatically applies Bronze (−10%), Silver (−20%), and Gold (−30%) discounts. Unchanged deltaMode rows cost $0.',
   },
   {
-    href: "guides/sam-gov-usaspending-incumbents.html",
-    title: "SAM.gov + USAspending Incumbents",
-    desc: "Matching active federal RFPs to incumbent past awards by NAICS code without a SAM.gov API key.",
+    q: 'How can AI agents call MetricGrid Actors?',
+    a: 'Install @metricgrid/mcp-server from npm (npx -y @metricgrid/mcp-server) in Claude Desktop, Cursor, or any MCP client, or discover endpoints via llms.txt and llms-full.txt.',
   },
   {
-    href: "guides/uk-companies-house-gazette-kyb.html",
-    title: "UK Companies House + Gazette KYB",
-    desc: "Automated UK counterparty health scoring combining Companies House filings with London Gazette insolvency notices.",
-  },
-  {
-    href: "guides/clay-single-row-enrichment.html",
-    title: "Clay.com Single-Row Enrichment",
-    desc: "Copy-paste HTTP & Apify recipes using flattenForClay: true for USDOT, CIK, UK Company Number, and Notice ID.",
+    q: 'Can I use MetricGrid inside Clay, n8n, or Make?',
+    a: 'Yes. Every Actor exposes Apify’s synchronous HTTP endpoint (/run-sync-get-dataset-items) and single-record lookup parameters so Clay HTTP enrichments and n8n workflows return clean JSON in one step.',
   },
 ];
 
-const CATEGORY_ICONS = {
-  "Compliance & KYB": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
-  "Sales & Funding": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
-  "Procurement & Grants": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
-  "Logistics & SaaS": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
-};
+function esc(s = '') {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
 
-const BRAND_SVG = `<svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-  <rect width="32" height="32" rx="8" fill="#0d1420" stroke="rgba(45,212,191,0.35)"/>
-  <rect x="6" y="6" width="8" height="8" rx="2" fill="#2dd4bf"/>
-  <rect x="18" y="6" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
-  <rect x="6" y="18" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
-  <rect x="18" y="18" width="8" height="8" rx="2" fill="#2dd4bf"/>
-</svg>`;
+function money(n, decimals = 4) {
+  return '$' + Number(n).toFixed(decimals);
+}
 
-const FONTS_HTML = `<link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />`;
+function per1k(n) {
+  return '$' + (Number(n) * 1000).toFixed(2);
+}
 
-function esc(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+function freeRows(pricePerRecord) {
+  const n = Math.floor(5 / Number(pricePerRecord));
+  return `~${n.toLocaleString('en-US')} rows`;
 }
 
 function highlightJson(obj) {
-  const raw = typeof obj === "string" ? obj : JSON.stringify(obj, null, 2);
-  const safe = esc(raw);
-  return safe.replace(
-    /(&quot;(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\&]|&(?!quot;))*&quot;(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
-    (match) => {
-      if (match.startsWith("&quot;")) {
-        if (match.endsWith(":")) return `<span class="tok-k">${match}</span>`;
-        return `<span class="tok-s">${match}</span>`;
-      }
-      if (/^(?:true|false|null)$/.test(match)) return `<span class="tok-b">${match}</span>`;
-      return `<span class="tok-n">${match}</span>`;
+  const raw = JSON.stringify(obj, null, 2);
+  return esc(raw).replace(
+    /(&quot;[^&]+?&quot;)(\s*:)?|(\b(?:true|false|null)\b)|(-?\d+(?:\.\d+)?)/g,
+    (m, str, colon, bool, num) => {
+      if (str && colon) return `<span class="jk">${str}</span>${colon}`;
+      if (str) return `<span class="js">${str}</span>`;
+      if (bool) return `<span class="jb">${bool}</span>`;
+      if (num) return `<span class="jn">${num}</span>`;
+      return m;
     }
   );
 }
 
-function fmtUsd(num) {
-  if (num >= 0.01) return `$${num.toFixed(4).replace(/0+$/, "").replace(/\.$/, "")}`;
-  return `$${num.toFixed(4).replace(/0+$/, "")}`;
+const BRAND_SVG = `<svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#141413"/><rect x="6" y="6" width="8" height="8" fill="#f6f5f0"/><rect x="18" y="6" width="8" height="8" fill="#0d5c55"/><rect x="6" y="18" width="8" height="8" fill="#73716b"/><rect x="18" y="18" width="8" height="8" fill="#f6f5f0"/></svg>`;
+
+function headerHtml(depth = 0) {
+  const prefix = depth === 0 ? '' : '../../';
+  return `<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="${prefix}index.html">${BRAND_SVG}MetricGrid</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="${prefix}index.html#catalog">Actors</a>
+      <a href="${prefix}index.html#pricing">Pricing</a>
+      <a href="${prefix}index.html#mcp">MCP Server</a>
+      <a href="${prefix}index.html#guides">Guides</a>
+      <a href="${prefix}llms.txt">llms.txt</a>
+      <a class="nav-ext" href="${apifyProfileUrl}" target="_blank" rel="noopener">Apify Store ↗</a>
+    </nav>
+  </div>
+</header>`;
 }
 
-function fmtPer1k(num) {
-  return `$${(num * 1000).toFixed(2)}`;
+function footerHtml(depth = 0) {
+  const prefix = depth === 0 ? '' : '../../';
+  return `<footer>
+  <div class="footer-inner">
+    <div>MetricGrid · Public-record B2B data pipelines for Apify, Clay, n8n, and MCP · Updated ${esc(updatedLabel)}</div>
+    <div class="footer-links">
+      <a href="${apifyProfileUrl}" target="_blank" rel="noopener">Apify Store</a>
+      <a href="${npmMcpUrl}" target="_blank" rel="noopener">@metricgrid/mcp-server</a>
+      <a href="${githubOrgUrl}" target="_blank" rel="noopener">GitHub</a>
+      <a href="${prefix}llms.txt">llms.txt</a>
+      <a href="${prefix}llms-full.txt">llms-full.txt</a>
+      <a href="${prefix}sitemap.xml">sitemap.xml</a>
+    </div>
+  </div>
+</footer>
+<script src="${prefix}assets/site.js"></script>
+<script src="${prefix}assets/affiliate.js"></script>`;
 }
 
-function codeBlock(code, label = "JSON", isJson = false) {
-  const rendered = isJson ? highlightJson(code) : esc(code);
-  return `<div class="code-wrap">
-    <div class="code-bar"><span>${esc(label)}</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>${rendered}</code></pre>
-  </div>`;
+function headMeta({ title, description, canonical, jsonLd, depth = 0 }) {
+  const prefix = depth === 0 ? '' : '../../';
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}" />
+  <link rel="canonical" href="${esc(canonical)}" />
+  <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MetricGrid" />
+  <meta property="og:title" content="${esc(title)}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:url" content="${esc(canonical)}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(title)}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <link rel="stylesheet" href="${prefix}assets/style.css" />
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+</head>`;
 }
 
-function renderHeader(prefix = "") {
-  return `<header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand" href="${prefix}index.html">${BRAND_SVG}<span>Metric<em>Grid</em></span></a>
-      <div class="nav-right">
-        <nav>
-          <a href="${prefix}index.html#catalog">Actors</a>
-          <a href="${prefix}index.html#pricing">Pricing</a>
-          <a href="${prefix}index.html#mcp">MCP Server</a>
-          <a href="${prefix}index.html#guides">Guides</a>
-          <a href="${prefix}llms.txt">llms.txt</a>
-        </nav>
-        <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+function statusCell(a) {
+  if (a.status === 'live') {
+    return `<span class="status-tag status-live">Live</span><span class="status-sub">Verified Dec 22</span>`;
+  }
+  return `<span class="status-tag status-soon">Jan 22</span><span class="status-sub">Tests Passing</span>`;
+}
+
+// ── Build Homepage ──────────────────────────────────────────────────────────
+function buildHome() {
+  const categories = [...new Set(actors.map((a) => a.category))];
+  const liveCount = actors.filter((a) => a.status === 'live').length;
+  const soonCount = actors.length - liveCount;
+  const siteTitle = 'MetricGrid — Public-Record B2B Data Apify Actors & MCP Server';
+  const siteDesc = 'Production Pay-Per-Event Apify Actors and an open-source MCP server returning normalized B2B intelligence from US, UK, and EU government registries with $0 start fee and zero API keys.';
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        name: 'MetricGrid',
+        url: baseUrl,
+        sameAs: [apifyProfileUrl, githubOrgUrl, npmMcpUrl],
+        description: siteDesc,
+      },
+      {
+        '@type': 'ItemList',
+        name: 'MetricGrid Apify Actor Catalog',
+        numberOfItems: actors.length,
+        itemListElement: actors.map((a, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: a.name,
+          url: `${baseUrl}/actors/${a.slug}/`,
+        })),
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: homeFaq.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
+
+  const kybSample = actors.find((a) => a.slug === 'eu-global-kyb-sanctions-verifier').sampleOutput;
+  const fmcsaSample = actors.find((a) => a.slug === 'fmcsa-dot-carrier-extractor').sampleOutput;
+  const sec8kSample = actors.find((a) => a.slug === 'sec-8k-material-events-radar').sampleOutput;
+
+  const ledgerRows = actors
+    .map((a) => {
+      const storeUrl = a.apifyUrl || `${apifyProfileUrl}/${a.slug}`;
+      return `<tr data-actor-row data-status="${esc(a.status)}" data-category="${esc(a.category)}">
+        <td>${statusCell(a)}</td>
+        <td>
+          <a class="actor-link" href="actors/${a.slug}/">${esc(a.name)}</a>
+          <p class="actor-desc">${esc(a.tagline)}</p>
+          <div class="actor-meta-line"><code>metricgrid/${esc(a.slug)}</code> · ${esc(a.sources.slice(0, 3).join(', '))}</div>
+        </td>
+        <td class="cat-cell">${esc(a.category)}</td>
+        <td class="num">
+          <div class="price-main">${per1k(a.pricePerRecord)} / 1k</div>
+          <div class="price-sub">$0 start · ${freeRows(a.pricePerRecord)}</div>
+        </td>
+        <td class="num">
+          <div class="row-actions">
+            <a class="row-link" href="actors/${a.slug}/">Specs &amp; JSON →</a>
+            ${a.status === 'live' ? `<a class="row-link-muted" href="${esc(storeUrl)}" target="_blank" rel="noopener">Apify Store ↗</a>` : `<span class="row-link-muted">Scheduled Jan 22</span>`}
+          </div>
+        </td>
+      </tr>`;
+    })
+    .join('\n');
+
+  const pricingRows = actors
+    .map((a) => {
+      const b = a.pricePerRecord;
+      return `<tr>
+        <td><a href="actors/${a.slug}/">${esc(a.shortName)}</a></td>
+        <td><code>${esc(a.ppeEvent)}</code></td>
+        <td class="num">$0.00</td>
+        <td class="num">${per1k(b)}</td>
+        <td class="num">${per1k(b * 0.9)}</td>
+        <td class="num">${per1k(b * 0.8)}</td>
+        <td class="num">${per1k(b * 0.7)}</td>
+        <td>${freeRows(b)}</td>
+      </tr>`;
+    })
+    .join('\n');
+
+  const guideRows = guides
+    .map(
+      (g, i) => `<a class="ruled-row" href="${esc(g.href)}">
+        <span class="ruled-num">0${i + 1}</span>
+        <span class="ruled-title">${esc(g.title)}</span>
+        <span class="ruled-arrow">Read guide →</span>
+      </a>`
+    )
+    .join('\n');
+
+  const faqRows = homeFaq
+    .map(
+      (f, i) => `<details class="faq-item"${i === 0 ? ' open' : ''}>
+        <summary>${esc(f.q)}</summary>
+        <p>${esc(f.a)}</p>
+      </details>`
+    )
+    .join('\n');
+
+  const html = `${headMeta({
+    title: siteTitle,
+    description: siteDesc,
+    canonical: `${baseUrl}/`,
+    jsonLd,
+    depth: 0,
+  })}
+<body>
+${headerHtml(0)}
+
+<div class="dateline">
+  <div class="dateline-inner">
+    <span>MetricGrid Data Catalog · ${esc(updatedLabel)}</span>
+    <span class="tnum">${liveCount} Live Actors · ${soonCount} Scheduled Jan 22, 2027 · $0.00 Start Fee</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Public-record B2B data, <em>joined and ready to query.</em></h1>
+        <p class="hero-lead">Production Apify Actors and an open-source MCP server for compliance, RevOps, Clay, n8n, and AI agents. Multi-source registry joins, deterministic verdicts, and zero government API keys.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#catalog">Browse 10 Actors ↓</a>
+          <a class="btn btn-secondary" href="#mcp">Install MCP Server</a>
+        </div>
+        <div class="hero-kpis">
+          <div>
+            <div class="kpi-val">$0.00</div>
+            <div class="kpi-lbl">Actor start fee across all 10 pipelines</div>
+          </div>
+          <div>
+            <div class="kpi-val">0 Keys</div>
+            <div class="kpi-lbl">Government or registry API keys required</div>
+          </div>
+          <div>
+            <div class="kpi-val">$0.00</div>
+            <div class="kpi-lbl">Charge on unchanged deltaMode rows</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="specimen" data-tab-group>
+        <div class="specimen-head">
+          <span class="specimen-label">Live Output Specimen</span>
+          <div class="specimen-tabs">
+            <button class="stab active" type="button" data-tab="kyb">KYB</button>
+            <button class="stab" type="button" data-tab="fmcsa">FMCSA</button>
+            <button class="stab" type="button" data-tab="sec8k">SEC 8-K</button>
+          </div>
+        </div>
+        <div class="tab-panel active" data-panel="kyb">
+          <div class="specimen-meta"><span>metricgrid/eu-global-kyb-sanctions-verifier</span><strong>$0.02 / company</strong></div>
+          <pre class="specimen-body">${highlightJson(kybSample)}</pre>
+        </div>
+        <div class="tab-panel" data-panel="fmcsa">
+          <div class="specimen-meta"><span>metricgrid/fmcsa-dot-carrier-extractor</span><strong>$0.002 / carrier</strong></div>
+          <pre class="specimen-body">${highlightJson(fmcsaSample)}</pre>
+        </div>
+        <div class="tab-panel" data-panel="sec8k">
+          <div class="specimen-meta"><span>metricgrid/sec-8k-material-events-radar</span><strong>$0.004 / filing</strong></div>
+          <pre class="specimen-body">${highlightJson(sec8kSample)}</pre>
+        </div>
       </div>
     </div>
-  </header>`;
-}
+  </section>
 
-function renderFooter(prefix = "") {
-  return `<footer>
-    <div class="wrap footer-row">
-      <span>MetricGrid · Public-Record B2B Data Pipelines · Updated ${esc(catalog.updatedLabel)}</span>
-      <span>
-        <a href="https://apify.com/metricgrid">Apify Store</a> ·
-        <a href="https://www.npmjs.com/package/@metricgrid/mcp-server">npm MCP Server</a> ·
-        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub</a> ·
-        <a href="${prefix}llms.txt">llms.txt</a> ·
-        <a href="${prefix}sitemap.xml">sitemap.xml</a>
-      </span>
+  <section id="catalog" class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">01 / Actor Index</div>
+        <h2>10 Specialized Data Pipelines</h2>
+        <p class="section-sub">Each Actor page publishes its auto-synced input schema, real JSON output, Pay-Per-Event pricing tiers, and copy-paste REST, MCP, Clay, and n8n snippets.</p>
+      </div>
     </div>
-  </footer>
-  <script src="${prefix}assets/affiliate.js"></script>
-  <script src="${prefix}assets/site.js"></script>`;
+
+    <div class="ledger-controls">
+      <div class="filter-tabs" role="tablist" aria-label="Filter Actors">
+        <button class="fbtn active" type="button" data-filter="all">All (${actors.length})</button>
+        <button class="fbtn" type="button" data-filter="live">Live (${liveCount})</button>
+        <button class="fbtn" type="button" data-filter="soon">Jan 22 (${soonCount})</button>
+        ${categories.map((c) => `<button class="fbtn" type="button" data-filter="${esc(c)}">${esc(c)}</button>`).join('')}
+      </div>
+      <input id="actor-search" class="search-input" type="search" placeholder="Filter by registry, slug, or field…" aria-label="Filter Actors" />
+    </div>
+
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th style="width: 120px;">Status</th>
+          <th>Actor &amp; Coverage</th>
+          <th style="width: 165px;">Category</th>
+          <th class="num" style="width: 155px;">Base Rate</th>
+          <th class="num" style="width: 145px;">Reference</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${ledgerRows}
+      </tbody>
+    </table>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">02 / Pay-Per-Event Schedule</div>
+        <h2>Transparent Unit Pricing</h2>
+        <p class="section-sub">No monthly subscription and $0.00 start fee on every Actor. Apify applies Bronze (−10%), Silver (−20%), and Gold (−30%) discounts automatically. Unchanged deltaMode rows cost $0.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Actor</th>
+            <th>PPE Event</th>
+            <th class="num">Start Fee</th>
+            <th class="num">Free / Starter</th>
+            <th class="num">Bronze (−10%)</th>
+            <th class="num">Silver (−20%)</th>
+            <th class="num">Gold (−30%)</th>
+            <th>$5 Free Credit Covers</th>
+          </tr>
+        </thead>
+        <tbody>${pricingRows}</tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="mcp" class="section">
+    <div class="split-grid">
+      <div>
+        <div class="eyebrow">03 / Model Context Protocol</div>
+        <h2>Query Registries Directly from AI Agents</h2>
+        <p class="section-sub">Install <code>${esc(catalog.mcpPackage)}</code> (v${esc(catalog.mcpVersion)}) from npm to connect Claude Desktop, Cursor, or any MCP-compatible client to MetricGrid Actors. Machine-readable discovery lives at <a href="llms.txt">llms.txt</a> and <a href="llms-full.txt">llms-full.txt</a>.</p>
+        <div class="hero-actions" style="margin-top:22px;margin-bottom:0;">
+          <a class="btn btn-primary btn-sm" href="${npmMcpUrl}" target="_blank" rel="noopener">View on npm ↗</a>
+          <a class="btn btn-secondary btn-sm" href="llms-full.txt">Read llms-full.txt</a>
+        </div>
+      </div>
+      <div>
+        <div class="code-sheet">
+          <div class="code-sheet-head"><span>Terminal</span><button class="copy-btn" type="button" data-copy-target="mcp-cli">Copy</button></div>
+          <pre id="mcp-cli">npx -y @metricgrid/mcp-server</pre>
+        </div>
+        <div class="code-sheet">
+          <div class="code-sheet-head"><span>claude_desktop_config.json / .cursor/mcp.json</span><button class="copy-btn" type="button" data-copy-target="mcp-cfg">Copy</button></div>
+          <pre id="mcp-cfg">{
+  "mcpServers": {
+    "metricgrid": {
+      "command": "npx",
+      "args": ["-y", "@metricgrid/mcp-server"],
+      "env": { "APIFY_TOKEN": "apify_api_YOUR_TOKEN" }
+    }
+  }
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="guides" class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">04 / Technical Guides</div>
+        <h2>Implementation Notes &amp; Playbooks</h2>
+      </div>
+    </div>
+    <div class="ruled-list">${guideRows}</div>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">05 / Reference FAQ</div>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+    </div>
+    <div class="faq-list">${faqRows}</div>
+  </section>
+</main>
+
+${footerHtml(0)}
+</body>
+</html>`;
+
+  fs.writeFileSync(path.join(root, 'index.html'), html);
 }
 
-function renderActorPage(actor) {
-  const schema = schemas.actors[actor.slug] || { inputProperties: [], version: "0.2" };
-  const canonical = `${SITE_URL}/actors/${actor.slug}/`;
-  const isLive = actor.status === "live";
-  const badgeClass = isLive ? "badge-ok" : "badge-soon";
-  const bronze = actor.pricePerRecord * 0.9;
-  const silver = actor.pricePerRecord * 0.8;
-  const gold = actor.pricePerRecord * 0.7;
-  const freeCreditRecords = Math.floor(5 / actor.pricePerRecord).toLocaleString("en-US");
+// ── Build Dedicated Actor Pages ─────────────────────────────────────────────
+function buildActorPage(a) {
+  const actorDir = path.join(root, 'actors', a.slug);
+  fs.mkdirSync(actorDir, { recursive: true });
+  const schema = (schemas.actors && schemas.actors[a.slug]) || schemas[a.slug];
+  const storeUrl = a.apifyUrl || `${apifyProfileUrl}/${a.slug}`;
+  const canonical = `${baseUrl}/actors/${a.slug}/`;
+  const b = a.pricePerRecord;
+  const faqs = a.faqs || [];
 
-  const exampleInput = actor.sampleInput || schema.exampleRunInput || {};
-  const curlSnippet = `curl -X POST "https://api.apify.com/v2/acts/metricgrid~${actor.slug}/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN" \\
-  -H "Content-Type: application/json" \\
-  -d '${JSON.stringify(exampleInput)}'`;
-
-  const mcpSnippet = JSON.stringify(
-    {
-      mcpServers: {
-        metricgrid: {
-          command: "npx",
-          args: ["-y", "@metricgrid/mcp-server"],
-          env: { APIFY_TOKEN: "YOUR_APIFY_TOKEN" },
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        name: a.name,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Cloud (Apify Platform)',
+        url: canonical,
+        description: a.summary,
+        publisher: { '@type': 'Organization', name: 'MetricGrid', url: baseUrl },
+        offers: {
+          '@type': 'Offer',
+          price: String(b),
+          priceCurrency: 'USD',
+          description: `${per1k(b)} per 1,000 ${a.ppeEvent} events ($0.00 start fee)`,
         },
       },
-    },
-    null,
-    2
-  );
-
-  const claySnippet = JSON.stringify(
-    {
-      ...exampleInput,
-      flattenForClay: true,
-    },
-    null,
-    2
-  );
-
-  const n8nSnippet = JSON.stringify(
-    {
-      method: "POST",
-      url: `https://api.apify.com/v2/acts/metricgrid~${actor.slug}/run-sync-get-dataset-items`,
-      qs: { token: "={{$credentials.apifyToken}}" },
-      body: exampleInput,
-    },
-    null,
-    2
-  );
-
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "MetricGrid", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: actor.name, item: canonical },
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      name: `MetricGrid ${actor.name}`,
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Cloud / Apify Platform / MCP",
-      softwareVersion: schema.version,
-      url: canonical,
-      description: actor.summary,
-      publisher: { "@type": "Organization", name: "MetricGrid", url: SITE_URL },
-      offers: {
-        "@type": "Offer",
-        price: String(actor.pricePerRecord),
-        priceCurrency: "USD",
-        description: `${actor.pricePer1k} per 1,000 records (${actor.ppeEvent}), $0 start fee, $0 on unchanged deltaMode rows.`,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'MetricGrid', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: 'Actors', item: `${baseUrl}/#catalog` },
+          { '@type': 'ListItem', position: 3, name: a.shortName, item: canonical },
+        ],
       },
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: actor.faqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
-  ];
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ],
+  };
 
-  const inputRows = (schema.inputProperties || [])
-    .map((p) => {
-      const defVal = p.default !== null ? `<code>${esc(JSON.stringify(p.default))}</code>` : "—";
-      const enumNote = p.enum ? ` Options: ${p.enum.map((e) => `<code>${esc(e)}</code>`).join(", ")}.` : "";
+  const rawProps = schema && (schema.inputProperties || schema.properties);
+  const props = Array.isArray(rawProps) ? rawProps.map(p => [p.name || p.key, p]) : (rawProps ? Object.entries(rawProps) : []);
+  const schemaRows = props
+    .map(([key, prop]) => {
+      const def = prop.default !== undefined ? `<code>${esc(JSON.stringify(prop.default))}</code>` : '—';
       return `<tr>
-        <td><code>${esc(p.name)}</code>${p.required ? " *" : ""}</td>
-        <td><code>${esc(p.type)}</code></td>
-        <td>${defVal}</td>
-        <td>${esc(p.description)}${enumNote}</td>
+        <td><code>${esc(key)}</code></td>
+        <td>${esc(prop.type || 'string')}</td>
+        <td>${def}</td>
+        <td>${esc(prop.description || prop.title || '')}</td>
       </tr>`;
     })
-    .join("\n");
+    .join('\n');
 
-  const related = catalog.actors
-    .filter((a) => a.slug !== actor.slug && (a.category === actor.category || a.status === "live"))
-    .slice(0, 3);
+  const curlSnippet = `curl -X POST "https://api.apify.com/v2/acts/metricgrid~${a.slug}/run-sync-get-dataset-items?token=$APIFY_TOKEN" \\
+  -H "Content-Type: application/json" \\
+  -d '${JSON.stringify(a.sampleInput)}'`;
 
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>${esc(actor.name)} — MetricGrid Apify Actor (${esc(actor.pricePer1k)}/1k)</title>
-  <meta name="description" content="${esc(actor.tagline)} Pay-Per-Event at ${esc(actor.pricePer1k)}/1k with $0 start fee and zero government API keys." />
-  <link rel="canonical" href="${esc(canonical)}" />
-  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="${esc(actor.name)} — MetricGrid" />
-  <meta property="og:description" content="${esc(actor.tagline)}" />
-  <meta property="og:url" content="${esc(canonical)}" />
-  <meta name="twitter:card" content="summary" />
-  ${FONTS_HTML}
-  <link rel="stylesheet" href="../../assets/style.css" />
-  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-</head>
+  const mcpSnippet = `// Run via @metricgrid/mcp-server in Claude Desktop or Cursor
+{
+  "tool": "${a.mcpTool || 'run_metricgrid_actor'}",
+  "arguments": ${JSON.stringify(a.sampleInput, null, 4).replace(/\n/g, '\n  ')}
+}`;
+
+  const claySnippet = `// Clay HTTP API Enrichment / n8n HTTP Request Node
+Method: POST
+URL:    https://api.apify.com/v2/acts/metricgrid~${a.slug}/run-sync-get-dataset-items?token={{APIFY_TOKEN}}
+Header: Content-Type: application/json
+Body:   ${JSON.stringify(a.sampleInput)}`;
+
+  const faqHtml = faqs
+    .map(
+      (f, i) => `<details class="faq-item"${i === 0 ? ' open' : ''}>
+        <summary>${esc(f.q)}</summary>
+        <p>${esc(f.a)}</p>
+      </details>`
+    )
+    .join('\n');
+
+  const html = `${headMeta({
+    title: `${a.name} — Apify Actor & API | MetricGrid`,
+    description: a.summary,
+    canonical,
+    jsonLd,
+    depth: 2,
+  })}
 <body>
-  ${renderHeader("../../")}
-  <main class="wrap">
-    <div class="docs-layout">
-      <aside class="docs-sidebar">
-        <div class="toc-card">
-          <div class="toc-title">On this page</div>
-          <div class="toc-links">
-            <a href="#overview">Overview &amp; Specs</a>
-            <a href="#pricing">Pay-Per-Event Pricing</a>
-            <a href="#examples">Input &amp; Output JSON</a>
-            <a href="#schema">Input Schema (${schema.inputProperties.length})</a>
-            <a href="#integrations">API, MCP &amp; Clay</a>
-            <a href="#faq">FAQ</a>
-          </div>
-        </div>
-        <div class="toc-card">
-          <div class="toc-title">Quick Stats</div>
-          <div style="font-size:0.84rem; display:grid; gap:8px;">
-            <div><span style="color:var(--muted)">Base rate:</span> <strong class="price-tag">${esc(actor.pricePer1k)} / 1k</strong></div>
-            <div><span style="color:var(--muted)">Start fee:</span> <strong class="price-tag">$0.00</strong></div>
-            <div><span style="color:var(--muted)">$5 free credit:</span> <strong>~${freeCreditRecords} rows</strong></div>
-            <div><span style="color:var(--muted)">Lookup key:</span> <code>${esc(actor.singleRowKey)}</code></div>
-          </div>
-          <div style="margin-top:14px;">
-            ${
-              isLive
-                ? `<a class="btn btn-primary" style="width:100%; justify-content:center;" href="${esc(actor.apifyUrl)}">Run on Apify &rarr;</a>`
-                : `<span class="badge badge-soon" style="width:100%; justify-content:center; padding:8px;">Launches Jan 22</span>`
-            }
-          </div>
-        </div>
-      </aside>
+${headerHtml(2)}
 
-      <div class="docs-main">
-        <div class="breadcrumb"><a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / ${esc(actor.shortName)}</div>
-        <div class="badge-row">
-          <span class="badge ${badgeClass}"><span class="dot ${isLive ? "dot-pulse" : ""}"></span>${esc(actor.health.label)}</span>
-          <span class="badge">metricgrid/${esc(actor.slug)}</span>
-          <span class="badge">${esc(actor.category)}</span>
-        </div>
-        <h1 style="font-size:clamp(1.75rem,3vw,2.45rem);">${esc(actor.name)}</h1>
-        <p class="lead">${esc(actor.tagline)}</p>
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / ${esc(a.shortName)}
+  </nav>
 
-        <div class="cta-row">
+  <div class="doc-grid">
+    <aside class="doc-rail">
+      <div class="rail-block">
+        <div class="rail-title">On This Page</div>
+        <nav class="rail-nav">
+          <a href="#overview">Specification</a>
+          <a href="#pricing">Pay-Per-Event Pricing</a>
+          <a href="#examples">Input &amp; Output JSON</a>
+          <a href="#integrate">API, MCP &amp; Clay</a>
+          <a href="#schema">Input Schema (${props.length})</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+      <div class="rail-block">
+        <div class="rail-title">At a Glance</div>
+        <div class="rail-kv"><span>Status</span><strong>${a.status === 'live' ? 'Live v0.2' : 'Jan 22'}</strong></div>
+        <div class="rail-kv"><span>Base rate</span><strong>${per1k(b)} / 1k</strong></div>
+        <div class="rail-kv"><span>Start fee</span><strong>$0.00</strong></div>
+        <div class="rail-kv"><span>$5 credit</span><strong>${freeRows(b)}</strong></div>
+        <div class="rail-kv"><span>Lookup key</span><strong>${esc(a.singleRowKey)}</strong></div>
+        <div style="margin-top:16px;">
           ${
-            isLive
-              ? `<a class="btn btn-primary" href="${esc(actor.apifyUrl)}">Run on Apify Store &rarr;</a>`
-              : `<span class="btn">Launching Jan 22, 2027 on Apify Store</span>`
+            a.status === 'live'
+              ? `<a class="btn btn-primary btn-sm" style="width:100%;" href="${esc(storeUrl)}" target="_blank" rel="noopener">Run on Apify Store ↗</a>`
+              : `<a class="btn btn-secondary btn-sm" style="width:100%;" href="#integrate">Preview API &amp; MCP</a>`
           }
-          <a class="btn" href="#integrations">Copy API / MCP Snippet</a>
-          ${actor.relatedGuide ? `<a class="btn" href="../../${esc(actor.relatedGuide.href)}">Technical Guide</a>` : ""}
+        </div>
+      </div>
+    </aside>
+
+    <article class="doc-main">
+      <div id="overview">
+        <div class="doc-meta-strip">
+          ${a.status === 'live' ? `<span class="status-tag status-live">Live · Verified Dec 22</span>` : `<span class="status-tag status-soon">${esc(a.launchLabel || 'Launches Jan 22, 2027')}</span>`}
+          <span>metricgrid/${esc(a.slug)}</span>
+          <span>·</span>
+          <span>${esc(a.category)}</span>
+        </div>
+        <h1>${esc(a.name)}</h1>
+        <p class="doc-lead">${esc(a.tagline)}</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          ${
+            a.status === 'live'
+              ? `<a class="btn btn-primary" href="${esc(storeUrl)}" target="_blank" rel="noopener">Run on Apify Store ↗</a>`
+              : `<a class="btn btn-primary" href="#integrate">Launching Jan 22, 2027 — Preview API</a>`
+          }
+          <a class="btn btn-secondary" href="#integrate">Copy REST / MCP Snippet</a>
         </div>
 
-        <section id="overview" class="aeo-box" aria-label="Technical summary">
-          <span class="eyebrow" style="margin-bottom:4px;">Direct Technical Summary</span>
-          <p style="margin:4px 0 0; color:var(--text);">${esc(actor.summary)}</p>
-          <div class="aeo-grid">
-            <div class="aeo-kv"><strong>Official Sources</strong>${esc(actor.sources.join(" · "))}</div>
-            <div class="aeo-kv"><strong>Base Pricing</strong>${esc(fmtUsd(actor.pricePerRecord))}/row (${esc(actor.pricePer1k)}/1k)</div>
-            <div class="aeo-kv"><strong>API Keys Required</strong>${esc(actor.apiKeyRequired)}</div>
-            <div class="aeo-kv"><strong>Single-Row Key</strong><code>${esc(actor.singleRowKey)}</code></div>
-            <div class="aeo-kv"><strong>PPE Event &amp; Delta</strong><code>${esc(actor.ppeEvent)}</code> · $0 unchanged</div>
-            <div class="aeo-kv"><strong>Health Check</strong>${esc(actor.health.note)}</div>
+        <section class="spec-sheet" aria-label="Technical Specification">
+          <div class="spec-sheet-top">
+            <div class="eyebrow" style="margin-bottom:0;">Direct Technical Summary</div>
+            <p>${esc(a.summary)}</p>
           </div>
-        </section>
-
-        <section id="pricing" class="section" style="margin-top:40px;">
-          <span class="eyebrow">Transparent Billing</span>
-          <h2>Pay-Per-Event Pricing</h2>
-          <p>Zero monthly subscription and <strong>$0 start fee</strong>. Automatic Apify tier discounts apply at Bronze (-10%), Silver (-20%), and Gold (-30%). Apify's $5/month free credit covers ~<strong>${freeCreditRecords} records</strong>.</p>
-          <div class="table-shell">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>PPE Event</th>
-                    <th>Free / Starter</th>
-                    <th>Bronze (-10%)</th>
-                    <th>Silver (-20%)</th>
-                    <th>Gold (-30%)</th>
-                    <th>Start Fee</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>${esc(actor.ppeEvent)}</code></td>
-                    <td><strong>${esc(fmtUsd(actor.pricePerRecord))}</strong> (${esc(fmtPer1k(actor.pricePerRecord))}/1k)</td>
-                    <td>${esc(fmtUsd(bronze))} (${esc(fmtPer1k(bronze))}/1k)</td>
-                    <td>${esc(fmtUsd(silver))} (${esc(fmtPer1k(silver))}/1k)</td>
-                    <td>${esc(fmtUsd(gold))} (${esc(fmtPer1k(gold))}/1k)</td>
-                    <td><strong>$0.00</strong></td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="spec-k">Official Sources</div>
+              <div class="spec-v">${esc(a.sources.join(' · '))}</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Base Pricing</div>
+              <div class="spec-v tnum">${money(b, 4)}/row (${per1k(b)}/1k)</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">API Keys Required</div>
+              <div class="spec-v">${esc(a.apiKeyRequired)}</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Single-Row Key</div>
+              <div class="spec-v"><code>${esc(a.singleRowKey)}</code></div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">PPE Event &amp; Delta</div>
+              <div class="spec-v"><code>${esc(a.ppeEvent)}</code> · $0 unchanged</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Verification</div>
+              <div class="spec-v">${esc((a.health && (a.health.note || a.health.label)) || "Verified")}</div>
             </div>
           </div>
         </section>
-
-        <section id="examples" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Live Payloads</span>
-          <h2>Sample Input &amp; Output JSON</h2>
-          <p>Pass <code>flattenForClay: true</code> (where supported) to hoist nested signals to flat top-level columns.</p>
-          ${codeBlock(exampleInput, "Input JSON", true)}
-          ${codeBlock(actor.sampleOutput, "Output Record JSON", true)}
-        </section>
-
-        <section id="schema" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Auto-Synced Schema</span>
-          <h2>Input Parameters (${schema.inputProperties.length} fields)</h2>
-          <p>Synced straight from <code>metricgrid/${esc(actor.slug)}</code>'s <code>.actor/input_schema.json</code> (v${esc(schema.version)}).</p>
-          <div class="table-shell">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Parameter</th>
-                    <th>Type</th>
-                    <th>Default</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${inputRows}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-
-        <section id="integrations" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Copy &amp; Ship</span>
-          <h2>REST API, MCP, Clay &amp; n8n Integrations</h2>
-          <div data-tab-group>
-            <div class="tab-strip">
-              <button class="tab-btn active" type="button" data-tab-target="curl">REST API (cURL)</button>
-              <button class="tab-btn" type="button" data-tab-target="mcp">MCP Server</button>
-              <button class="tab-btn" type="button" data-tab-target="clay">Clay.com</button>
-              <button class="tab-btn" type="button" data-tab-target="n8n">n8n HTTP</button>
-            </div>
-            <div class="tab-panel active" data-tab-panel="curl">${codeBlock(curlSnippet, "Bash · Synchronous Apify API", false)}</div>
-            <div class="tab-panel hidden" data-tab-panel="mcp">${codeBlock(mcpSnippet, "Claude / Cursor / Windsurf · @metricgrid/mcp-server", true)}</div>
-            <div class="tab-panel hidden" data-tab-panel="clay">${codeBlock(claySnippet, "Clay HTTP Enrichment Body (flattenForClay: true)", true)}</div>
-            <div class="tab-panel hidden" data-tab-panel="n8n">${codeBlock(n8nSnippet, "n8n HTTP Request Node Config", true)}</div>
-          </div>
-          <h3 style="margin-top:24px;">Built For</h3>
-          <div class="chip-row" style="margin-top:8px;">
-            ${actor.idealBuyers.map((b) => `<span class="chip">${esc(b)}</span>`).join("")}
-          </div>
-        </section>
-
-        <section id="faq" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Answers</span>
-          <h2>Frequently Asked Questions</h2>
-          <div class="faq-list">
-            ${actor.faqs
-              .map(
-                (f, idx) => `<details class="faq-item"${idx === 0 ? " open" : ""}>
-              <summary>${esc(f.q)}</summary>
-              <p>${esc(f.a)}</p>
-            </details>`
-              )
-              .join("\n            ")}
-          </div>
-        </section>
-
-        <section class="section" style="margin-top:48px;">
-          <h2>Related Actors</h2>
-          <div class="grid-3">
-            ${related
-              .map(
-                (r) => `<article class="card actor-card">
-              <div>
-                <span class="badge ${r.status === "live" ? "badge-ok" : "badge-soon"}" style="margin-bottom:10px;">${esc(r.launchLabel)}</span>
-                <h3><a href="../${esc(r.slug)}/index.html">${esc(r.shortName)}</a></h3>
-                <p>${esc(r.tagline)}</p>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">${esc(r.pricePer1k)} / 1k</span>
-                <a href="../${esc(r.slug)}/index.html">Docs &rarr;</a>
-              </div>
-            </article>`
-              )
-              .join("\n            ")}
-          </div>
-        </section>
-      </div>
-    </div>
-  </main>
-  ${renderFooter("../../")}
-</body>
-</html>
-`;
-}
-
-function renderIndexPage() {
-  const liveCount = catalog.actors.filter((a) => a.status === "live").length;
-  const soonCount = catalog.actors.length - liveCount;
-  const categories = [...new Set(catalog.actors.map((a) => a.category))];
-
-  const heroSamples = [
-    {
-      id: "kyb",
-      tab: "KYB + Sanctions",
-      slug: "eu-global-kyb-sanctions-verifier",
-      cost: "$0.02 / company · 0 API keys",
-      payload: catalog.actors.find((a) => a.slug === "eu-global-kyb-sanctions-verifier").sampleOutput,
-    },
-    {
-      id: "fmcsa",
-      tab: "FMCSA MOTUS",
-      slug: "fmcsa-dot-carrier-extractor",
-      cost: "$0.003 / carrier · Live v0.2",
-      payload: catalog.actors.find((a) => a.slug === "fmcsa-dot-carrier-extractor").sampleOutput,
-    },
-    {
-      id: "sec8k",
-      tab: "SEC 8-K Radar",
-      slug: "sec-8k-material-events-radar",
-      cost: "$0.004 / filing · Body Parser",
-      payload: catalog.actors.find((a) => a.slug === "sec-8k-material-events-radar").sampleOutput,
-    },
-  ];
-
-  const portfolioFaqs = [
-    {
-      q: "Do MetricGrid Actors require government API keys?",
-      a: "No. Every MetricGrid Actor queries public official registries directly (FMCSA MOTUS, SEC EDGAR, SAM.gov, USAspending, EU TED, UK Find a Tender, Companies House, EU VIES, GLEIF, OFAC/EU Sanctions, ProPublica 990, Grants.gov, ClinicalTrials.gov, OpenFDA) with zero user API keys required.",
-    },
-    {
-      q: "How does MetricGrid Pay-Per-Event pricing work?",
-      a: "Every Actor has a $0 start fee, transparent per-record pricing ($2.00 to $20.00 per 1,000 records depending on registry depth), automatic 10%/20%/30% Bronze/Silver/Gold Apify tier discounts, and $0 charge on unchanged records in deltaMode.",
-    },
-    {
-      q: "How do I use MetricGrid inside Clay.com, n8n, or Claude/Cursor?",
-      a: "Pass flattenForClay: true for flat Clay columns, call Apify's synchronous REST endpoint from n8n or Make, or add npx -y @metricgrid/mcp-server to Claude Desktop, Claude Code, Cursor, or Windsurf.",
-    },
-    {
-      q: "When do the 5 new Wave 3 & Shopify Actors go public on Apify Store?",
-      a: "All 5 are built and verified locally or privately and are scheduled for the Jan 22, 2027 Apify Store publish-cap reset.",
-    },
-  ];
-
-  const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: "MetricGrid",
-      url: SITE_URL,
-      sameAs: [
-        "https://apify.com/metricgrid",
-        "https://github.com/metricgrid/metricgrid-mcp",
-        "https://www.npmjs.com/package/@metricgrid/mcp-server",
-      ],
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      name: "MetricGrid B2B Public-Record Apify Actors",
-      itemListElement: catalog.actors.map((a, idx) => ({
-        "@type": "ListItem",
-        position: idx + 1,
-        name: a.name,
-        url: `${SITE_URL}/actors/${a.slug}/`,
-      })),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: portfolioFaqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
-    },
-  ];
-
-  const cardsHtml = catalog.actors
-    .map((a) => {
-      const isLive = a.status === "live";
-      const badgeClass = isLive ? "badge-ok" : "badge-soon";
-      const icon = CATEGORY_ICONS[a.category] || CATEGORY_ICONS["Logistics & SaaS"];
-      const searchBlob = `${a.name} ${a.slug} ${a.tagline} ${a.category} ${a.sources.join(" ")} ${a.singleRowKey}`;
-      return `<article class="card actor-card" data-status="${esc(a.status)}" data-category="${esc(a.category)}" data-search="${esc(searchBlob)}">
-        <div>
-          <div class="card-top">
-            <span class="badge ${badgeClass}"><span class="dot ${isLive ? "dot-pulse" : ""}"></span>${esc(a.health.label)}</span>
-            <span class="chip">${esc(a.category)}</span>
-          </div>
-          <div class="icon-box">${icon}</div>
-          <h3><a href="actors/${esc(a.slug)}/index.html">${esc(a.name)}</a></h3>
-          <p>${esc(a.tagline)}</p>
-          <div class="chip-row">
-            ${a.sources.slice(0, 3).map((s) => `<span class="chip">${esc(s)}</span>`).join("")}
-          </div>
-        </div>
-        <div class="card-footer">
-          <span class="price-tag">${esc(a.pricePer1k)} / 1k <span style="color:var(--muted); font-weight:500;">· $0 start</span></span>
-          <span class="card-links">
-            <a href="actors/${esc(a.slug)}/index.html">Docs &rarr;</a>${
-              isLive ? `<a href="${esc(a.apifyUrl)}" style="color:var(--muted);">Apify &nearr;</a>` : ""
-            }
-          </span>
-        </div>
-      </article>`;
-    })
-    .join("\n        ");
-
-  const pricingRows = catalog.actors
-    .map((a) => {
-      const bronze = a.pricePerRecord * 0.9;
-      const silver = a.pricePerRecord * 0.8;
-      const gold = a.pricePerRecord * 0.7;
-      return `<tr>
-        <td><a href="actors/${esc(a.slug)}/index.html" style="color:var(--text);"><strong>${esc(a.shortName)}</strong></a><br /><code>${esc(a.ppeEvent)}</code></td>
-        <td><span class="badge ${a.status === "live" ? "badge-ok" : "badge-soon"}">${esc(a.launchLabel)}</span></td>
-        <td><strong>${esc(fmtPer1k(a.pricePerRecord))}</strong></td>
-        <td>${esc(fmtPer1k(bronze))}</td>
-        <td>${esc(fmtPer1k(silver))}</td>
-        <td><strong style="color:var(--accent);">${esc(fmtPer1k(gold))}</strong></td>
-        <td>$0.00</td>
-      </tr>`;
-    })
-    .join("\n              ");
-
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MetricGrid — Public-Record B2B Data Pipelines for Apify, MCP, Clay &amp; n8n</title>
-  <meta name="description" content="10 public-record B2B Apify Actors (5 live, 5 launching Jan 22) with multi-source joins, $0 start fee Pay-Per-Event pricing, $0 unchanged deltaMode, and an MIT MCP server." />
-  <link rel="canonical" href="${SITE_URL}/" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="MetricGrid — Public-Record B2B Data Pipelines" />
-  <meta property="og:description" content="10 production Apify Actors + MIT MCP server for KYB, SEC filings, FMCSA MOTUS, federal tenders, nonprofits, and clinical trials. $0 start fee." />
-  <meta property="og:url" content="${SITE_URL}/" />
-  <meta name="twitter:card" content="summary" />
-  ${FONTS_HTML}
-  <link rel="stylesheet" href="assets/style.css" />
-  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-</head>
-<body>
-  ${renderHeader("")}
-  <main class="wrap">
-    <section class="hero">
-      <div>
-        <div class="badge-row">
-          <span class="badge badge-ok"><span class="dot dot-pulse"></span>${liveCount} Live v0.2 Actors · ${soonCount} Launching Jan 22</span>
-        </div>
-        <h1>Public-Record B2B Data, <span class="text-gradient">Joined &amp; Ready to Query.</span></h1>
-        <p class="lead">Production Apify Actors and an open-source MCP server for compliance, RevOps, Clay, n8n, and AI agents. Multi-source registry joins, deterministic signals, and zero government API keys.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#catalog">Explore 10 Actors &rarr;</a>
-          <a class="btn" href="#mcp">Install MCP Server</a>
-          <a class="btn" href="https://apify.com/metricgrid">Apify Store &nearr;</a>
-        </div>
-        <div class="hero-stats">
-          <div><div class="stat-val">$0.00</div><div class="stat-lbl">Actor start fee</div></div>
-          <div><div class="stat-val">0 Keys</div><div class="stat-lbl">Gov API keys needed</div></div>
-          <div><div class="stat-val">$0 Diff</div><div class="stat-lbl">Unchanged deltaMode</div></div>
-        </div>
       </div>
 
-      <div class="window" data-tab-group>
-        <div class="window-bar">
-          <div class="window-dots"><span></span><span></span><span></span></div>
-          <div class="window-tabs">
-            ${heroSamples
-              .map(
-                (s, i) =>
-                  `<button class="window-tab${i === 0 ? " active" : ""}" type="button" data-tab-target="${s.id}">${esc(s.tab)}</button>`
-              )
-              .join("")}
-          </div>
-        </div>
-        ${heroSamples
-          .map(
-            (s, i) => `<div class="${i === 0 ? "active" : "hidden"}" data-tab-panel="${s.id}">
-          <div class="window-meta">
-            <span>metricgrid/${esc(s.slug)}</span>
-            <span style="color:#5eead4;">${esc(s.cost)}</span>
-          </div>
-          <div class="window-body"><pre><code>${highlightJson(s.payload)}</code></pre></div>
-        </div>`
-          )
-          .join("")}
-      </div>
-    </section>
-
-    <section id="catalog" class="section">
-      <div class="section-head">
-        <span class="eyebrow">Actor Portfolio</span>
-        <h2>10 Specialized Data Pipelines</h2>
-        <p>Every Actor page ships with auto-synced input schemas, live JSON examples, copy-paste API/MCP/Clay snippets, and verified canary status.</p>
-      </div>
-      <div class="catalog-controls">
-        <div class="filter-bar" role="group" aria-label="Filter Actors">
-          <button class="filter-btn active" type="button" data-filter="all">All (10)</button>
-          <button class="filter-btn" type="button" data-filter="live">Live Now (${liveCount})</button>
-          <button class="filter-btn" type="button" data-filter="launching_jan_22">Jan 22 Launch (${soonCount})</button>
-          ${categories.map((c) => `<button class="filter-btn" type="button" data-filter="${esc(c)}">${esc(c)}</button>`).join("")}
-        </div>
-        <input id="actor-search" class="search-input" type="search" placeholder="Filter by registry, slug, or field..." aria-label="Filter Actors" />
-      </div>
-      <div class="actor-grid">
-        ${cardsHtml}
-      </div>
-    </section>
-
-    <section id="standard" class="section">
-      <div class="section-head">
-        <span class="eyebrow">Architecture</span>
-        <h2>Built Like Infrastructure, Not Throwaway Scrapers</h2>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <div class="icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
-          <h3>Multi-Source Official Joins</h3>
-          <p>Enrich primary registry rows against a second live public source (MOTUS, USAspending, London Gazette, EU VIES + OFAC, OpenFDA, Grants.gov) in one call.</p>
-        </div>
-        <div class="card">
-          <div class="icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-          <h3>Stateful Delta Mode ($0 Unchanged)</h3>
-          <p>Run daily or hourly monitors with <code>deltaMode: "new_only"</code>. Previously seen records emit zero billable events so you only pay for real changes.</p>
-        </div>
-        <div class="card">
-          <div class="icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-          <h3>Clay, n8n &amp; MCP Ready</h3>
-          <p>Pass <code>flattenForClay: true</code> for zero-formula Clay columns, hit Apify's sync REST API from n8n, or attach Claude &amp; Cursor via our MIT MCP server.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="pricing" class="section">
-      <div class="section-head">
-        <span class="eyebrow">Pay-Per-Event</span>
-        <h2>Transparent Pricing (per 1,000 records)</h2>
-        <p>Synced with live Apify pricing (${esc(catalog.updatedLabel)}): <strong>$0 start fee</strong> on every Actor, automatic 10/20/30% Bronze/Silver/Gold tier discounts, and $5/month free platform credit on Apify Free plans.</p>
-      </div>
-      <div class="table-shell">
+      <section id="pricing" class="doc-section">
+        <div class="eyebrow">01 / Billing</div>
+        <h2>Pay-Per-Event Pricing</h2>
+        <p>Zero monthly subscription and $0.00 start fee. Apify applies Bronze (−10%), Silver (−20%), and Gold (−30%) discounts automatically. Apify's $5/month free credit covers ${freeRows(b)}.</p>
         <div class="table-wrap">
-          <table>
+          <table class="data-table">
             <thead>
               <tr>
-                <th>Actor &amp; Event</th>
-                <th>Status</th>
-                <th>Free / Starter</th>
-                <th>Bronze (-10%)</th>
-                <th>Silver (-20%)</th>
-                <th>Gold (-30%)</th>
-                <th>Start Fee</th>
+                <th>PPE Event</th>
+                <th class="num">Free / Starter</th>
+                <th class="num">Bronze (−10%)</th>
+                <th class="num">Silver (−20%)</th>
+                <th class="num">Gold (−30%)</th>
+                <th class="num">Start Fee</th>
               </tr>
             </thead>
             <tbody>
-              ${pricingRows}
+              <tr>
+                <td><code>${esc(a.ppeEvent)}</code></td>
+                <td class="num">${money(b, 4)} (${per1k(b)}/1k)</td>
+                <td class="num">${money(b * 0.9, 4)} (${per1k(b * 0.9)}/1k)</td>
+                <td class="num">${money(b * 0.8, 4)} (${per1k(b * 0.8)}/1k)</td>
+                <td class="num">${money(b * 0.7, 4)} (${per1k(b * 0.7)}/1k)</td>
+                <td class="num">$0.00</td>
+              </tr>
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="mcp" class="section">
-      <div class="split-panel">
-        <div>
-          <span class="eyebrow">AI Agent Native</span>
-          <h2>Connect via <code>@metricgrid/mcp-server</code></h2>
-          <p>Give Claude Desktop, Claude Code, Cursor, or Windsurf direct access to MetricGrid's public-record tools using your own Apify token. Open-source MIT package published on npm with signed provenance.</p>
-          <div class="chip-row">
-            <span class="chip">v${esc(catalog.mcpVersion)} on npm</span>
-            <span class="chip">MIT License</span>
-            <span class="chip">Claude · Cursor · Windsurf</span>
-            <span class="chip">SKILL.md Packs</span>
+      <section id="examples" class="doc-section">
+        <div class="eyebrow">02 / Data Specimen</div>
+        <h2>Sample Input &amp; Output JSON</h2>
+        <p>Typical single-call request and structured record returned to the Apify dataset or sync HTTP response.</p>
+        <div class="two-col">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Input JSON</span><button class="copy-btn" type="button" data-copy-target="in-json">Copy</button></div>
+            <pre id="in-json">${highlightJson(a.sampleInput)}</pre>
           </div>
-          <div class="cta-row" style="margin-top:10px;">
-            <a class="btn btn-primary" href="https://www.npmjs.com/package/@metricgrid/mcp-server">View on npm &nearr;</a>
-            <a class="btn" href="https://github.com/metricgrid/metricgrid-mcp">GitHub &amp; Skills &nearr;</a>
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Output JSON</span><button class="copy-btn" type="button" data-copy-target="out-json">Copy</button></div>
+            <pre id="out-json">${highlightJson(a.sampleOutput)}</pre>
           </div>
         </div>
-        <div>
-          ${codeBlock(
-            {
-              mcpServers: {
-                metricgrid: {
-                  command: "npx",
-                  args: ["-y", "@metricgrid/mcp-server"],
-                  env: { APIFY_TOKEN: "YOUR_APIFY_TOKEN" },
-                },
-              },
-            },
-            "mcp.json",
-            true
-          )}
+      </section>
+
+      <section id="integrate" class="doc-section" data-tab-group>
+        <div class="eyebrow">03 / Integration</div>
+        <h2>REST API, MCP, Clay &amp; n8n</h2>
+        <p>Call synchronously via Apify's HTTP endpoint, connect through <code>@metricgrid/mcp-server</code>, or wire directly into a Clay or n8n HTTP node.</p>
+        <div class="tab-bar">
+          <button class="stab active" type="button" data-tab="curl">REST / cURL</button>
+          <button class="stab" type="button" data-tab="mcp">MCP (Claude / Cursor)</button>
+          <button class="stab" type="button" data-tab="clay">Clay &amp; n8n</button>
         </div>
-      </div>
-    </section>
-
-    <section id="guides" class="section">
-      <div class="section-head">
-        <span class="eyebrow">Playbooks</span>
-        <h2>Evergreen Technical Guides</h2>
-      </div>
-      <div class="grid-3">
-        ${GUIDES.map(
-          (g) => `<article class="card actor-card">
-          <div>
-            <h3><a href="${esc(g.href)}">${esc(g.title)}</a></h3>
-            <p>${esc(g.desc)}</p>
+        <div class="tab-panel active" data-panel="curl">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Apify Sync Run Endpoint</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
+            <pre id="snip-curl">${esc(curlSnippet)}</pre>
           </div>
-          <div class="card-footer">
-            <span style="color:var(--muted); font-size:0.8rem;">Technical Guide</span>
-            <a href="${esc(g.href)}">Read &rarr;</a>
+        </div>
+        <div class="tab-panel" data-panel="mcp">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>@metricgrid/mcp-server Tool Call</span><button class="copy-btn" type="button" data-copy-target="snip-mcp">Copy</button></div>
+            <pre id="snip-mcp">${esc(mcpSnippet)}</pre>
           </div>
-        </article>`
-        ).join("\n        ")}
-      </div>
-    </section>
+        </div>
+        <div class="tab-panel" data-panel="clay">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Clay HTTP Enrichment / n8n HTTP Request</span><button class="copy-btn" type="button" data-copy-target="snip-clay">Copy</button></div>
+            <pre id="snip-clay">${esc(claySnippet)}</pre>
+          </div>
+        </div>
+      </section>
 
-    <section id="faq" class="section">
-      <div class="section-head">
-        <span class="eyebrow">FAQ</span>
-        <h2>Common Questions</h2>
-      </div>
-      <div class="faq-list">
-        ${portfolioFaqs
-          .map(
-            (f, idx) => `<details class="faq-item"${idx === 0 ? " open" : ""}>
-          <summary>${esc(f.q)}</summary>
-          <p>${esc(f.a)}</p>
-        </details>`
-          )
-          .join("\n        ")}
-      </div>
-    </section>
-  </main>
-  ${renderFooter("")}
+      <section id="schema" class="doc-section">
+        <div class="eyebrow">04 / Auto-Synced Schema</div>
+        <h2>Input Schema (${props.length} Fields)</h2>
+        <p>Generated directly from this Actor's repository <code>.actor/input_schema.json</code>.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>${schemaRows}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="faq" class="doc-section">
+        <div class="eyebrow">05 / Reference FAQ</div>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">${faqHtml}</div>
+      </section>
+    </article>
+  </div>
+</main>
+
+${footerHtml(2)}
 </body>
-</html>
+</html>`;
+
+  fs.writeFileSync(path.join(actorDir, 'index.html'), html);
+}
+
+// ── Build llms.txt, llms-full.txt & sitemap.xml ─────────────────────────────
+function buildDiscovery() {
+  const llmsTxt = `# MetricGrid — Public-Record B2B Data Apify Actors & MCP Server
+
+> Production Pay-Per-Event Apify Actors and an open-source MCP server (@metricgrid/mcp-server) returning normalized, multi-source B2B intelligence from official US, UK, and EU government registries with $0 start fee and zero user API keys required.
+
+## Core Links
+- Catalog & Pricing: ${baseUrl}/
+- Full Machine-Readable Reference: ${baseUrl}/llms-full.txt
+- Apify Store Profile: ${apifyProfileUrl}
+- MCP Server (npm): ${npmMcpUrl}
+
+## Live v0.2 Actors
+${actors.filter((a) => a.status === 'live').map((a) => `- [${a.name}](${baseUrl}/actors/${a.slug}/): ${a.tagline} (${per1k(a.pricePerRecord)}/1k, $0 start fee)`).join('\n')}
+
+## Launching Jan 22, 2027 (Built & Tested)
+${actors.filter((a) => a.status !== 'live').map((a) => `- [${a.name}](${baseUrl}/actors/${a.slug}/): ${a.tagline} (${per1k(a.pricePerRecord)}/1k, $0 start fee)`).join('\n')}
+
+## Technical Guides
+${guides.map((g) => `- [${g.title}](${baseUrl}/${g.href})`).join('\n')}
 `;
-}
 
-function renderLlmsTxt() {
-  const lines = [
-    "# MetricGrid",
-    "",
-    "> Public-record B2B data pipelines on Apify with multi-source official registry joins, deterministic signals, $0 start fee Pay-Per-Event pricing, $0 unchanged deltaMode, and an open-source MIT MCP server (@metricgrid/mcp-server).",
-    "",
-    `Updated: ${catalog.updatedAt}`,
-    "",
-    "## Live v0.2 Actors (Verified OK)",
-    ...catalog.actors
-      .filter((a) => a.status === "live")
-      .map(
-        (a) =>
-          `- [${a.name}](${SITE_URL}/actors/${a.slug}/): ${a.tagline} Price: ${a.pricePer1k}/1k (${a.ppeEvent}, $0 start fee). Apify Store: ${a.apifyUrl}`
-      ),
-    "",
-    "## Verified Actors Launching Jan 22, 2027",
-    ...catalog.actors
-      .filter((a) => a.status !== "live")
-      .map(
-        (a) =>
-          `- [${a.name}](${SITE_URL}/actors/${a.slug}/): ${a.tagline} Price: ${a.pricePer1k}/1k (${a.ppeEvent}, $0 start fee). Status: ${a.health.label}`
-      ),
-    "",
-    "## MCP Server & Agent Skills",
-    `- npm package: https://www.npmjs.com/package/@metricgrid/mcp-server (v${catalog.mcpVersion}, MIT)`,
-    "- GitHub repository & SKILL.md packs: https://github.com/metricgrid/metricgrid-mcp",
-    `- Full machine-readable reference: ${SITE_URL}/llms-full.txt`,
-    "",
-    "## Technical Guides",
-    ...GUIDES.map((g) => `- [${g.title}](${SITE_URL}/${g.href}): ${g.desc}`),
-    "",
-  ];
-  return lines.join("\n");
-}
+  const llmsFull = `# MetricGrid — Complete Machine-Readable Actor Reference (Updated ${updated})\n\n` +
+    actors.map((a) => `## ${a.name} (\`metricgrid/${a.slug}\`)
+- URL: ${baseUrl}/actors/${a.slug}/
+- Apify Store: ${a.apifyUrl || `${apifyProfileUrl}/${a.slug}`}
+- Status: ${a.launchLabel || a.status}
+- Category: ${a.category}
+- Pricing: ${money(a.pricePerRecord, 4)}/${a.ppeEvent} (${per1k(a.pricePerRecord)}/1k), $0.00 start fee, $0 unchanged deltaMode
+- Official Sources: ${a.sources.join(', ')}
+- API Keys Needed: ${a.apiKeyRequired}
+- Summary: ${a.summary}
+- Sample Input: \`${JSON.stringify(a.sampleInput)}\`
+- Sample Output: \`${JSON.stringify(a.sampleOutput)}\`
+`).join('\n');
 
-function renderLlmsFullTxt() {
-  const sections = [
-    "# MetricGrid — Full Technical & AEO Reference",
-    "",
-    `Site: ${SITE_URL}`,
-    `Updated: ${catalog.updatedAt}`,
-    `MCP Server: npx -y @metricgrid/mcp-server (v${catalog.mcpVersion}, MIT, requires APIFY_TOKEN)`,
-    "Pricing Standard: Pay-Per-Event, $0 start fee, automatic Bronze (-10%) / Silver (-20%) / Gold (-30%) Apify tier discounts, $0 charge on unchanged records in deltaMode.",
-    "",
-  ];
-
-  for (const a of catalog.actors) {
-    const schema = schemas.actors[a.slug] || { inputProperties: [], version: "0.2" };
-    sections.push(`## ${a.name} (metricgrid/${a.slug})`);
-    sections.push(`- Docs URL: ${SITE_URL}/actors/${a.slug}/`);
-    sections.push(`- Apify URL: ${a.apifyUrl}`);
-    sections.push(`- Status: ${a.launchLabel} (${a.health.label})`);
-    sections.push(`- Category: ${a.category}`);
-    sections.push(`- Official Sources: ${a.sources.join("; ")}`);
-    sections.push(`- Pricing: ${fmtUsd(a.pricePerRecord)}/record (${a.pricePer1k}/1k), event \`${a.ppeEvent}\`, $0 start fee`);
-    sections.push(`- Single-Row Key: \`${a.singleRowKey}\` | API Keys Needed: ${a.apiKeyRequired}`);
-    sections.push(`- Summary: ${a.summary}`);
-    sections.push(
-      `- Input Parameters (${schema.inputProperties.length}): ${schema.inputProperties.map((p) => `${p.name} (${p.type})`).join(", ")}`
-    );
-    for (const f of a.faqs) {
-      sections.push(`- Q: ${f.q}`);
-      sections.push(`  A: ${f.a}`);
-    }
-    sections.push("");
-  }
-
-  return sections.join("\n");
-}
-
-function renderSitemapXml() {
   const urls = [
-    `${SITE_URL}/`,
-    ...catalog.actors.map((a) => `${SITE_URL}/actors/${a.slug}/`),
-    ...GUIDES.map((g) => `${SITE_URL}/${g.href}`),
+    `${baseUrl}/`,
+    ...actors.map((a) => `${baseUrl}/actors/${a.slug}/`),
+    ...guides.map((g) => `${baseUrl}/${g.href}`),
   ];
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map(
-    (u) => `  <url>
-    <loc>${u}</loc>
-    <lastmod>${catalog.updatedAt}</lastmod>
-  </url>`
-  )
-  .join("\n")}
-</urlset>
-`;
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+    urls.map((u) => `  <url><loc>${u}</loc><lastmod>${updated}</lastmod></url>`).join('\n') +
+    `\n</urlset>\n`;
+
+  fs.writeFileSync(path.join(root, 'llms.txt'), llmsTxt);
+  fs.writeFileSync(path.join(root, 'llms-full.txt'), llmsFull);
+  fs.writeFileSync(path.join(root, 'sitemap.xml'), sitemap);
 }
 
-fs.writeFileSync(path.join(ROOT, "index.html"), renderIndexPage(), "utf8");
-for (const actor of catalog.actors) {
-  const dir = path.join(ROOT, "actors", actor.slug);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), renderActorPage(actor), "utf8");
-}
-fs.writeFileSync(path.join(ROOT, "llms.txt"), renderLlmsTxt(), "utf8");
-fs.writeFileSync(path.join(ROOT, "llms-full.txt"), renderLlmsFullTxt(), "utf8");
-fs.writeFileSync(path.join(ROOT, "sitemap.xml"), renderSitemapXml(), "utf8");
-
-console.log(`Rebuilt modern UI: index.html + ${catalog.actors.length} actor pages + llms.txt + sitemap.xml`);
+buildHome();
+for (const a of actors) buildActorPage(a);
+buildDiscovery();
+console.log('Rebuilt Swiss editorial UI: index.html + 10 actor pages + llms.txt + llms-full.txt + sitemap.xml');

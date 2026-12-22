@@ -3,405 +3,356 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SEC Form D Startups &amp; Net-New Raises — MetricGrid Apify Actor ($3.00/1k)</title>
-  <meta name="description" content="Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments. Pay-Per-Event at $3.00/1k with $0 start fee and zero government API keys." />
+  <title>SEC Form D Startups &amp; Net-New Raises — Apify Actor &amp; API | MetricGrid</title>
+  <meta name="description" content="Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments." />
   <link rel="canonical" href="https://metricgrid.github.io/actors/sec-form-d-funding-extractor/" />
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="SEC Form D Startups &amp; Net-New Raises — MetricGrid" />
-  <meta property="og:description" content="Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments." />
+  <meta property="og:site_name" content="MetricGrid" />
+  <meta property="og:title" content="SEC Form D Startups &amp; Net-New Raises — Apify Actor &amp; API | MetricGrid" />
+  <meta property="og:description" content="Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments." />
   <meta property="og:url" content="https://metricgrid.github.io/actors/sec-form-d-funding-extractor/" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SEC Form D Startups &amp; Net-New Raises — Apify Actor &amp; API | MetricGrid" />
+  <meta name="twitter:description" content="Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments." />
   <link rel="stylesheet" href="../../assets/style.css" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"SEC Form D Startups & Net-New Raises","item":"https://metricgrid.github.io/actors/sec-form-d-funding-extractor/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MetricGrid SEC Form D Startups & Net-New Raises","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud / Apify Platform / MCP","softwareVersion":"0.2","url":"https://metricgrid.github.io/actors/sec-form-d-funding-extractor/","description":"Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD","description":"$3.00 per 1,000 records (record-extracted), $0 start fee, $0 on unchanged deltaMode rows."}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does excludePooledFunds filter out hedge funds and SPVs?","acceptedAnswer":{"@type":"Answer","text":"It inspects the SEC Form D XML industryGroupType, federalExemptionsExclusions (3C.1 / 3C.7), and entity-name patterns to remove pooled investment funds, REITs, and SPVs—typically cutting 60–70% of non-startup noise."}},{"@type":"Question","name":"Why does Form D/A net-new capital matter?","acceptedAnswer":{"@type":"Answer","text":"Form D/A amendments report cumulative totalAmountSold, not incremental dollars. This Actor compares prior filings for the same issuer to compute netNewCapitalSold so you never double-count an old round."}},{"@type":"Question","name":"How does deltaMode prevent paying twice for the same filing?","acceptedAnswer":{"@type":"Answer","text":"Set deltaMode: \"new_only\" with a stateStoreName. Previously seen accession numbers emit zero billable events ($0 cost)."}}]}]</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SEC Form D Startups & Net-New Raises","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/sec-form-d-funding-extractor/","description":"Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD","description":"$3.00 per 1,000 record-extracted events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"SEC Form D Startups","item":"https://metricgrid.github.io/actors/sec-form-d-funding-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does excludePooledFunds filter out hedge funds and SPVs?","acceptedAnswer":{"@type":"Answer","text":"It inspects the SEC Form D XML industryGroupType, federalExemptionsExclusions (3C.1 / 3C.7), and entity-name patterns to remove pooled investment funds, REITs, and SPVs—typically cutting 60–70% of non-startup noise."}},{"@type":"Question","name":"Why does Form D/A net-new capital matter?","acceptedAnswer":{"@type":"Answer","text":"Form D/A amendments report cumulative totalAmountSold, not incremental dollars. This Actor compares prior filings for the same issuer to compute netNewCapitalSold so you never double-count an old round."}},{"@type":"Question","name":"How does deltaMode prevent paying twice for the same filing?","acceptedAnswer":{"@type":"Answer","text":"Set deltaMode: \"new_only\" with a stateStoreName. Previously seen accession numbers emit zero billable events ($0 cost)."}}]}]}</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-  <rect width="32" height="32" rx="8" fill="#0d1420" stroke="rgba(45,212,191,0.35)"/>
-  <rect x="6" y="6" width="8" height="8" rx="2" fill="#2dd4bf"/>
-  <rect x="18" y="6" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
-  <rect x="6" y="18" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
-  <rect x="18" y="18" width="8" height="8" rx="2" fill="#2dd4bf"/>
-</svg><span>Metric<em>Grid</em></span></a>
-      <div class="nav-right">
-        <nav>
-          <a href="../../index.html#catalog">Actors</a>
-          <a href="../../index.html#pricing">Pricing</a>
-          <a href="../../index.html#mcp">MCP Server</a>
-          <a href="../../index.html#guides">Guides</a>
-          <a href="../../llms.txt">llms.txt</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#141413"/><rect x="6" y="6" width="8" height="8" fill="#f6f5f0"/><rect x="18" y="6" width="8" height="8" fill="#0d5c55"/><rect x="6" y="18" width="8" height="8" fill="#73716b"/><rect x="18" y="18" width="8" height="8" fill="#f6f5f0"/></svg>MetricGrid</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html#catalog">Actors</a>
+      <a href="../../index.html#pricing">Pricing</a>
+      <a href="../../index.html#mcp">MCP Server</a>
+      <a href="../../index.html#guides">Guides</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a class="nav-ext" href="https://apify.com/metricgrid" target="_blank" rel="noopener">Apify Store ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / SEC Form D Startups
+  </nav>
+
+  <div class="doc-grid">
+    <aside class="doc-rail">
+      <div class="rail-block">
+        <div class="rail-title">On This Page</div>
+        <nav class="rail-nav">
+          <a href="#overview">Specification</a>
+          <a href="#pricing">Pay-Per-Event Pricing</a>
+          <a href="#examples">Input &amp; Output JSON</a>
+          <a href="#integrate">API, MCP &amp; Clay</a>
+          <a href="#schema">Input Schema (13)</a>
+          <a href="#faq">FAQ</a>
         </nav>
-        <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
       </div>
-    </div>
-  </header>
-  <main class="wrap">
-    <div class="docs-layout">
-      <aside class="docs-sidebar">
-        <div class="toc-card">
-          <div class="toc-title">On this page</div>
-          <div class="toc-links">
-            <a href="#overview">Overview &amp; Specs</a>
-            <a href="#pricing">Pay-Per-Event Pricing</a>
-            <a href="#examples">Input &amp; Output JSON</a>
-            <a href="#schema">Input Schema (13)</a>
-            <a href="#integrations">API, MCP &amp; Clay</a>
-            <a href="#faq">FAQ</a>
-          </div>
+      <div class="rail-block">
+        <div class="rail-title">At a Glance</div>
+        <div class="rail-kv"><span>Status</span><strong>Live v0.2</strong></div>
+        <div class="rail-kv"><span>Base rate</span><strong>$3.00 / 1k</strong></div>
+        <div class="rail-kv"><span>Start fee</span><strong>$0.00</strong></div>
+        <div class="rail-kv"><span>$5 credit</span><strong>~1,666 rows</strong></div>
+        <div class="rail-kv"><span>Lookup key</span><strong>cik</strong></div>
+        <div style="margin-top:16px;">
+          <a class="btn btn-primary btn-sm" style="width:100%;" href="https://apify.com/metricgrid/sec-form-d-funding-extractor" target="_blank" rel="noopener">Run on Apify Store ↗</a>
         </div>
-        <div class="toc-card">
-          <div class="toc-title">Quick Stats</div>
-          <div style="font-size:0.84rem; display:grid; gap:8px;">
-            <div><span style="color:var(--muted)">Base rate:</span> <strong class="price-tag">$3.00 / 1k</strong></div>
-            <div><span style="color:var(--muted)">Start fee:</span> <strong class="price-tag">$0.00</strong></div>
-            <div><span style="color:var(--muted)">$5 free credit:</span> <strong>~1,666 rows</strong></div>
-            <div><span style="color:var(--muted)">Lookup key:</span> <code>cik</code></div>
-          </div>
-          <div style="margin-top:14px;">
-            <a class="btn btn-primary" style="width:100%; justify-content:center;" href="https://apify.com/metricgrid/sec-form-d-funding-extractor">Run on Apify &rarr;</a>
-          </div>
-        </div>
-      </aside>
+      </div>
+    </aside>
 
-      <div class="docs-main">
-        <div class="breadcrumb"><a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / SEC Form D Startups</div>
-        <div class="badge-row">
-          <span class="badge badge-ok"><span class="dot dot-pulse"></span>Verified OK · 22 Dec 2026</span>
-          <span class="badge">metricgrid/sec-form-d-funding-extractor</span>
-          <span class="badge">Sales &amp; Funding</span>
+    <article class="doc-main">
+      <div id="overview">
+        <div class="doc-meta-strip">
+          <span class="status-tag status-live">Live · Verified Dec 22</span>
+          <span>metricgrid/sec-form-d-funding-extractor</span>
+          <span>·</span>
+          <span>Sales &amp; Funding</span>
         </div>
-        <h1 style="font-size:clamp(1.75rem,3vw,2.45rem);">SEC Form D Startups &amp; Net-New Raises</h1>
-        <p class="lead">Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://apify.com/metricgrid/sec-form-d-funding-extractor">Run on Apify Store &rarr;</a>
-          <a class="btn" href="#integrations">Copy API / MCP Snippet</a>
-          <a class="btn" href="../../guides/sec-form-d-startup-filtering.html">Technical Guide</a>
+        <h1>SEC Form D Startups &amp; Net-New Raises</h1>
+        <p class="doc-lead">Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a class="btn btn-primary" href="https://apify.com/metricgrid/sec-form-d-funding-extractor" target="_blank" rel="noopener">Run on Apify Store ↗</a>
+          <a class="btn btn-secondary" href="#integrate">Copy REST / MCP Snippet</a>
         </div>
 
-        <section id="overview" class="aeo-box" aria-label="Technical summary">
-          <span class="eyebrow" style="margin-bottom:4px;">Direct Technical Summary</span>
-          <p style="margin:4px 0 0; color:var(--text);">Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.</p>
-          <div class="aeo-grid">
-            <div class="aeo-kv"><strong>Official Sources</strong>SEC EDGAR Form D &amp; Form D/A XML · Historical Form D Amendment Diffs</div>
-            <div class="aeo-kv"><strong>Base Pricing</strong>$0.003/row ($3.00/1k)</div>
-            <div class="aeo-kv"><strong>API Keys Required</strong>None (direct SEC EDGAR XML)</div>
-            <div class="aeo-kv"><strong>Single-Row Key</strong><code>cik</code></div>
-            <div class="aeo-kv"><strong>PPE Event &amp; Delta</strong><code>record-extracted</code> · $0 unchanged</div>
-            <div class="aeo-kv"><strong>Health Check</strong>Latest Apify canary run succeeded on 22 Dec 2026.</div>
+        <section class="spec-sheet" aria-label="Technical Specification">
+          <div class="spec-sheet-top">
+            <div class="eyebrow" style="margin-bottom:0;">Direct Technical Summary</div>
+            <p>Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.</p>
           </div>
-        </section>
-
-        <section id="pricing" class="section" style="margin-top:40px;">
-          <span class="eyebrow">Transparent Billing</span>
-          <h2>Pay-Per-Event Pricing</h2>
-          <p>Zero monthly subscription and <strong>$0 start fee</strong>. Automatic Apify tier discounts apply at Bronze (-10%), Silver (-20%), and Gold (-30%). Apify's $5/month free credit covers ~<strong>1,666 records</strong>.</p>
-          <div class="table-shell">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>PPE Event</th>
-                    <th>Free / Starter</th>
-                    <th>Bronze (-10%)</th>
-                    <th>Silver (-20%)</th>
-                    <th>Gold (-30%)</th>
-                    <th>Start Fee</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>record-extracted</code></td>
-                    <td><strong>$0.003</strong> ($3.00/1k)</td>
-                    <td>$0.0027 ($2.70/1k)</td>
-                    <td>$0.0024 ($2.40/1k)</td>
-                    <td>$0.0021 ($2.10/1k)</td>
-                    <td><strong>$0.00</strong></td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="spec-k">Official Sources</div>
+              <div class="spec-v">SEC EDGAR Form D &amp; Form D/A XML · Historical Form D Amendment Diffs</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Base Pricing</div>
+              <div class="spec-v tnum">$0.0030/row ($3.00/1k)</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">API Keys Required</div>
+              <div class="spec-v">None (direct SEC EDGAR XML)</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Single-Row Key</div>
+              <div class="spec-v"><code>cik</code></div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">PPE Event &amp; Delta</div>
+              <div class="spec-v"><code>record-extracted</code> · $0 unchanged</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Verification</div>
+              <div class="spec-v">Latest Apify canary run succeeded on 22 Dec 2026.</div>
             </div>
           </div>
         </section>
+      </div>
 
-        <section id="examples" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Live Payloads</span>
-          <h2>Sample Input &amp; Output JSON</h2>
-          <p>Pass <code>flattenForClay: true</code> (where supported) to hoist nested signals to flat top-level columns.</p>
-          <div class="code-wrap">
-    <div class="code-bar"><span>Input JSON</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;daysBack&quot;:</span> <span class="tok-n">7</span>,
-  <span class="tok-k">&quot;excludePooledFunds&quot;:</span> <span class="tok-b">true</span>,
-  <span class="tok-k">&quot;minAmountSold&quot;:</span> <span class="tok-n">1000000</span>,
-  <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">25</span>,
-  <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
-}</code></pre>
-  </div>
-          <div class="code-wrap">
-    <div class="code-bar"><span>Output Record JSON</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;cik&quot;:</span> <span class="tok-s">&quot;0001984210&quot;</span>,
-  <span class="tok-k">&quot;entityName&quot;:</span> <span class="tok-s">&quot;NORTHSTAR ROBOTICS INC.&quot;</span>,
-  <span class="tok-k">&quot;formType&quot;:</span> <span class="tok-s">&quot;D/A&quot;</span>,
-  <span class="tok-k">&quot;filingDate&quot;:</span> <span class="tok-s">&quot;2026-12-19&quot;</span>,
-  <span class="tok-k">&quot;industryGroup&quot;:</span> <span class="tok-s">&quot;Other Technology&quot;</span>,
-  <span class="tok-k">&quot;state&quot;:</span> <span class="tok-s">&quot;CA&quot;</span>,
-  <span class="tok-k">&quot;totalOfferingAmount&quot;:</span> <span class="tok-n">12000000</span>,
-  <span class="tok-k">&quot;totalAmountSold&quot;:</span> <span class="tok-n">8500000</span>,
-  <span class="tok-k">&quot;netNewCapitalSold&quot;:</span> <span class="tok-n">3500000</span>,
-  <span class="tok-k">&quot;isPooledInvestmentFund&quot;:</span> <span class="tok-b">false</span>,
-  <span class="tok-k">&quot;signal_roundStage&quot;:</span> <span class="tok-s">&quot;SERIES_A_LIKE&quot;</span>,
-  <span class="tok-k">&quot;signal_isNetNewRaise&quot;:</span> <span class="tok-b">true</span>
-}</code></pre>
-  </div>
-        </section>
+      <section id="pricing" class="doc-section">
+        <div class="eyebrow">01 / Billing</div>
+        <h2>Pay-Per-Event Pricing</h2>
+        <p>Zero monthly subscription and $0.00 start fee. Apify applies Bronze (−10%), Silver (−20%), and Gold (−30%) discounts automatically. Apify's $5/month free credit covers ~1,666 rows.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>PPE Event</th>
+                <th class="num">Free / Starter</th>
+                <th class="num">Bronze (−10%)</th>
+                <th class="num">Silver (−20%)</th>
+                <th class="num">Gold (−30%)</th>
+                <th class="num">Start Fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>record-extracted</code></td>
+                <td class="num">$0.0030 ($3.00/1k)</td>
+                <td class="num">$0.0027 ($2.70/1k)</td>
+                <td class="num">$0.0024 ($2.40/1k)</td>
+                <td class="num">$0.0021 ($2.10/1k)</td>
+                <td class="num">$0.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <section id="schema" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Auto-Synced Schema</span>
-          <h2>Input Parameters (13 fields)</h2>
-          <p>Synced straight from <code>metricgrid/sec-form-d-funding-extractor</code>'s <code>.actor/input_schema.json</code> (v0.2).</p>
-          <div class="table-shell">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Parameter</th>
-                    <th>Type</th>
-                    <th>Default</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
+      <section id="examples" class="doc-section">
+        <div class="eyebrow">02 / Data Specimen</div>
+        <h2>Sample Input &amp; Output JSON</h2>
+        <p>Typical single-call request and structured record returned to the Apify dataset or sync HTTP response.</p>
+        <div class="two-col">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Input JSON</span><button class="copy-btn" type="button" data-copy-target="in-json">Copy</button></div>
+            <pre id="in-json">{
+  <span class="jk">&quot;daysBack&quot;</span>: <span class="jn">7</span>,
+  <span class="jk">&quot;excludePooledFunds&quot;</span>: <span class="jb">true</span>,
+  <span class="jk">&quot;minAmountSold&quot;</span>: <span class="jn">1000000</span>,
+  <span class="jk">&quot;maxItems&quot;</span>: <span class="jn">25</span>,
+  <span class="jk">&quot;flattenForClay&quot;</span>: <span class="jb">true</span>
+}</pre>
+          </div>
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Output JSON</span><button class="copy-btn" type="button" data-copy-target="out-json">Copy</button></div>
+            <pre id="out-json">{
+  <span class="jk">&quot;cik&quot;</span>: <span class="js">&quot;0001984210&quot;</span>,
+  <span class="jk">&quot;entityName&quot;</span>: <span class="js">&quot;NORTHSTAR ROBOTICS INC.&quot;</span>,
+  <span class="jk">&quot;formType&quot;</span>: <span class="js">&quot;D/A&quot;</span>,
+  <span class="jk">&quot;filingDate&quot;</span>: <span class="js">&quot;2026-12-19&quot;</span>,
+  <span class="jk">&quot;industryGroup&quot;</span>: <span class="js">&quot;Other Technology&quot;</span>,
+  <span class="jk">&quot;state&quot;</span>: <span class="js">&quot;CA&quot;</span>,
+  <span class="jk">&quot;totalOfferingAmount&quot;</span>: <span class="jn">12000000</span>,
+  <span class="jk">&quot;totalAmountSold&quot;</span>: <span class="jn">8500000</span>,
+  <span class="jk">&quot;netNewCapitalSold&quot;</span>: <span class="jn">3500000</span>,
+  <span class="jk">&quot;isPooledInvestmentFund&quot;</span>: <span class="jb">false</span>,
+  <span class="jk">&quot;signal_roundStage&quot;</span>: <span class="js">&quot;SERIES_A_LIKE&quot;</span>,
+  <span class="jk">&quot;signal_isNetNewRaise&quot;</span>: <span class="jb">true</span>
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="integrate" class="doc-section" data-tab-group>
+        <div class="eyebrow">03 / Integration</div>
+        <h2>REST API, MCP, Clay &amp; n8n</h2>
+        <p>Call synchronously via Apify's HTTP endpoint, connect through <code>@metricgrid/mcp-server</code>, or wire directly into a Clay or n8n HTTP node.</p>
+        <div class="tab-bar">
+          <button class="stab active" type="button" data-tab="curl">REST / cURL</button>
+          <button class="stab" type="button" data-tab="mcp">MCP (Claude / Cursor)</button>
+          <button class="stab" type="button" data-tab="clay">Clay &amp; n8n</button>
+        </div>
+        <div class="tab-panel active" data-panel="curl">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Apify Sync Run Endpoint</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
+            <pre id="snip-curl">curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~sec-form-d-funding-extractor/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;daysBack&quot;:7,&quot;excludePooledFunds&quot;:true,&quot;minAmountSold&quot;:1000000,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}'</pre>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="mcp">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>@metricgrid/mcp-server Tool Call</span><button class="copy-btn" type="button" data-copy-target="snip-mcp">Copy</button></div>
+            <pre id="snip-mcp">// Run via @metricgrid/mcp-server in Claude Desktop or Cursor
+{
+  &quot;tool&quot;: &quot;sec_form_d_funding&quot;,
+  &quot;arguments&quot;: {
+      &quot;daysBack&quot;: 7,
+      &quot;excludePooledFunds&quot;: true,
+      &quot;minAmountSold&quot;: 1000000,
+      &quot;maxItems&quot;: 25,
+      &quot;flattenForClay&quot;: true
+  }
+}</pre>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="clay">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Clay HTTP Enrichment / n8n HTTP Request</span><button class="copy-btn" type="button" data-copy-target="snip-clay">Copy</button></div>
+            <pre id="snip-clay">// Clay HTTP API Enrichment / n8n HTTP Request Node
+Method: POST
+URL:    https://api.apify.com/v2/acts/metricgrid~sec-form-d-funding-extractor/run-sync-get-dataset-items?token={{APIFY_TOKEN}}
+Header: Content-Type: application/json
+Body:   {&quot;daysBack&quot;:7,&quot;excludePooledFunds&quot;:true,&quot;minAmountSold&quot;:1000000,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="schema" class="doc-section">
+        <div class="eyebrow">04 / Auto-Synced Schema</div>
+        <h2>Input Schema (13 Fields)</h2>
+        <p>Generated directly from this Actor's repository <code>.actor/input_schema.json</code>.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody><tr>
         <td><code>startDate</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
+        <td>string</td>
+        <td><code>null</code></td>
         <td>Required. Inclusive filing date, YYYY-MM-DD. Sent to EDGAR as startdt.</td>
       </tr>
 <tr>
         <td><code>endDate</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
+        <td>string</td>
+        <td><code>null</code></td>
         <td>Required. Inclusive filing date, YYYY-MM-DD. Sent to EDGAR as enddt.</td>
       </tr>
 <tr>
         <td><code>minOfferingAmount</code></td>
-        <td><code>integer</code></td>
-        <td>—</td>
+        <td>integer</td>
+        <td><code>null</code></td>
         <td>Keep filings whose XML total offering amount is at least this many dollars. Non-numeric amounts such as Indefinite are skipped when this is set.</td>
       </tr>
 <tr>
         <td><code>maxOfferingAmount</code></td>
-        <td><code>integer</code></td>
-        <td>—</td>
+        <td>integer</td>
+        <td><code>null</code></td>
         <td>Keep filings whose XML total offering amount is at most this many dollars.</td>
       </tr>
 <tr>
         <td><code>industryGroup</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
+        <td>string</td>
+        <td><code>null</code></td>
         <td>Exact industry group from the Form D XML, case-insensitive. Example: Other Technology.</td>
       </tr>
 <tr>
         <td><code>state</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
+        <td>string</td>
+        <td><code>null</code></td>
         <td>Two-letter state or country code from the issuer address. Example: WA.</td>
       </tr>
 <tr>
         <td><code>cik</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
+        <td>string</td>
+        <td><code>null</code></td>
         <td>SEC CIK, digits only (leading zeros optional) for a per-company lookup (Clay, n8n). When set, the date range is optional.</td>
       </tr>
 <tr>
         <td><code>maxItems</code></td>
-        <td><code>integer</code></td>
+        <td>integer</td>
         <td><code>50</code></td>
         <td>Hard cap on saved filings. Each saved filing is one XML request. Default 50. Cannot exceed 500.</td>
       </tr>
 <tr>
         <td><code>excludePooledFunds</code></td>
-        <td><code>boolean</code></td>
+        <td>boolean</td>
         <td><code>false</code></td>
         <td>Filters out the ~60-70% of Form D filings from hedge funds, private equity funds, REITs, and SPVs so you only pay for operating startups.</td>
       </tr>
 <tr>
         <td><code>deltaMode</code></td>
-        <td><code>string</code></td>
+        <td>string</td>
         <td><code>&quot;off&quot;</code></td>
-        <td>Compare records against previous runs stored in Named KV Store. 'new_only' emits only unseen records; 'new_and_changed' emits new records plus field-level diffs (_delta.changedFields / previousValues). Unchanged rows are skipped and cost $0. Options: <code>off</code>, <code>new_only</code>, <code>new_and_changed</code>.</td>
+        <td>Compare records against previous runs stored in Named KV Store. 'new_only' emits only unseen records; 'new_and_changed' emits new records plus field-level diffs (_delta.changedFields / previousValues). Unchanged rows are skipped and cost $0.</td>
       </tr>
 <tr>
         <td><code>stateStoreName</code></td>
-        <td><code>string</code></td>
+        <td>string</td>
         <td><code>&quot;&quot;</code></td>
         <td>Optional Named Key-Value Store for delta state between scheduled runs. Leave empty to use metricgrid-delta-&lt;actor-name&gt;.</td>
       </tr>
 <tr>
         <td><code>webhookUrl</code></td>
-        <td><code>string</code></td>
+        <td>string</td>
         <td><code>&quot;&quot;</code></td>
         <td>Optional HTTPS endpoint that receives a JSON POST only when new or changed records are detected.</td>
       </tr>
 <tr>
         <td><code>flattenForClay</code></td>
-        <td><code>boolean</code></td>
+        <td>boolean</td>
         <td><code>false</code></td>
         <td>Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.</td>
-      </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+      </tr></tbody>
+          </table>
+        </div>
+      </section>
 
-        <section id="integrations" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Copy &amp; Ship</span>
-          <h2>REST API, MCP, Clay &amp; n8n Integrations</h2>
-          <div data-tab-group>
-            <div class="tab-strip">
-              <button class="tab-btn active" type="button" data-tab-target="curl">REST API (cURL)</button>
-              <button class="tab-btn" type="button" data-tab-target="mcp">MCP Server</button>
-              <button class="tab-btn" type="button" data-tab-target="clay">Clay.com</button>
-              <button class="tab-btn" type="button" data-tab-target="n8n">n8n HTTP</button>
-            </div>
-            <div class="tab-panel active" data-tab-panel="curl"><div class="code-wrap">
-    <div class="code-bar"><span>Bash · Synchronous Apify API</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~sec-form-d-funding-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;daysBack&quot;:7,&quot;excludePooledFunds&quot;:true,&quot;minAmountSold&quot;:1000000,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}'</code></pre>
-  </div></div>
-            <div class="tab-panel hidden" data-tab-panel="mcp"><div class="code-wrap">
-    <div class="code-bar"><span>Claude / Cursor / Windsurf · @metricgrid/mcp-server</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;mcpServers&quot;:</span> {
-    <span class="tok-k">&quot;metricgrid&quot;:</span> {
-      <span class="tok-k">&quot;command&quot;:</span> <span class="tok-s">&quot;npx&quot;</span>,
-      <span class="tok-k">&quot;args&quot;:</span> [
-        <span class="tok-s">&quot;-y&quot;</span>,
-        <span class="tok-s">&quot;@metricgrid/mcp-server&quot;</span>
-      ],
-      <span class="tok-k">&quot;env&quot;:</span> {
-        <span class="tok-k">&quot;APIFY_TOKEN&quot;:</span> <span class="tok-s">&quot;YOUR_APIFY_TOKEN&quot;</span>
-      }
-    }
-  }
-}</code></pre>
-  </div></div>
-            <div class="tab-panel hidden" data-tab-panel="clay"><div class="code-wrap">
-    <div class="code-bar"><span>Clay HTTP Enrichment Body (flattenForClay: true)</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;daysBack&quot;:</span> <span class="tok-n">7</span>,
-  <span class="tok-k">&quot;excludePooledFunds&quot;:</span> <span class="tok-b">true</span>,
-  <span class="tok-k">&quot;minAmountSold&quot;:</span> <span class="tok-n">1000000</span>,
-  <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">25</span>,
-  <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
-}</code></pre>
-  </div></div>
-            <div class="tab-panel hidden" data-tab-panel="n8n"><div class="code-wrap">
-    <div class="code-bar"><span>n8n HTTP Request Node Config</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;method&quot;:</span> <span class="tok-s">&quot;POST&quot;</span>,
-  <span class="tok-k">&quot;url&quot;:</span> <span class="tok-s">&quot;https://api.apify.com/v2/acts/metricgrid~sec-form-d-funding-extractor/run-sync-get-dataset-items&quot;</span>,
-  <span class="tok-k">&quot;qs&quot;:</span> {
-    <span class="tok-k">&quot;token&quot;:</span> <span class="tok-s">&quot;={{$credentials.apifyToken}}&quot;</span>
-  },
-  <span class="tok-k">&quot;body&quot;:</span> {
-    <span class="tok-k">&quot;daysBack&quot;:</span> <span class="tok-n">7</span>,
-    <span class="tok-k">&quot;excludePooledFunds&quot;:</span> <span class="tok-b">true</span>,
-    <span class="tok-k">&quot;minAmountSold&quot;:</span> <span class="tok-n">1000000</span>,
-    <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">25</span>,
-    <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
-  }
-}</code></pre>
-  </div></div>
-          </div>
-          <h3 style="margin-top:24px;">Built For</h3>
-          <div class="chip-row" style="margin-top:8px;">
-            <span class="chip">B2B SaaS outbound &amp; RevOps teams</span><span class="chip">VC &amp; angel deal-sourcing analysts</span><span class="chip">Recruiting agencies targeting newly funded startups</span>
-          </div>
-        </section>
+      <section id="faq" class="doc-section">
+        <div class="eyebrow">05 / Reference FAQ</div>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list"><details class="faq-item" open>
+        <summary>How does excludePooledFunds filter out hedge funds and SPVs?</summary>
+        <p>It inspects the SEC Form D XML industryGroupType, federalExemptionsExclusions (3C.1 / 3C.7), and entity-name patterns to remove pooled investment funds, REITs, and SPVs—typically cutting 60–70% of non-startup noise.</p>
+      </details>
+<details class="faq-item">
+        <summary>Why does Form D/A net-new capital matter?</summary>
+        <p>Form D/A amendments report cumulative totalAmountSold, not incremental dollars. This Actor compares prior filings for the same issuer to compute netNewCapitalSold so you never double-count an old round.</p>
+      </details>
+<details class="faq-item">
+        <summary>How does deltaMode prevent paying twice for the same filing?</summary>
+        <p>Set deltaMode: &quot;new_only&quot; with a stateStoreName. Previously seen accession numbers emit zero billable events ($0 cost).</p>
+      </details></div>
+      </section>
+    </article>
+  </div>
+</main>
 
-        <section id="faq" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Answers</span>
-          <h2>Frequently Asked Questions</h2>
-          <div class="faq-list">
-            <details class="faq-item" open>
-              <summary>How does excludePooledFunds filter out hedge funds and SPVs?</summary>
-              <p>It inspects the SEC Form D XML industryGroupType, federalExemptionsExclusions (3C.1 / 3C.7), and entity-name patterns to remove pooled investment funds, REITs, and SPVs—typically cutting 60–70% of non-startup noise.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Why does Form D/A net-new capital matter?</summary>
-              <p>Form D/A amendments report cumulative totalAmountSold, not incremental dollars. This Actor compares prior filings for the same issuer to compute netNewCapitalSold so you never double-count an old round.</p>
-            </details>
-            <details class="faq-item">
-              <summary>How does deltaMode prevent paying twice for the same filing?</summary>
-              <p>Set deltaMode: &quot;new_only&quot; with a stateStoreName. Previously seen accession numbers emit zero billable events ($0 cost).</p>
-            </details>
-          </div>
-        </section>
-
-        <section class="section" style="margin-top:48px;">
-          <h2>Related Actors</h2>
-          <div class="grid-3">
-            <article class="card actor-card">
-              <div>
-                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
-                <h3><a href="../fmcsa-dot-carrier-extractor/index.html">FMCSA US DOT + MOTUS</a></h3>
-                <p>US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.</p>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">$3.00 / 1k</span>
-                <a href="../fmcsa-dot-carrier-extractor/index.html">Docs &rarr;</a>
-              </div>
-            </article>
-            <article class="card actor-card">
-              <div>
-                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
-                <h3><a href="../sam-gov-contracts-extractor/index.html">SAM.gov + USAspending</a></h3>
-                <p>Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">$2.50 / 1k</span>
-                <a href="../sam-gov-contracts-extractor/index.html">Docs &rarr;</a>
-              </div>
-            </article>
-            <article class="card actor-card">
-              <div>
-                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
-                <h3><a href="../eu-uk-public-tenders-extractor/index.html">EU TED &amp; UK Tenders</a></h3>
-                <p>Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values.</p>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">$4.00 / 1k</span>
-                <a href="../eu-uk-public-tenders-extractor/index.html">Docs &rarr;</a>
-              </div>
-            </article>
-          </div>
-        </section>
-      </div>
+<footer>
+  <div class="footer-inner">
+    <div>MetricGrid · Public-record B2B data pipelines for Apify, Clay, n8n, and MCP · Updated 22 Dec 2026</div>
+    <div class="footer-links">
+      <a href="https://apify.com/metricgrid" target="_blank" rel="noopener">Apify Store</a>
+      <a href="https://www.npmjs.com/package/@metricgrid/mcp-server" target="_blank" rel="noopener">@metricgrid/mcp-server</a>
+      <a href="https://github.com/metricgrid" target="_blank" rel="noopener">GitHub</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
     </div>
-  </main>
-  <footer>
-    <div class="wrap footer-row">
-      <span>MetricGrid · Public-Record B2B Data Pipelines · Updated 22 Dec 2026</span>
-      <span>
-        <a href="https://apify.com/metricgrid">Apify Store</a> ·
-        <a href="https://www.npmjs.com/package/@metricgrid/mcp-server">npm MCP Server</a> ·
-        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub</a> ·
-        <a href="../../llms.txt">llms.txt</a> ·
-        <a href="../../sitemap.xml">sitemap.xml</a>
-      </span>
-    </div>
-  </footer>
-  <script src="../../assets/affiliate.js"></script>
-  <script src="../../assets/site.js"></script>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+<script src="../../assets/affiliate.js"></script>
 </body>
 </html>

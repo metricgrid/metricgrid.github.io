@@ -3,347 +3,300 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Shopify App Store Listings, Pricing &amp; Reviews — MetricGrid Apify Actor ($2.00/1k)</title>
-  <meta name="description" content="Structured Shopify App Store listings with developer details, pricing tiers, review counts, star ratings, and Built for Shopify badges. Pay-Per-Event at $2.00/1k with $0 start fee and zero government API keys." />
+  <title>Shopify App Store Listings, Pricing &amp; Reviews — Apify Actor &amp; API | MetricGrid</title>
+  <meta name="description" content="Extracts clean, structured Shopify App Store records—app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings—at $2.00 per 1,000 apps with a $0 start fee." />
   <link rel="canonical" href="https://metricgrid.github.io/actors/shopify-app-store-extractor/" />
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Shopify App Store Listings, Pricing &amp; Reviews — MetricGrid" />
-  <meta property="og:description" content="Structured Shopify App Store listings with developer details, pricing tiers, review counts, star ratings, and Built for Shopify badges." />
+  <meta property="og:site_name" content="MetricGrid" />
+  <meta property="og:title" content="Shopify App Store Listings, Pricing &amp; Reviews — Apify Actor &amp; API | MetricGrid" />
+  <meta property="og:description" content="Extracts clean, structured Shopify App Store records—app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings—at $2.00 per 1,000 apps with a $0 start fee." />
   <meta property="og:url" content="https://metricgrid.github.io/actors/shopify-app-store-extractor/" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shopify App Store Listings, Pricing &amp; Reviews — Apify Actor &amp; API | MetricGrid" />
+  <meta name="twitter:description" content="Extracts clean, structured Shopify App Store records—app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings—at $2.00 per 1,000 apps with a $0 start fee." />
   <link rel="stylesheet" href="../../assets/style.css" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Shopify App Store Listings, Pricing & Reviews","item":"https://metricgrid.github.io/actors/shopify-app-store-extractor/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MetricGrid Shopify App Store Listings, Pricing & Reviews","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud / Apify Platform / MCP","softwareVersion":"0.1","url":"https://metricgrid.github.io/actors/shopify-app-store-extractor/","description":"Extracts clean, structured Shopify App Store records—app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings—at $2.00 per 1,000 apps with a $0 start fee.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD","description":"$2.00 per 1,000 records (result-item), $0 start fee, $0 on unchanged deltaMode rows."}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When will Shopify App Store Extractor be public on Apify Store?","acceptedAnswer":{"@type":"Answer","text":"It is already built and verified privately (v0.1.2) and holds Slot #1 in our Jan 22, 2027 Apify Store publish batch."}},{"@type":"Question","name":"How does pricing compare to other Shopify App Store scrapers?","acceptedAnswer":{"@type":"Answer","text":"It is priced at $0.002 per app record ($2.00 per 1,000) with a $0 start fee—less than 1/20th the cost of $0.05/app competitors—and includes automatic 10/20/30% tier discounts."}}]}]</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Shopify App Store Listings, Pricing & Reviews","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/shopify-app-store-extractor/","description":"Extracts clean, structured Shopify App Store records—app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings—at $2.00 per 1,000 apps with a $0 start fee.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD","description":"$2.00 per 1,000 result-item events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"Shopify App Store","item":"https://metricgrid.github.io/actors/shopify-app-store-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When will Shopify App Store Extractor be public on Apify Store?","acceptedAnswer":{"@type":"Answer","text":"It is already built and verified privately (v0.1.2) and holds Slot #1 in our Jan 22, 2027 Apify Store publish batch."}},{"@type":"Question","name":"How does pricing compare to other Shopify App Store scrapers?","acceptedAnswer":{"@type":"Answer","text":"It is priced at $0.002 per app record ($2.00 per 1,000) with a $0 start fee—less than 1/20th the cost of $0.05/app competitors—and includes automatic 10/20/30% tier discounts."}}]}]}</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-  <rect width="32" height="32" rx="8" fill="#0d1420" stroke="rgba(45,212,191,0.35)"/>
-  <rect x="6" y="6" width="8" height="8" rx="2" fill="#2dd4bf"/>
-  <rect x="18" y="6" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
-  <rect x="6" y="18" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
-  <rect x="18" y="18" width="8" height="8" rx="2" fill="#2dd4bf"/>
-</svg><span>Metric<em>Grid</em></span></a>
-      <div class="nav-right">
-        <nav>
-          <a href="../../index.html#catalog">Actors</a>
-          <a href="../../index.html#pricing">Pricing</a>
-          <a href="../../index.html#mcp">MCP Server</a>
-          <a href="../../index.html#guides">Guides</a>
-          <a href="../../llms.txt">llms.txt</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#141413"/><rect x="6" y="6" width="8" height="8" fill="#f6f5f0"/><rect x="18" y="6" width="8" height="8" fill="#0d5c55"/><rect x="6" y="18" width="8" height="8" fill="#73716b"/><rect x="18" y="18" width="8" height="8" fill="#f6f5f0"/></svg>MetricGrid</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html#catalog">Actors</a>
+      <a href="../../index.html#pricing">Pricing</a>
+      <a href="../../index.html#mcp">MCP Server</a>
+      <a href="../../index.html#guides">Guides</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a class="nav-ext" href="https://apify.com/metricgrid" target="_blank" rel="noopener">Apify Store ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / Shopify App Store
+  </nav>
+
+  <div class="doc-grid">
+    <aside class="doc-rail">
+      <div class="rail-block">
+        <div class="rail-title">On This Page</div>
+        <nav class="rail-nav">
+          <a href="#overview">Specification</a>
+          <a href="#pricing">Pay-Per-Event Pricing</a>
+          <a href="#examples">Input &amp; Output JSON</a>
+          <a href="#integrate">API, MCP &amp; Clay</a>
+          <a href="#schema">Input Schema (6)</a>
+          <a href="#faq">FAQ</a>
         </nav>
-        <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
       </div>
-    </div>
-  </header>
-  <main class="wrap">
-    <div class="docs-layout">
-      <aside class="docs-sidebar">
-        <div class="toc-card">
-          <div class="toc-title">On this page</div>
-          <div class="toc-links">
-            <a href="#overview">Overview &amp; Specs</a>
-            <a href="#pricing">Pay-Per-Event Pricing</a>
-            <a href="#examples">Input &amp; Output JSON</a>
-            <a href="#schema">Input Schema (6)</a>
-            <a href="#integrations">API, MCP &amp; Clay</a>
-            <a href="#faq">FAQ</a>
-          </div>
+      <div class="rail-block">
+        <div class="rail-title">At a Glance</div>
+        <div class="rail-kv"><span>Status</span><strong>Jan 22</strong></div>
+        <div class="rail-kv"><span>Base rate</span><strong>$2.00 / 1k</strong></div>
+        <div class="rail-kv"><span>Start fee</span><strong>$0.00</strong></div>
+        <div class="rail-kv"><span>$5 credit</span><strong>~2,500 rows</strong></div>
+        <div class="rail-kv"><span>Lookup key</span><strong>appUrl</strong></div>
+        <div style="margin-top:16px;">
+          <a class="btn btn-secondary btn-sm" style="width:100%;" href="#integrate">Preview API &amp; MCP</a>
         </div>
-        <div class="toc-card">
-          <div class="toc-title">Quick Stats</div>
-          <div style="font-size:0.84rem; display:grid; gap:8px;">
-            <div><span style="color:var(--muted)">Base rate:</span> <strong class="price-tag">$2.00 / 1k</strong></div>
-            <div><span style="color:var(--muted)">Start fee:</span> <strong class="price-tag">$0.00</strong></div>
-            <div><span style="color:var(--muted)">$5 free credit:</span> <strong>~2,500 rows</strong></div>
-            <div><span style="color:var(--muted)">Lookup key:</span> <code>appUrl</code></div>
-          </div>
-          <div style="margin-top:14px;">
-            <span class="badge badge-soon" style="width:100%; justify-content:center; padding:8px;">Launches Jan 22</span>
-          </div>
-        </div>
-      </aside>
+      </div>
+    </aside>
 
-      <div class="docs-main">
-        <div class="breadcrumb"><a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / Shopify App Store</div>
-        <div class="badge-row">
-          <span class="badge badge-soon"><span class="dot "></span>Verified Private (0.1.2) · Launches Jan 22</span>
-          <span class="badge">metricgrid/shopify-app-store-extractor</span>
-          <span class="badge">Logistics &amp; SaaS</span>
+    <article class="doc-main">
+      <div id="overview">
+        <div class="doc-meta-strip">
+          <span class="status-tag status-soon">Launching Jan 22</span>
+          <span>metricgrid/shopify-app-store-extractor</span>
+          <span>·</span>
+          <span>Logistics &amp; SaaS</span>
         </div>
-        <h1 style="font-size:clamp(1.75rem,3vw,2.45rem);">Shopify App Store Listings, Pricing &amp; Reviews</h1>
-        <p class="lead">Structured Shopify App Store listings with developer details, pricing tiers, review counts, star ratings, and Built for Shopify badges.</p>
-
-        <div class="cta-row">
-          <span class="btn">Launching Jan 22, 2027 on Apify Store</span>
-          <a class="btn" href="#integrations">Copy API / MCP Snippet</a>
-          
+        <h1>Shopify App Store Listings, Pricing &amp; Reviews</h1>
+        <p class="doc-lead">Structured Shopify App Store listings with developer details, pricing tiers, review counts, star ratings, and Built for Shopify badges.</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a class="btn btn-primary" href="#integrate">Launching Jan 22, 2027 — Preview API</a>
+          <a class="btn btn-secondary" href="#integrate">Copy REST / MCP Snippet</a>
         </div>
 
-        <section id="overview" class="aeo-box" aria-label="Technical summary">
-          <span class="eyebrow" style="margin-bottom:4px;">Direct Technical Summary</span>
-          <p style="margin:4px 0 0; color:var(--text);">Extracts clean, structured Shopify App Store records—app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings—at $2.00 per 1,000 apps with a $0 start fee.</p>
-          <div class="aeo-grid">
-            <div class="aeo-kv"><strong>Official Sources</strong>Shopify App Store Category &amp; App Pages</div>
-            <div class="aeo-kv"><strong>Base Pricing</strong>$0.002/row ($2.00/1k)</div>
-            <div class="aeo-kv"><strong>API Keys Required</strong>None</div>
-            <div class="aeo-kv"><strong>Single-Row Key</strong><code>appUrl</code></div>
-            <div class="aeo-kv"><strong>PPE Event &amp; Delta</strong><code>result-item</code> · $0 unchanged</div>
-            <div class="aeo-kv"><strong>Health Check</strong>Live private build verified OK on Apify; queued for Jan 22 Store publish slot #1.</div>
+        <section class="spec-sheet" aria-label="Technical Specification">
+          <div class="spec-sheet-top">
+            <div class="eyebrow" style="margin-bottom:0;">Direct Technical Summary</div>
+            <p>Extracts clean, structured Shopify App Store records—app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings—at $2.00 per 1,000 apps with a $0 start fee.</p>
           </div>
-        </section>
-
-        <section id="pricing" class="section" style="margin-top:40px;">
-          <span class="eyebrow">Transparent Billing</span>
-          <h2>Pay-Per-Event Pricing</h2>
-          <p>Zero monthly subscription and <strong>$0 start fee</strong>. Automatic Apify tier discounts apply at Bronze (-10%), Silver (-20%), and Gold (-30%). Apify's $5/month free credit covers ~<strong>2,500 records</strong>.</p>
-          <div class="table-shell">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>PPE Event</th>
-                    <th>Free / Starter</th>
-                    <th>Bronze (-10%)</th>
-                    <th>Silver (-20%)</th>
-                    <th>Gold (-30%)</th>
-                    <th>Start Fee</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>result-item</code></td>
-                    <td><strong>$0.002</strong> ($2.00/1k)</td>
-                    <td>$0.0018 ($1.80/1k)</td>
-                    <td>$0.0016 ($1.60/1k)</td>
-                    <td>$0.0014 ($1.40/1k)</td>
-                    <td><strong>$0.00</strong></td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="spec-k">Official Sources</div>
+              <div class="spec-v">Shopify App Store Category &amp; App Pages</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Base Pricing</div>
+              <div class="spec-v tnum">$0.0020/row ($2.00/1k)</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">API Keys Required</div>
+              <div class="spec-v">None</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Single-Row Key</div>
+              <div class="spec-v"><code>appUrl</code></div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">PPE Event &amp; Delta</div>
+              <div class="spec-v"><code>result-item</code> · $0 unchanged</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Verification</div>
+              <div class="spec-v">Live private build verified OK on Apify; queued for Jan 22 Store publish slot #1.</div>
             </div>
           </div>
         </section>
+      </div>
 
-        <section id="examples" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Live Payloads</span>
-          <h2>Sample Input &amp; Output JSON</h2>
-          <p>Pass <code>flattenForClay: true</code> (where supported) to hoist nested signals to flat top-level columns.</p>
-          <div class="code-wrap">
-    <div class="code-bar"><span>Input JSON</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;category&quot;:</span> <span class="tok-s">&quot;marketing&quot;</span>,
-  <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">50</span>
-}</code></pre>
-  </div>
-          <div class="code-wrap">
-    <div class="code-bar"><span>Output Record JSON</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;appSlug&quot;:</span> <span class="tok-s">&quot;klaviyo-email-marketing&quot;</span>,
-  <span class="tok-k">&quot;appName&quot;:</span> <span class="tok-s">&quot;Klaviyo: Email Marketing &amp; SMS&quot;</span>,
-  <span class="tok-k">&quot;developerName&quot;:</span> <span class="tok-s">&quot;Klaviyo&quot;</span>,
-  <span class="tok-k">&quot;rating&quot;:</span> <span class="tok-n">4.7</span>,
-  <span class="tok-k">&quot;reviewsCount&quot;:</span> <span class="tok-n">2480</span>,
-  <span class="tok-k">&quot;builtForShopify&quot;:</span> <span class="tok-b">true</span>,
-  <span class="tok-k">&quot;hasFreePlan&quot;:</span> <span class="tok-b">true</span>,
-  <span class="tok-k">&quot;startingPriceUsd&quot;:</span> <span class="tok-n">20</span>
-}</code></pre>
-  </div>
-        </section>
+      <section id="pricing" class="doc-section">
+        <div class="eyebrow">01 / Billing</div>
+        <h2>Pay-Per-Event Pricing</h2>
+        <p>Zero monthly subscription and $0.00 start fee. Apify applies Bronze (−10%), Silver (−20%), and Gold (−30%) discounts automatically. Apify's $5/month free credit covers ~2,500 rows.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>PPE Event</th>
+                <th class="num">Free / Starter</th>
+                <th class="num">Bronze (−10%)</th>
+                <th class="num">Silver (−20%)</th>
+                <th class="num">Gold (−30%)</th>
+                <th class="num">Start Fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>result-item</code></td>
+                <td class="num">$0.0020 ($2.00/1k)</td>
+                <td class="num">$0.0018 ($1.80/1k)</td>
+                <td class="num">$0.0016 ($1.60/1k)</td>
+                <td class="num">$0.0014 ($1.40/1k)</td>
+                <td class="num">$0.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <section id="schema" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Auto-Synced Schema</span>
-          <h2>Input Parameters (6 fields)</h2>
-          <p>Synced straight from <code>metricgrid/shopify-app-store-extractor</code>'s <code>.actor/input_schema.json</code> (v0.1).</p>
-          <div class="table-shell">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Parameter</th>
-                    <th>Type</th>
-                    <th>Default</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
+      <section id="examples" class="doc-section">
+        <div class="eyebrow">02 / Data Specimen</div>
+        <h2>Sample Input &amp; Output JSON</h2>
+        <p>Typical single-call request and structured record returned to the Apify dataset or sync HTTP response.</p>
+        <div class="two-col">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Input JSON</span><button class="copy-btn" type="button" data-copy-target="in-json">Copy</button></div>
+            <pre id="in-json">{
+  <span class="jk">&quot;category&quot;</span>: <span class="js">&quot;marketing&quot;</span>,
+  <span class="jk">&quot;maxItems&quot;</span>: <span class="jn">50</span>
+}</pre>
+          </div>
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Output JSON</span><button class="copy-btn" type="button" data-copy-target="out-json">Copy</button></div>
+            <pre id="out-json">{
+  <span class="jk">&quot;appSlug&quot;</span>: <span class="js">&quot;klaviyo-email-marketing&quot;</span>,
+  <span class="jk">&quot;appName&quot;</span>: &quot;Klaviyo: Email Marketing &amp; SMS<span class="js">&quot;,
+  &quot;</span>developerName<span class="js">&quot;: &quot;</span>Klaviyo<span class="js">&quot;,
+  &quot;</span>rating<span class="js">&quot;: 4.7,
+  &quot;</span>reviewsCount<span class="js">&quot;: 2480,
+  &quot;</span>builtForShopify<span class="js">&quot;: true,
+  &quot;</span>hasFreePlan<span class="js">&quot;: true,
+  &quot;</span>startingPriceUsd&quot;: <span class="jn">20</span>
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="integrate" class="doc-section" data-tab-group>
+        <div class="eyebrow">03 / Integration</div>
+        <h2>REST API, MCP, Clay &amp; n8n</h2>
+        <p>Call synchronously via Apify's HTTP endpoint, connect through <code>@metricgrid/mcp-server</code>, or wire directly into a Clay or n8n HTTP node.</p>
+        <div class="tab-bar">
+          <button class="stab active" type="button" data-tab="curl">REST / cURL</button>
+          <button class="stab" type="button" data-tab="mcp">MCP (Claude / Cursor)</button>
+          <button class="stab" type="button" data-tab="clay">Clay &amp; n8n</button>
+        </div>
+        <div class="tab-panel active" data-panel="curl">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Apify Sync Run Endpoint</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
+            <pre id="snip-curl">curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~shopify-app-store-extractor/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;category&quot;:&quot;marketing&quot;,&quot;maxItems&quot;:50}'</pre>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="mcp">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>@metricgrid/mcp-server Tool Call</span><button class="copy-btn" type="button" data-copy-target="snip-mcp">Copy</button></div>
+            <pre id="snip-mcp">// Run via @metricgrid/mcp-server in Claude Desktop or Cursor
+{
+  &quot;tool&quot;: &quot;shopify_app_store&quot;,
+  &quot;arguments&quot;: {
+      &quot;category&quot;: &quot;marketing&quot;,
+      &quot;maxItems&quot;: 50
+  }
+}</pre>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="clay">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Clay HTTP Enrichment / n8n HTTP Request</span><button class="copy-btn" type="button" data-copy-target="snip-clay">Copy</button></div>
+            <pre id="snip-clay">// Clay HTTP API Enrichment / n8n HTTP Request Node
+Method: POST
+URL:    https://api.apify.com/v2/acts/metricgrid~shopify-app-store-extractor/run-sync-get-dataset-items?token={{APIFY_TOKEN}}
+Header: Content-Type: application/json
+Body:   {&quot;category&quot;:&quot;marketing&quot;,&quot;maxItems&quot;:50}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="schema" class="doc-section">
+        <div class="eyebrow">04 / Auto-Synced Schema</div>
+        <h2>Input Schema (6 Fields)</h2>
+        <p>Generated directly from this Actor's repository <code>.actor/input_schema.json</code>.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody><tr>
         <td><code>appUrlOrSlug</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
+        <td>string</td>
+        <td><code>null</code></td>
         <td>Extract one specific Shopify app by full URL (https://apps.shopify.com/klaviyo-email-marketing) or slug (klaviyo-email-marketing). Takes precedence over searchQuery and categoryUrl.</td>
       </tr>
 <tr>
         <td><code>searchQuery</code></td>
-        <td><code>string</code></td>
+        <td>string</td>
         <td><code>&quot;email marketing&quot;</code></td>
         <td>Keyword search across the Shopify App Store (e.g., 'email marketing', 'subscriptions', 'upsell').</td>
       </tr>
 <tr>
         <td><code>categoryUrl</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
+        <td>string</td>
+        <td><code>null</code></td>
         <td>Optional Shopify App Store category URL or slug (e.g., 'marketing-and-conversion' or 'https://apps.shopify.com/categories/marketing-and-conversion').</td>
       </tr>
 <tr>
         <td><code>includeReviews</code></td>
-        <td><code>boolean</code></td>
+        <td>boolean</td>
         <td><code>true</code></td>
         <td>Fetch recent merchant reviews from each app's /reviews page.</td>
       </tr>
 <tr>
         <td><code>maxReviewsPerApp</code></td>
-        <td><code>integer</code></td>
+        <td>integer</td>
         <td><code>3</code></td>
         <td>Maximum number of recent merchant reviews to include per app when includeReviews is enabled.</td>
       </tr>
 <tr>
         <td><code>maxItems</code></td>
-        <td><code>integer</code></td>
+        <td>integer</td>
         <td><code>25</code></td>
         <td>Strict maximum number of unique Shopify apps to extract.</td>
-      </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+      </tr></tbody>
+          </table>
+        </div>
+      </section>
 
-        <section id="integrations" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Copy &amp; Ship</span>
-          <h2>REST API, MCP, Clay &amp; n8n Integrations</h2>
-          <div data-tab-group>
-            <div class="tab-strip">
-              <button class="tab-btn active" type="button" data-tab-target="curl">REST API (cURL)</button>
-              <button class="tab-btn" type="button" data-tab-target="mcp">MCP Server</button>
-              <button class="tab-btn" type="button" data-tab-target="clay">Clay.com</button>
-              <button class="tab-btn" type="button" data-tab-target="n8n">n8n HTTP</button>
-            </div>
-            <div class="tab-panel active" data-tab-panel="curl"><div class="code-wrap">
-    <div class="code-bar"><span>Bash · Synchronous Apify API</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~shopify-app-store-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;category&quot;:&quot;marketing&quot;,&quot;maxItems&quot;:50}'</code></pre>
-  </div></div>
-            <div class="tab-panel hidden" data-tab-panel="mcp"><div class="code-wrap">
-    <div class="code-bar"><span>Claude / Cursor / Windsurf · @metricgrid/mcp-server</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;mcpServers&quot;:</span> {
-    <span class="tok-k">&quot;metricgrid&quot;:</span> {
-      <span class="tok-k">&quot;command&quot;:</span> <span class="tok-s">&quot;npx&quot;</span>,
-      <span class="tok-k">&quot;args&quot;:</span> [
-        <span class="tok-s">&quot;-y&quot;</span>,
-        <span class="tok-s">&quot;@metricgrid/mcp-server&quot;</span>
-      ],
-      <span class="tok-k">&quot;env&quot;:</span> {
-        <span class="tok-k">&quot;APIFY_TOKEN&quot;:</span> <span class="tok-s">&quot;YOUR_APIFY_TOKEN&quot;</span>
-      }
-    }
-  }
-}</code></pre>
-  </div></div>
-            <div class="tab-panel hidden" data-tab-panel="clay"><div class="code-wrap">
-    <div class="code-bar"><span>Clay HTTP Enrichment Body (flattenForClay: true)</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;category&quot;:</span> <span class="tok-s">&quot;marketing&quot;</span>,
-  <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">50</span>,
-  <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
-}</code></pre>
-  </div></div>
-            <div class="tab-panel hidden" data-tab-panel="n8n"><div class="code-wrap">
-    <div class="code-bar"><span>n8n HTTP Request Node Config</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;method&quot;:</span> <span class="tok-s">&quot;POST&quot;</span>,
-  <span class="tok-k">&quot;url&quot;:</span> <span class="tok-s">&quot;https://api.apify.com/v2/acts/metricgrid~shopify-app-store-extractor/run-sync-get-dataset-items&quot;</span>,
-  <span class="tok-k">&quot;qs&quot;:</span> {
-    <span class="tok-k">&quot;token&quot;:</span> <span class="tok-s">&quot;={{$credentials.apifyToken}}&quot;</span>
-  },
-  <span class="tok-k">&quot;body&quot;:</span> {
-    <span class="tok-k">&quot;category&quot;:</span> <span class="tok-s">&quot;marketing&quot;</span>,
-    <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">50</span>
-  }
-}</code></pre>
-  </div></div>
-          </div>
-          <h3 style="margin-top:24px;">Built For</h3>
-          <div class="chip-row" style="margin-top:8px;">
-            <span class="chip">Shopify app developers &amp; competitive intelligence teams</span><span class="chip">Ecommerce agencies &amp; SaaS M&amp;A scouts</span><span class="chip">Micro-PE buyers tracking Shopify ecosystem traction</span>
-          </div>
-        </section>
+      <section id="faq" class="doc-section">
+        <div class="eyebrow">05 / Reference FAQ</div>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list"><details class="faq-item" open>
+        <summary>When will Shopify App Store Extractor be public on Apify Store?</summary>
+        <p>It is already built and verified privately (v0.1.2) and holds Slot #1 in our Jan 22, 2027 Apify Store publish batch.</p>
+      </details>
+<details class="faq-item">
+        <summary>How does pricing compare to other Shopify App Store scrapers?</summary>
+        <p>It is priced at $0.002 per app record ($2.00 per 1,000) with a $0 start fee—less than 1/20th the cost of $0.05/app competitors—and includes automatic 10/20/30% tier discounts.</p>
+      </details></div>
+      </section>
+    </article>
+  </div>
+</main>
 
-        <section id="faq" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Answers</span>
-          <h2>Frequently Asked Questions</h2>
-          <div class="faq-list">
-            <details class="faq-item" open>
-              <summary>When will Shopify App Store Extractor be public on Apify Store?</summary>
-              <p>It is already built and verified privately (v0.1.2) and holds Slot #1 in our Jan 22, 2027 Apify Store publish batch.</p>
-            </details>
-            <details class="faq-item">
-              <summary>How does pricing compare to other Shopify App Store scrapers?</summary>
-              <p>It is priced at $0.002 per app record ($2.00 per 1,000) with a $0 start fee—less than 1/20th the cost of $0.05/app competitors—and includes automatic 10/20/30% tier discounts.</p>
-            </details>
-          </div>
-        </section>
-
-        <section class="section" style="margin-top:48px;">
-          <h2>Related Actors</h2>
-          <div class="grid-3">
-            <article class="card actor-card">
-              <div>
-                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
-                <h3><a href="../fmcsa-dot-carrier-extractor/index.html">FMCSA US DOT + MOTUS</a></h3>
-                <p>US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.</p>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">$3.00 / 1k</span>
-                <a href="../fmcsa-dot-carrier-extractor/index.html">Docs &rarr;</a>
-              </div>
-            </article>
-            <article class="card actor-card">
-              <div>
-                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
-                <h3><a href="../sec-form-d-funding-extractor/index.html">SEC Form D Startups</a></h3>
-                <p>Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">$3.00 / 1k</span>
-                <a href="../sec-form-d-funding-extractor/index.html">Docs &rarr;</a>
-              </div>
-            </article>
-            <article class="card actor-card">
-              <div>
-                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
-                <h3><a href="../sam-gov-contracts-extractor/index.html">SAM.gov + USAspending</a></h3>
-                <p>Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">$2.50 / 1k</span>
-                <a href="../sam-gov-contracts-extractor/index.html">Docs &rarr;</a>
-              </div>
-            </article>
-          </div>
-        </section>
-      </div>
+<footer>
+  <div class="footer-inner">
+    <div>MetricGrid · Public-record B2B data pipelines for Apify, Clay, n8n, and MCP · Updated 22 Dec 2026</div>
+    <div class="footer-links">
+      <a href="https://apify.com/metricgrid" target="_blank" rel="noopener">Apify Store</a>
+      <a href="https://www.npmjs.com/package/@metricgrid/mcp-server" target="_blank" rel="noopener">@metricgrid/mcp-server</a>
+      <a href="https://github.com/metricgrid" target="_blank" rel="noopener">GitHub</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
     </div>
-  </main>
-  <footer>
-    <div class="wrap footer-row">
-      <span>MetricGrid · Public-Record B2B Data Pipelines · Updated 22 Dec 2026</span>
-      <span>
-        <a href="https://apify.com/metricgrid">Apify Store</a> ·
-        <a href="https://www.npmjs.com/package/@metricgrid/mcp-server">npm MCP Server</a> ·
-        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub</a> ·
-        <a href="../../llms.txt">llms.txt</a> ·
-        <a href="../../sitemap.xml">sitemap.xml</a>
-      </span>
-    </div>
-  </footer>
-  <script src="../../assets/affiliate.js"></script>
-  <script src="../../assets/site.js"></script>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+<script src="../../assets/affiliate.js"></script>
 </body>
 </html>

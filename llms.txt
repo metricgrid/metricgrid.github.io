@@ -1,31 +1,30 @@
-# MetricGrid
+# MetricGrid — Public-Record B2B Data Apify Actors & MCP Server
 
-> Public-record B2B data pipelines on Apify with multi-source official registry joins, deterministic signals, $0 start fee Pay-Per-Event pricing, $0 unchanged deltaMode, and an open-source MIT MCP server (@metricgrid/mcp-server).
+> Production Pay-Per-Event Apify Actors and an open-source MCP server (@metricgrid/mcp-server) returning normalized, multi-source B2B intelligence from official US, UK, and EU government registries with $0 start fee and zero user API keys required.
 
-Updated: 2026-12-22
+## Core Links
+- Catalog & Pricing: https://metricgrid.github.io/
+- Full Machine-Readable Reference: https://metricgrid.github.io/llms-full.txt
+- Apify Store Profile: https://apify.com/metricgrid
+- MCP Server (npm): https://www.npmjs.com/package/@metricgrid/mcp-server
 
-## Live v0.2 Actors (Verified OK)
-- [FMCSA US DOT + 2026 MOTUS Insurance](https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/): US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders. Price: $3.00/1k (record-extracted, $0 start fee). Apify Store: https://apify.com/metricgrid/fmcsa-dot-carrier-extractor
-- [SEC Form D Startups & Net-New Raises](https://metricgrid.github.io/actors/sec-form-d-funding-extractor/): Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments. Price: $3.00/1k (record-extracted, $0 start fee). Apify Store: https://apify.com/metricgrid/sec-form-d-funding-extractor
-- [SAM.gov Contracts + USAspending Incumbents](https://metricgrid.github.io/actors/sam-gov-contracts-extractor/): Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers. Price: $2.50/1k (record-extracted, $0 start fee). Apify Store: https://apify.com/metricgrid/sam-gov-contracts-extractor
-- [EU TED & UK Public Tenders + Buyer Contacts](https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/): Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values. Price: $4.00/1k (result-item, $0 start fee). Apify Store: https://apify.com/metricgrid/eu-uk-public-tenders-extractor
-- [UK Companies House + London Gazette KYB](https://metricgrid.github.io/actors/uk-companies-house-extractor/): UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0–100 counterparty health score. Price: $2.50/1k (result-item, $0 start fee). Apify Store: https://apify.com/metricgrid/uk-companies-house-extractor
+## Live v0.2 Actors
+- [FMCSA US DOT + 2026 MOTUS Insurance](https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/): US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders. ($3.00/1k, $0 start fee)
+- [SEC Form D Startups & Net-New Raises](https://metricgrid.github.io/actors/sec-form-d-funding-extractor/): Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments. ($3.00/1k, $0 start fee)
+- [SAM.gov Contracts + USAspending Incumbents](https://metricgrid.github.io/actors/sam-gov-contracts-extractor/): Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers. ($2.50/1k, $0 start fee)
+- [EU TED & UK Public Tenders + Buyer Contacts](https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/): Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values. ($4.00/1k, $0 start fee)
+- [UK Companies House + London Gazette KYB](https://metricgrid.github.io/actors/uk-companies-house-extractor/): UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0–100 counterparty health score. ($2.50/1k, $0 start fee)
 
-## Verified Actors Launching Jan 22, 2027
-- [EU & Global KYB, VAT & Sanctions Verifier](https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/): One-call European & global KYB verification returning a deterministic PASS / REVIEW / FAIL verdict with audit proof and VIES downtime protection. Price: $20.00/1k (company-verified, $0 start fee). Status: Verified Locally (11/11 tests) · Launches Jan 22
-- [US Nonprofits (IRS 990) & Grants.gov Radar](https://metricgrid.github.io/actors/us-nonprofit-990-grants-extractor/): Three-mode US nonprofit financial intelligence and federal grant monitor with 3-year revenue CAGR, funding tiers, and EIN-to-grant matching. Price: $3.00/1k (record-extracted, $0 start fee). Status: Verified Locally (8/8 tests) · Launches Jan 22
-- [SEC Form 8-K C-Suite, Cyber & M&A Radar](https://metricgrid.github.io/actors/sec-8k-material-events-radar/): Real-time SEC Form 8-K event radar parsing full filing text for Item 5.02 executive changes, Item 1.05 cyber incidents, and M&A triggers. Price: $4.00/1k (filing-extracted, $0 start fee). Status: Verified Locally (10/10 tests) · Launches Jan 22
-- [Biotech & MedTech Clinical Trials + FDA 510(k) Radar](https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/): ClinicalTrials.gov v2 studies joined with OpenFDA 510(k)/PMA/Drugs@FDA approvals and a FIRST_TIME_OR_EMERGING sponsor classifier. Price: $4.50/1k (record-extracted, $0 start fee). Status: Verified Locally (7/7 tests) · Launches Jan 22
-- [Shopify App Store Listings, Pricing & Reviews](https://metricgrid.github.io/actors/shopify-app-store-extractor/): Structured Shopify App Store listings with developer details, pricing tiers, review counts, star ratings, and Built for Shopify badges. Price: $2.00/1k (result-item, $0 start fee). Status: Verified Private (0.1.2) · Launches Jan 22
-
-## MCP Server & Agent Skills
-- npm package: https://www.npmjs.com/package/@metricgrid/mcp-server (v0.2.1, MIT)
-- GitHub repository & SKILL.md packs: https://github.com/metricgrid/metricgrid-mcp
-- Full machine-readable reference: https://metricgrid.github.io/llms-full.txt
+## Launching Jan 22, 2027 (Built & Tested)
+- [EU & Global KYB, VAT & Sanctions Verifier](https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/): One-call European & global KYB verification returning a deterministic PASS / REVIEW / FAIL verdict with audit proof and VIES downtime protection. ($20.00/1k, $0 start fee)
+- [US Nonprofits (IRS 990) & Grants.gov Radar](https://metricgrid.github.io/actors/us-nonprofit-990-grants-extractor/): Three-mode US nonprofit financial intelligence and federal grant monitor with 3-year revenue CAGR, funding tiers, and EIN-to-grant matching. ($3.00/1k, $0 start fee)
+- [SEC Form 8-K C-Suite, Cyber & M&A Radar](https://metricgrid.github.io/actors/sec-8k-material-events-radar/): Real-time SEC Form 8-K event radar parsing full filing text for Item 5.02 executive changes, Item 1.05 cyber incidents, and M&A triggers. ($4.00/1k, $0 start fee)
+- [Biotech & MedTech Clinical Trials + FDA 510(k) Radar](https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/): ClinicalTrials.gov v2 studies joined with OpenFDA 510(k)/PMA/Drugs@FDA approvals and a FIRST_TIME_OR_EMERGING sponsor classifier. ($4.50/1k, $0 start fee)
+- [Shopify App Store Listings, Pricing & Reviews](https://metricgrid.github.io/actors/shopify-app-store-extractor/): Structured Shopify App Store listings with developer details, pricing tiers, review counts, star ratings, and Built for Shopify badges. ($2.00/1k, $0 start fee)
 
 ## Technical Guides
-- [2026 FMCSA MOTUS Migration Guide](https://metricgrid.github.io/guides/fmcsa-motus-migration-2026.html): Replacing legacy SAFER scrapers with live MOTUS insurance renewals, carrier authority, and OOS orders.
-- [Filtering SEC Form D Filings](https://metricgrid.github.io/guides/sec-form-d-startup-filtering.html): Separating operating startups from pooled funds/REITs/SPVs and calculating net-new capital on Form D/A.
-- [SAM.gov + USAspending Incumbents](https://metricgrid.github.io/guides/sam-gov-usaspending-incumbents.html): Matching active federal RFPs to incumbent past awards by NAICS code without a SAM.gov API key.
-- [UK Companies House + Gazette KYB](https://metricgrid.github.io/guides/uk-companies-house-gazette-kyb.html): Automated UK counterparty health scoring combining Companies House filings with London Gazette insolvency notices.
-- [Clay.com Single-Row Enrichment](https://metricgrid.github.io/guides/clay-single-row-enrichment.html): Copy-paste HTTP & Apify recipes using flattenForClay: true for USDOT, CIK, UK Company Number, and Notice ID.
+- [FMCSA US DOT & 2026 MOTUS Insurance API Guide](https://metricgrid.github.io/guides/fmcsa-dot-api-guide.html)
+- [SAM.gov Federal Contract Awards & Set-Asides Pipeline Guide](https://metricgrid.github.io/guides/sam-gov-contracts-guide.html)
+- [SEC Form D Net-New Startup Funding Extraction Guide](https://metricgrid.github.io/guides/sec-form-d-funding-guide.html)
+- [EU TED & UK Find a Tender Public Procurement API Guide](https://metricgrid.github.io/guides/eu-uk-tenders-guide.html)
+- [UK Companies House PSC & Officers Enrichment Guide](https://metricgrid.github.io/guides/uk-companies-house-guide.html)

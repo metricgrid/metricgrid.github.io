@@ -3,397 +3,346 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>EU TED &amp; UK Public Tenders + Buyer Contacts — MetricGrid Apify Actor ($4.00/1k)</title>
-  <meta name="description" content="Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values. Pay-Per-Event at $4.00/1k with $0 start fee and zero government API keys." />
+  <title>EU TED &amp; UK Public Tenders + Buyer Contacts — Apify Actor &amp; API | MetricGrid</title>
+  <meta name="description" content="Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines." />
   <link rel="canonical" href="https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/" />
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="EU TED &amp; UK Public Tenders + Buyer Contacts — MetricGrid" />
-  <meta property="og:description" content="Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values." />
+  <meta property="og:site_name" content="MetricGrid" />
+  <meta property="og:title" content="EU TED &amp; UK Public Tenders + Buyer Contacts — Apify Actor &amp; API | MetricGrid" />
+  <meta property="og:description" content="Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines." />
   <meta property="og:url" content="https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="EU TED &amp; UK Public Tenders + Buyer Contacts — Apify Actor &amp; API | MetricGrid" />
+  <meta name="twitter:description" content="Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines." />
   <link rel="stylesheet" href="../../assets/style.css" />
-  <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"EU TED & UK Public Tenders + Buyer Contacts","item":"https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MetricGrid EU TED & UK Public Tenders + Buyer Contacts","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud / Apify Platform / MCP","softwareVersion":"0.2","url":"https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/","description":"Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.004","priceCurrency":"USD","description":"$4.00 per 1,000 records (result-item), $0 start fee, $0 on unchanged deltaMode rows."}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it cover both EU member states and post-Brexit UK tenders?","acceptedAnswer":{"@type":"Answer","text":"Yes. It queries both EU TED Search API v3 and UK Find a Tender (OCDS) in one run and normalizes both into identical output fields."}},{"@type":"Question","name":"Can I filter by CPV sector code and country?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass cpvPrefix (such as \"72\" for IT services or \"33\" for medical equipment) and country codes to pull only relevant tenders."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$0.004 per notice ($4.00 per 1,000) with a $0 start fee, automatic 10/20/30% Apify tier discounts, and $0 on unchanged notices in deltaMode."}}]}]</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"EU TED & UK Public Tenders + Buyer Contacts","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/","description":"Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.004","priceCurrency":"USD","description":"$4.00 per 1,000 result-item events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"EU TED & UK Tenders","item":"https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it cover both EU member states and post-Brexit UK tenders?","acceptedAnswer":{"@type":"Answer","text":"Yes. It queries both EU TED Search API v3 and UK Find a Tender (OCDS) in one run and normalizes both into identical output fields."}},{"@type":"Question","name":"Can I filter by CPV sector code and country?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass cpvPrefix (such as \"72\" for IT services or \"33\" for medical equipment) and country codes to pull only relevant tenders."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$0.004 per notice ($4.00 per 1,000) with a $0 start fee, automatic 10/20/30% Apify tier discounts, and $0 on unchanged notices in deltaMode."}}]}]}</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-  <rect width="32" height="32" rx="8" fill="#0d1420" stroke="rgba(45,212,191,0.35)"/>
-  <rect x="6" y="6" width="8" height="8" rx="2" fill="#2dd4bf"/>
-  <rect x="18" y="6" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
-  <rect x="6" y="18" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
-  <rect x="18" y="18" width="8" height="8" rx="2" fill="#2dd4bf"/>
-</svg><span>Metric<em>Grid</em></span></a>
-      <div class="nav-right">
-        <nav>
-          <a href="../../index.html#catalog">Actors</a>
-          <a href="../../index.html#pricing">Pricing</a>
-          <a href="../../index.html#mcp">MCP Server</a>
-          <a href="../../index.html#guides">Guides</a>
-          <a href="../../llms.txt">llms.txt</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#141413"/><rect x="6" y="6" width="8" height="8" fill="#f6f5f0"/><rect x="18" y="6" width="8" height="8" fill="#0d5c55"/><rect x="6" y="18" width="8" height="8" fill="#73716b"/><rect x="18" y="18" width="8" height="8" fill="#f6f5f0"/></svg>MetricGrid</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../../index.html#catalog">Actors</a>
+      <a href="../../index.html#pricing">Pricing</a>
+      <a href="../../index.html#mcp">MCP Server</a>
+      <a href="../../index.html#guides">Guides</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a class="nav-ext" href="https://apify.com/metricgrid" target="_blank" rel="noopener">Apify Store ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / EU TED &amp; UK Tenders
+  </nav>
+
+  <div class="doc-grid">
+    <aside class="doc-rail">
+      <div class="rail-block">
+        <div class="rail-title">On This Page</div>
+        <nav class="rail-nav">
+          <a href="#overview">Specification</a>
+          <a href="#pricing">Pay-Per-Event Pricing</a>
+          <a href="#examples">Input &amp; Output JSON</a>
+          <a href="#integrate">API, MCP &amp; Clay</a>
+          <a href="#schema">Input Schema (11)</a>
+          <a href="#faq">FAQ</a>
         </nav>
-        <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
       </div>
-    </div>
-  </header>
-  <main class="wrap">
-    <div class="docs-layout">
-      <aside class="docs-sidebar">
-        <div class="toc-card">
-          <div class="toc-title">On this page</div>
-          <div class="toc-links">
-            <a href="#overview">Overview &amp; Specs</a>
-            <a href="#pricing">Pay-Per-Event Pricing</a>
-            <a href="#examples">Input &amp; Output JSON</a>
-            <a href="#schema">Input Schema (11)</a>
-            <a href="#integrations">API, MCP &amp; Clay</a>
-            <a href="#faq">FAQ</a>
-          </div>
+      <div class="rail-block">
+        <div class="rail-title">At a Glance</div>
+        <div class="rail-kv"><span>Status</span><strong>Live v0.2</strong></div>
+        <div class="rail-kv"><span>Base rate</span><strong>$4.00 / 1k</strong></div>
+        <div class="rail-kv"><span>Start fee</span><strong>$0.00</strong></div>
+        <div class="rail-kv"><span>$5 credit</span><strong>~1,250 rows</strong></div>
+        <div class="rail-kv"><span>Lookup key</span><strong>noticeId</strong></div>
+        <div style="margin-top:16px;">
+          <a class="btn btn-primary btn-sm" style="width:100%;" href="https://apify.com/metricgrid/eu-uk-public-tenders-extractor" target="_blank" rel="noopener">Run on Apify Store ↗</a>
         </div>
-        <div class="toc-card">
-          <div class="toc-title">Quick Stats</div>
-          <div style="font-size:0.84rem; display:grid; gap:8px;">
-            <div><span style="color:var(--muted)">Base rate:</span> <strong class="price-tag">$4.00 / 1k</strong></div>
-            <div><span style="color:var(--muted)">Start fee:</span> <strong class="price-tag">$0.00</strong></div>
-            <div><span style="color:var(--muted)">$5 free credit:</span> <strong>~1,250 rows</strong></div>
-            <div><span style="color:var(--muted)">Lookup key:</span> <code>noticeId</code></div>
-          </div>
-          <div style="margin-top:14px;">
-            <a class="btn btn-primary" style="width:100%; justify-content:center;" href="https://apify.com/metricgrid/eu-uk-public-tenders-extractor">Run on Apify &rarr;</a>
-          </div>
-        </div>
-      </aside>
+      </div>
+    </aside>
 
-      <div class="docs-main">
-        <div class="breadcrumb"><a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / EU TED &amp; UK Tenders</div>
-        <div class="badge-row">
-          <span class="badge badge-ok"><span class="dot dot-pulse"></span>Verified OK · 22 Dec 2026</span>
-          <span class="badge">metricgrid/eu-uk-public-tenders-extractor</span>
-          <span class="badge">Procurement &amp; Grants</span>
+    <article class="doc-main">
+      <div id="overview">
+        <div class="doc-meta-strip">
+          <span class="status-tag status-live">Live · Verified Dec 22</span>
+          <span>metricgrid/eu-uk-public-tenders-extractor</span>
+          <span>·</span>
+          <span>Procurement &amp; Grants</span>
         </div>
-        <h1 style="font-size:clamp(1.75rem,3vw,2.45rem);">EU TED &amp; UK Public Tenders + Buyer Contacts</h1>
-        <p class="lead">Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values.</p>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://apify.com/metricgrid/eu-uk-public-tenders-extractor">Run on Apify Store &rarr;</a>
-          <a class="btn" href="#integrations">Copy API / MCP Snippet</a>
-          <a class="btn" href="../../guides/clay-single-row-enrichment.html">Technical Guide</a>
+        <h1>EU TED &amp; UK Public Tenders + Buyer Contacts</h1>
+        <p class="doc-lead">Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values.</p>
+        <div class="hero-actions" style="margin-bottom:0;">
+          <a class="btn btn-primary" href="https://apify.com/metricgrid/eu-uk-public-tenders-extractor" target="_blank" rel="noopener">Run on Apify Store ↗</a>
+          <a class="btn btn-secondary" href="#integrate">Copy REST / MCP Snippet</a>
         </div>
 
-        <section id="overview" class="aeo-box" aria-label="Technical summary">
-          <span class="eyebrow" style="margin-bottom:4px;">Direct Technical Summary</span>
-          <p style="margin:4px 0 0; color:var(--text);">Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.</p>
-          <div class="aeo-grid">
-            <div class="aeo-kv"><strong>Official Sources</strong>EU Tenders Electronic Daily (TED API v3) · UK Find a Tender Service (OCDS)</div>
-            <div class="aeo-kv"><strong>Base Pricing</strong>$0.004/row ($4.00/1k)</div>
-            <div class="aeo-kv"><strong>API Keys Required</strong>None (TED Search v3 + UK FTS OCDS)</div>
-            <div class="aeo-kv"><strong>Single-Row Key</strong><code>noticeId</code></div>
-            <div class="aeo-kv"><strong>PPE Event &amp; Delta</strong><code>result-item</code> · $0 unchanged</div>
-            <div class="aeo-kv"><strong>Health Check</strong>Latest Apify canary run succeeded on 22 Dec 2026.</div>
+        <section class="spec-sheet" aria-label="Technical Specification">
+          <div class="spec-sheet-top">
+            <div class="eyebrow" style="margin-bottom:0;">Direct Technical Summary</div>
+            <p>Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.</p>
           </div>
-        </section>
-
-        <section id="pricing" class="section" style="margin-top:40px;">
-          <span class="eyebrow">Transparent Billing</span>
-          <h2>Pay-Per-Event Pricing</h2>
-          <p>Zero monthly subscription and <strong>$0 start fee</strong>. Automatic Apify tier discounts apply at Bronze (-10%), Silver (-20%), and Gold (-30%). Apify's $5/month free credit covers ~<strong>1,250 records</strong>.</p>
-          <div class="table-shell">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>PPE Event</th>
-                    <th>Free / Starter</th>
-                    <th>Bronze (-10%)</th>
-                    <th>Silver (-20%)</th>
-                    <th>Gold (-30%)</th>
-                    <th>Start Fee</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><code>result-item</code></td>
-                    <td><strong>$0.004</strong> ($4.00/1k)</td>
-                    <td>$0.0036 ($3.60/1k)</td>
-                    <td>$0.0032 ($3.20/1k)</td>
-                    <td>$0.0028 ($2.80/1k)</td>
-                    <td><strong>$0.00</strong></td>
-                  </tr>
-                </tbody>
-              </table>
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="spec-k">Official Sources</div>
+              <div class="spec-v">EU Tenders Electronic Daily (TED API v3) · UK Find a Tender Service (OCDS)</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Base Pricing</div>
+              <div class="spec-v tnum">$0.0040/row ($4.00/1k)</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">API Keys Required</div>
+              <div class="spec-v">None (TED Search v3 + UK FTS OCDS)</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Single-Row Key</div>
+              <div class="spec-v"><code>noticeId</code></div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">PPE Event &amp; Delta</div>
+              <div class="spec-v"><code>result-item</code> · $0 unchanged</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-k">Verification</div>
+              <div class="spec-v">Latest Apify canary run succeeded on 22 Dec 2026.</div>
             </div>
           </div>
         </section>
+      </div>
 
-        <section id="examples" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Live Payloads</span>
-          <h2>Sample Input &amp; Output JSON</h2>
-          <p>Pass <code>flattenForClay: true</code> (where supported) to hoist nested signals to flat top-level columns.</p>
-          <div class="code-wrap">
-    <div class="code-bar"><span>Input JSON</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;sources&quot;:</span> [
-    <span class="tok-s">&quot;EU_TED&quot;</span>,
-    <span class="tok-s">&quot;UK_FTS&quot;</span>
+      <section id="pricing" class="doc-section">
+        <div class="eyebrow">01 / Billing</div>
+        <h2>Pay-Per-Event Pricing</h2>
+        <p>Zero monthly subscription and $0.00 start fee. Apify applies Bronze (−10%), Silver (−20%), and Gold (−30%) discounts automatically. Apify's $5/month free credit covers ~1,250 rows.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>PPE Event</th>
+                <th class="num">Free / Starter</th>
+                <th class="num">Bronze (−10%)</th>
+                <th class="num">Silver (−20%)</th>
+                <th class="num">Gold (−30%)</th>
+                <th class="num">Start Fee</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>result-item</code></td>
+                <td class="num">$0.0040 ($4.00/1k)</td>
+                <td class="num">$0.0036 ($3.60/1k)</td>
+                <td class="num">$0.0032 ($3.20/1k)</td>
+                <td class="num">$0.0028 ($2.80/1k)</td>
+                <td class="num">$0.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="examples" class="doc-section">
+        <div class="eyebrow">02 / Data Specimen</div>
+        <h2>Sample Input &amp; Output JSON</h2>
+        <p>Typical single-call request and structured record returned to the Apify dataset or sync HTTP response.</p>
+        <div class="two-col">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Input JSON</span><button class="copy-btn" type="button" data-copy-target="in-json">Copy</button></div>
+            <pre id="in-json">{
+  <span class="jk">&quot;sources&quot;</span>: [
+    <span class="js">&quot;EU_TED&quot;</span>,
+    <span class="js">&quot;UK_FTS&quot;</span>
   ],
-  <span class="tok-k">&quot;cpvPrefix&quot;:</span> <span class="tok-s">&quot;72&quot;</span>,
-  <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">25</span>,
-  <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
-}</code></pre>
-  </div>
-          <div class="code-wrap">
-    <div class="code-bar"><span>Output Record JSON</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;noticeId&quot;:</span> <span class="tok-s">&quot;TED-2026-784120&quot;</span>,
-  <span class="tok-k">&quot;source&quot;:</span> <span class="tok-s">&quot;EU_TED&quot;</span>,
-  <span class="tok-k">&quot;country&quot;:</span> <span class="tok-s">&quot;DE&quot;</span>,
-  <span class="tok-k">&quot;title&quot;:</span> <span class="tok-s">&quot;Managed Cloud Infrastructure and SOC Services&quot;</span>,
-  <span class="tok-k">&quot;cpvCode&quot;:</span> <span class="tok-s">&quot;72222300&quot;</span>,
-  <span class="tok-k">&quot;buyerName&quot;:</span> <span class="tok-s">&quot;Bundesamt für Informationstechnik&quot;</span>,
-  <span class="tok-k">&quot;buyerEmail&quot;:</span> <span class="tok-s">&quot;vergabe@example.bund.de&quot;</span>,
-  <span class="tok-k">&quot;estimatedValueEur&quot;:</span> <span class="tok-n">2400000</span>,
-  <span class="tok-k">&quot;submissionDeadline&quot;:</span> <span class="tok-s">&quot;2027-01-25&quot;</span>,
-  <span class="tok-k">&quot;signal_hasDirectBuyerEmail&quot;:</span> <span class="tok-b">true</span>
-}</code></pre>
-  </div>
-        </section>
+  <span class="jk">&quot;cpvPrefix&quot;</span>: <span class="js">&quot;72&quot;</span>,
+  <span class="jk">&quot;maxItems&quot;</span>: <span class="jn">25</span>,
+  <span class="jk">&quot;flattenForClay&quot;</span>: <span class="jb">true</span>
+}</pre>
+          </div>
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Output JSON</span><button class="copy-btn" type="button" data-copy-target="out-json">Copy</button></div>
+            <pre id="out-json">{
+  <span class="jk">&quot;noticeId&quot;</span>: <span class="js">&quot;TED-2026-784120&quot;</span>,
+  <span class="jk">&quot;source&quot;</span>: <span class="js">&quot;EU_TED&quot;</span>,
+  <span class="jk">&quot;country&quot;</span>: <span class="js">&quot;DE&quot;</span>,
+  <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;Managed Cloud Infrastructure and SOC Services&quot;</span>,
+  <span class="jk">&quot;cpvCode&quot;</span>: <span class="js">&quot;72222300&quot;</span>,
+  <span class="jk">&quot;buyerName&quot;</span>: <span class="js">&quot;Bundesamt für Informationstechnik&quot;</span>,
+  <span class="jk">&quot;buyerEmail&quot;</span>: <span class="js">&quot;vergabe@example.bund.de&quot;</span>,
+  <span class="jk">&quot;estimatedValueEur&quot;</span>: <span class="jn">2400000</span>,
+  <span class="jk">&quot;submissionDeadline&quot;</span>: <span class="js">&quot;2027-01-25&quot;</span>,
+  <span class="jk">&quot;signal_hasDirectBuyerEmail&quot;</span>: <span class="jb">true</span>
+}</pre>
+          </div>
+        </div>
+      </section>
 
-        <section id="schema" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Auto-Synced Schema</span>
-          <h2>Input Parameters (11 fields)</h2>
-          <p>Synced straight from <code>metricgrid/eu-uk-public-tenders-extractor</code>'s <code>.actor/input_schema.json</code> (v0.2).</p>
-          <div class="table-shell">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Parameter</th>
-                    <th>Type</th>
-                    <th>Default</th>
-                    <th>Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
+      <section id="integrate" class="doc-section" data-tab-group>
+        <div class="eyebrow">03 / Integration</div>
+        <h2>REST API, MCP, Clay &amp; n8n</h2>
+        <p>Call synchronously via Apify's HTTP endpoint, connect through <code>@metricgrid/mcp-server</code>, or wire directly into a Clay or n8n HTTP node.</p>
+        <div class="tab-bar">
+          <button class="stab active" type="button" data-tab="curl">REST / cURL</button>
+          <button class="stab" type="button" data-tab="mcp">MCP (Claude / Cursor)</button>
+          <button class="stab" type="button" data-tab="clay">Clay &amp; n8n</button>
+        </div>
+        <div class="tab-panel active" data-panel="curl">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Apify Sync Run Endpoint</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
+            <pre id="snip-curl">curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~eu-uk-public-tenders-extractor/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d '{&quot;sources&quot;:[&quot;EU_TED&quot;,&quot;UK_FTS&quot;],&quot;cpvPrefix&quot;:&quot;72&quot;,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}'</pre>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="mcp">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>@metricgrid/mcp-server Tool Call</span><button class="copy-btn" type="button" data-copy-target="snip-mcp">Copy</button></div>
+            <pre id="snip-mcp">// Run via @metricgrid/mcp-server in Claude Desktop or Cursor
+{
+  &quot;tool&quot;: &quot;eu_uk_tenders&quot;,
+  &quot;arguments&quot;: {
+      &quot;sources&quot;: [
+          &quot;EU_TED&quot;,
+          &quot;UK_FTS&quot;
+      ],
+      &quot;cpvPrefix&quot;: &quot;72&quot;,
+      &quot;maxItems&quot;: 25,
+      &quot;flattenForClay&quot;: true
+  }
+}</pre>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="clay">
+          <div class="code-sheet">
+            <div class="code-sheet-head"><span>Clay HTTP Enrichment / n8n HTTP Request</span><button class="copy-btn" type="button" data-copy-target="snip-clay">Copy</button></div>
+            <pre id="snip-clay">// Clay HTTP API Enrichment / n8n HTTP Request Node
+Method: POST
+URL:    https://api.apify.com/v2/acts/metricgrid~eu-uk-public-tenders-extractor/run-sync-get-dataset-items?token={{APIFY_TOKEN}}
+Header: Content-Type: application/json
+Body:   {&quot;sources&quot;:[&quot;EU_TED&quot;,&quot;UK_FTS&quot;],&quot;cpvPrefix&quot;:&quot;72&quot;,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="schema" class="doc-section">
+        <div class="eyebrow">04 / Auto-Synced Schema</div>
+        <h2>Input Schema (11 Fields)</h2>
+        <p>Generated directly from this Actor's repository <code>.actor/input_schema.json</code>.</p>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody><tr>
         <td><code>noticeId</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
+        <td>string</td>
+        <td><code>null</code></td>
         <td>Fetch a single procurement notice by EU TED publication number (e.g., '831828-2026') or UK FTS OCID (e.g., 'ocds-h6vhtk-07d852'). Takes precedence over search filters.</td>
       </tr>
 <tr>
         <td><code>sourceMode</code></td>
-        <td><code>string</code></td>
+        <td>string</td>
         <td><code>&quot;BOTH&quot;</code></td>
-        <td>Choose whether to extract from both EU TED and UK Find a Tender, or a single source. Options: <code>BOTH</code>, <code>EU_TED</code>, <code>UK_FTS</code>.</td>
+        <td>Choose whether to extract from both EU TED and UK Find a Tender, or a single source.</td>
       </tr>
 <tr>
         <td><code>keywords</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
+        <td>string</td>
+        <td><code>null</code></td>
         <td>Optional keyword filter across notice titles and buyer names (e.g., 'software', 'medical', 'construction').</td>
       </tr>
 <tr>
         <td><code>country</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
+        <td>string</td>
+        <td><code>null</code></td>
         <td>Optional ISO-3 country code (e.g., 'DEU', 'FRA', 'POL', 'ROU', 'GBR'). Setting 'GBR' queries UK FTS; EU codes query EU TED.</td>
       </tr>
 <tr>
         <td><code>cpvCode</code></td>
-        <td><code>string</code></td>
-        <td>—</td>
+        <td>string</td>
+        <td><code>null</code></td>
         <td>Optional CPV classification prefix (e.g., '72' for IT services, '3314' for medical consumables, '45' for construction).</td>
       </tr>
 <tr>
         <td><code>publishedSinceDays</code></td>
-        <td><code>integer</code></td>
+        <td>integer</td>
         <td><code>14</code></td>
         <td>Look back window in days from today.</td>
       </tr>
 <tr>
         <td><code>maxItems</code></td>
-        <td><code>integer</code></td>
+        <td>integer</td>
         <td><code>25</code></td>
         <td>Strict maximum number of unique procurement notices to extract.</td>
       </tr>
 <tr>
         <td><code>deltaMode</code></td>
-        <td><code>string</code></td>
+        <td>string</td>
         <td><code>&quot;off&quot;</code></td>
-        <td>Compare records against previous runs stored in Named KV Store. 'new_only' emits only unseen records; 'new_and_changed' emits new records plus field-level diffs (_delta.changedFields / previousValues). Unchanged rows are skipped and cost $0. Options: <code>off</code>, <code>new_only</code>, <code>new_and_changed</code>.</td>
+        <td>Compare records against previous runs stored in Named KV Store. 'new_only' emits only unseen records; 'new_and_changed' emits new records plus field-level diffs (_delta.changedFields / previousValues). Unchanged rows are skipped and cost $0.</td>
       </tr>
 <tr>
         <td><code>stateStoreName</code></td>
-        <td><code>string</code></td>
+        <td>string</td>
         <td><code>&quot;&quot;</code></td>
         <td>Optional Named Key-Value Store for delta state between scheduled runs. Leave empty to use metricgrid-delta-&lt;actor-name&gt;.</td>
       </tr>
 <tr>
         <td><code>webhookUrl</code></td>
-        <td><code>string</code></td>
+        <td>string</td>
         <td><code>&quot;&quot;</code></td>
         <td>Optional HTTPS endpoint that receives a JSON POST only when new or changed records are detected.</td>
       </tr>
 <tr>
         <td><code>flattenForClay</code></td>
-        <td><code>boolean</code></td>
+        <td>boolean</td>
         <td><code>false</code></td>
         <td>Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.</td>
-      </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
+      </tr></tbody>
+          </table>
+        </div>
+      </section>
 
-        <section id="integrations" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Copy &amp; Ship</span>
-          <h2>REST API, MCP, Clay &amp; n8n Integrations</h2>
-          <div data-tab-group>
-            <div class="tab-strip">
-              <button class="tab-btn active" type="button" data-tab-target="curl">REST API (cURL)</button>
-              <button class="tab-btn" type="button" data-tab-target="mcp">MCP Server</button>
-              <button class="tab-btn" type="button" data-tab-target="clay">Clay.com</button>
-              <button class="tab-btn" type="button" data-tab-target="n8n">n8n HTTP</button>
-            </div>
-            <div class="tab-panel active" data-tab-panel="curl"><div class="code-wrap">
-    <div class="code-bar"><span>Bash · Synchronous Apify API</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~eu-uk-public-tenders-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
-  -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;sources&quot;:[&quot;EU_TED&quot;,&quot;UK_FTS&quot;],&quot;cpvPrefix&quot;:&quot;72&quot;,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}'</code></pre>
-  </div></div>
-            <div class="tab-panel hidden" data-tab-panel="mcp"><div class="code-wrap">
-    <div class="code-bar"><span>Claude / Cursor / Windsurf · @metricgrid/mcp-server</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;mcpServers&quot;:</span> {
-    <span class="tok-k">&quot;metricgrid&quot;:</span> {
-      <span class="tok-k">&quot;command&quot;:</span> <span class="tok-s">&quot;npx&quot;</span>,
-      <span class="tok-k">&quot;args&quot;:</span> [
-        <span class="tok-s">&quot;-y&quot;</span>,
-        <span class="tok-s">&quot;@metricgrid/mcp-server&quot;</span>
-      ],
-      <span class="tok-k">&quot;env&quot;:</span> {
-        <span class="tok-k">&quot;APIFY_TOKEN&quot;:</span> <span class="tok-s">&quot;YOUR_APIFY_TOKEN&quot;</span>
-      }
-    }
-  }
-}</code></pre>
-  </div></div>
-            <div class="tab-panel hidden" data-tab-panel="clay"><div class="code-wrap">
-    <div class="code-bar"><span>Clay HTTP Enrichment Body (flattenForClay: true)</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;sources&quot;:</span> [
-    <span class="tok-s">&quot;EU_TED&quot;</span>,
-    <span class="tok-s">&quot;UK_FTS&quot;</span>
-  ],
-  <span class="tok-k">&quot;cpvPrefix&quot;:</span> <span class="tok-s">&quot;72&quot;</span>,
-  <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">25</span>,
-  <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
-}</code></pre>
-  </div></div>
-            <div class="tab-panel hidden" data-tab-panel="n8n"><div class="code-wrap">
-    <div class="code-bar"><span>n8n HTTP Request Node Config</span><button class="copy-btn" type="button">Copy</button></div>
-    <pre><code>{
-  <span class="tok-k">&quot;method&quot;:</span> <span class="tok-s">&quot;POST&quot;</span>,
-  <span class="tok-k">&quot;url&quot;:</span> <span class="tok-s">&quot;https://api.apify.com/v2/acts/metricgrid~eu-uk-public-tenders-extractor/run-sync-get-dataset-items&quot;</span>,
-  <span class="tok-k">&quot;qs&quot;:</span> {
-    <span class="tok-k">&quot;token&quot;:</span> <span class="tok-s">&quot;={{$credentials.apifyToken}}&quot;</span>
-  },
-  <span class="tok-k">&quot;body&quot;:</span> {
-    <span class="tok-k">&quot;sources&quot;:</span> [
-      <span class="tok-s">&quot;EU_TED&quot;</span>,
-      <span class="tok-s">&quot;UK_FTS&quot;</span>
-    ],
-    <span class="tok-k">&quot;cpvPrefix&quot;:</span> <span class="tok-s">&quot;72&quot;</span>,
-    <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">25</span>,
-    <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
-  }
-}</code></pre>
-  </div></div>
-          </div>
-          <h3 style="margin-top:24px;">Built For</h3>
-          <div class="chip-row" style="margin-top:8px;">
-            <span class="chip">European &amp; UK B2G sales teams</span><span class="chip">Bid intelligence &amp; tender alert SaaS platforms</span><span class="chip">Engineering, medical, and IT consultancies</span>
-          </div>
-        </section>
+      <section id="faq" class="doc-section">
+        <div class="eyebrow">05 / Reference FAQ</div>
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list"><details class="faq-item" open>
+        <summary>Does it cover both EU member states and post-Brexit UK tenders?</summary>
+        <p>Yes. It queries both EU TED Search API v3 and UK Find a Tender (OCDS) in one run and normalizes both into identical output fields.</p>
+      </details>
+<details class="faq-item">
+        <summary>Can I filter by CPV sector code and country?</summary>
+        <p>Yes. Pass cpvPrefix (such as &quot;72&quot; for IT services or &quot;33&quot; for medical equipment) and country codes to pull only relevant tenders.</p>
+      </details>
+<details class="faq-item">
+        <summary>How much does it cost?</summary>
+        <p>$0.004 per notice ($4.00 per 1,000) with a $0 start fee, automatic 10/20/30% Apify tier discounts, and $0 on unchanged notices in deltaMode.</p>
+      </details></div>
+      </section>
+    </article>
+  </div>
+</main>
 
-        <section id="faq" class="section" style="margin-top:48px;">
-          <span class="eyebrow">Answers</span>
-          <h2>Frequently Asked Questions</h2>
-          <div class="faq-list">
-            <details class="faq-item" open>
-              <summary>Does it cover both EU member states and post-Brexit UK tenders?</summary>
-              <p>Yes. It queries both EU TED Search API v3 and UK Find a Tender (OCDS) in one run and normalizes both into identical output fields.</p>
-            </details>
-            <details class="faq-item">
-              <summary>Can I filter by CPV sector code and country?</summary>
-              <p>Yes. Pass cpvPrefix (such as &quot;72&quot; for IT services or &quot;33&quot; for medical equipment) and country codes to pull only relevant tenders.</p>
-            </details>
-            <details class="faq-item">
-              <summary>How much does it cost?</summary>
-              <p>$0.004 per notice ($4.00 per 1,000) with a $0 start fee, automatic 10/20/30% Apify tier discounts, and $0 on unchanged notices in deltaMode.</p>
-            </details>
-          </div>
-        </section>
-
-        <section class="section" style="margin-top:48px;">
-          <h2>Related Actors</h2>
-          <div class="grid-3">
-            <article class="card actor-card">
-              <div>
-                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
-                <h3><a href="../fmcsa-dot-carrier-extractor/index.html">FMCSA US DOT + MOTUS</a></h3>
-                <p>US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.</p>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">$3.00 / 1k</span>
-                <a href="../fmcsa-dot-carrier-extractor/index.html">Docs &rarr;</a>
-              </div>
-            </article>
-            <article class="card actor-card">
-              <div>
-                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
-                <h3><a href="../sec-form-d-funding-extractor/index.html">SEC Form D Startups</a></h3>
-                <p>Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">$3.00 / 1k</span>
-                <a href="../sec-form-d-funding-extractor/index.html">Docs &rarr;</a>
-              </div>
-            </article>
-            <article class="card actor-card">
-              <div>
-                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
-                <h3><a href="../sam-gov-contracts-extractor/index.html">SAM.gov + USAspending</a></h3>
-                <p>Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
-              </div>
-              <div class="card-footer">
-                <span class="price-tag">$2.50 / 1k</span>
-                <a href="../sam-gov-contracts-extractor/index.html">Docs &rarr;</a>
-              </div>
-            </article>
-          </div>
-        </section>
-      </div>
+<footer>
+  <div class="footer-inner">
+    <div>MetricGrid · Public-record B2B data pipelines for Apify, Clay, n8n, and MCP · Updated 22 Dec 2026</div>
+    <div class="footer-links">
+      <a href="https://apify.com/metricgrid" target="_blank" rel="noopener">Apify Store</a>
+      <a href="https://www.npmjs.com/package/@metricgrid/mcp-server" target="_blank" rel="noopener">@metricgrid/mcp-server</a>
+      <a href="https://github.com/metricgrid" target="_blank" rel="noopener">GitHub</a>
+      <a href="../../llms.txt">llms.txt</a>
+      <a href="../../llms-full.txt">llms-full.txt</a>
+      <a href="../../sitemap.xml">sitemap.xml</a>
     </div>
-  </main>
-  <footer>
-    <div class="wrap footer-row">
-      <span>MetricGrid · Public-Record B2B Data Pipelines · Updated 22 Dec 2026</span>
-      <span>
-        <a href="https://apify.com/metricgrid">Apify Store</a> ·
-        <a href="https://www.npmjs.com/package/@metricgrid/mcp-server">npm MCP Server</a> ·
-        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub</a> ·
-        <a href="../../llms.txt">llms.txt</a> ·
-        <a href="../../sitemap.xml">sitemap.xml</a>
-      </span>
-    </div>
-  </footer>
-  <script src="../../assets/affiliate.js"></script>
-  <script src="../../assets/site.js"></script>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+<script src="../../assets/affiliate.js"></script>
 </body>
 </html>
