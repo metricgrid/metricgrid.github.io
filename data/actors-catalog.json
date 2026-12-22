@@ -13,7 +13,7 @@
       "launchLabel": "Live v0.2",
       "health": {
         "state": "ok",
-        "label": "Verified OK · 22 Dec 2026",
+        "label": "Verified OK \u00b7 22 Dec 2026",
         "build": "0.2.3",
         "note": "Latest Apify canary run succeeded on 22 Dec 2026."
       },
@@ -21,7 +21,7 @@
       "apifyUrl": "https://apify.com/metricgrid/fmcsa-dot-carrier-extractor",
       "mcpTool": "fmcsa_carriers",
       "pricePerRecord": 0.003,
-      "pricePer1k": 1.9,
+      "pricePer1k": "$1.90",
       "ppeEvent": "record-extracted",
       "singleRowKey": "dotNumber",
       "apiKeyRequired": "None (0 government API keys)",
@@ -69,14 +69,14 @@
         },
         {
           "q": "How much does it cost to enrich 1,000 USDOT carriers?",
-          "a": "$3.00 per 1,000 records ($0.003 per carrier) with a $0 start fee. Apify's $5 free monthly credit covers about 1,666 carriers, and Bronze/Silver/Gold tiers receive automatic 10%, 20%, and 30% discounts."
+          "a": "$1.90 per 1,000 records ($0.0019 per carrier) with a $0 start fee. Apify's $5 free monthly credit covers about 2,631 carriers, and Bronze/Silver/Gold tiers receive automatic 10%, 20%, and 30% discounts."
         },
         {
           "q": "Can I enrich a single USDOT number from Clay.com?",
           "a": "Yes. Pass dotNumber with flattenForClay: true to receive flat top-level columns for insurance renewal window, authority status, and fleet size without writing nested JSON formulas."
         }
       ],
-      "pricePerRow": 0.0019
+      "pricePerEvent": 0.0019
     },
     {
       "slug": "sec-form-d-funding-extractor",
@@ -86,7 +86,7 @@
       "launchLabel": "Live v0.2",
       "health": {
         "state": "ok",
-        "label": "Verified OK · 22 Dec 2026",
+        "label": "Verified OK \u00b7 22 Dec 2026",
         "build": "0.2.3",
         "note": "Latest Apify canary run succeeded on 22 Dec 2026."
       },
@@ -103,7 +103,7 @@
         "Historical Form D Amendment Diffs"
       ],
       "tagline": "Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.",
-      "summary": "Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.",
+      "summary": "Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60\u201370% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.",
       "idealBuyers": [
         "B2B SaaS outbound & RevOps teams",
         "VC & angel deal-sourcing analysts",
@@ -137,7 +137,7 @@
       "faqs": [
         {
           "q": "How does excludePooledFunds filter out hedge funds and SPVs?",
-          "a": "It inspects the SEC Form D XML industryGroupType, federalExemptionsExclusions (3C.1 / 3C.7), and entity-name patterns to remove pooled investment funds, REITs, and SPVs—typically cutting 60–70% of non-startup noise."
+          "a": "It inspects the SEC Form D XML industryGroupType, federalExemptionsExclusions (3C.1 / 3C.7), and entity-name patterns to remove pooled investment funds, REITs, and SPVs\u2014typically cutting 60\u201370% of non-startup noise."
         },
         {
           "q": "Why does Form D/A net-new capital matter?",
@@ -157,7 +157,7 @@
       "launchLabel": "Live v0.2",
       "health": {
         "state": "ok",
-        "label": "Verified OK · 22 Dec 2026",
+        "label": "Verified OK \u00b7 22 Dec 2026",
         "build": "0.2.3",
         "note": "Latest Apify canary run succeeded on 22 Dec 2026."
       },
@@ -226,7 +226,7 @@
       "launchLabel": "Live v0.2",
       "health": {
         "state": "ok",
-        "label": "Verified OK · 22 Dec 2026",
+        "label": "Verified OK \u00b7 22 Dec 2026",
         "build": "0.2.3",
         "note": "Latest Apify canary run succeeded on 22 Dec 2026."
       },
@@ -234,7 +234,7 @@
       "apifyUrl": "https://apify.com/metricgrid/eu-uk-public-tenders-extractor",
       "mcpTool": "eu_uk_tenders",
       "pricePerRecord": 0.004,
-      "pricePer1k": 2.5,
+      "pricePer1k": "$2.50",
       "ppeEvent": "result-item",
       "singleRowKey": "noticeId",
       "apiKeyRequired": "None (TED Search v3 + UK FTS OCDS)",
@@ -268,7 +268,7 @@
         "country": "DE",
         "title": "Managed Cloud Infrastructure and SOC Services",
         "cpvCode": "72222300",
-        "buyerName": "Bundesamt für Informationstechnik",
+        "buyerName": "Bundesamt f\u00fcr Informationstechnik",
         "buyerEmail": "vergabe@example.bund.de",
         "estimatedValueEur": 2400000,
         "submissionDeadline": "2027-01-25",
@@ -285,10 +285,10 @@
         },
         {
           "q": "How much does it cost?",
-          "a": "$0.004 per notice ($4.00 per 1,000) with a $0 start fee, automatic 10/20/30% Apify tier discounts, and $0 on unchanged notices in deltaMode."
+          "a": "$0.0025 per notice ($2.50 per 1,000) with a $0 start fee, automatic 10/20/30% Apify tier discounts, and $0 on unchanged notices in deltaMode."
         }
       ],
-      "pricePerRow": 0.0025
+      "pricePerEvent": 0.0025
     },
     {
       "slug": "uk-companies-house-extractor",
@@ -298,7 +298,7 @@
       "launchLabel": "Live v0.2",
       "health": {
         "state": "ok",
-        "label": "Verified OK · 22 Dec 2026",
+        "label": "Verified OK \u00b7 22 Dec 2026",
         "build": "0.2.4",
         "note": "Latest Apify canary run succeeded on 22 Dec 2026."
       },
@@ -314,8 +314,8 @@
         "UK Companies House Public Registry",
         "The London Gazette Insolvency Notices"
       ],
-      "tagline": "UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0–100 counterparty health score.",
-      "summary": "Extracts UK Companies House company profiles, SIC codes, directors, and overdue-accounts flags, then checks The London Gazette for winding-up petitions and insolvency notices to compute a deterministic 0–100 KYB health score.",
+      "tagline": "UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0\u2013100 counterparty health score.",
+      "summary": "Extracts UK Companies House company profiles, SIC codes, directors, and overdue-accounts flags, then checks The London Gazette for winding-up petitions and insolvency notices to compute a deterministic 0\u2013100 KYB health score.",
       "idealBuyers": [
         "UK B2B fintech & credit underwriting teams",
         "KYB & supplier onboarding workflows",
@@ -356,7 +356,7 @@
           "a": "No. The Actor works out of the box with zero registration or API keys."
         },
         {
-          "q": "How is the 0–100 health score calculated?",
+          "q": "How is the 0\u2013100 health score calculated?",
           "a": "It is a deterministic rule-based score deducting points for non-active status, overdue accounts or confirmation statements, insolvency flags, and recent London Gazette notices."
         }
       ]
@@ -369,7 +369,7 @@
       "launchLabel": "Launching Jan 22",
       "health": {
         "state": "verified_local",
-        "label": "Verified Locally (11/11 tests) · Launches Jan 22",
+        "label": "Verified Locally (11/11 tests) \u00b7 Launches Jan 22",
         "build": "0.1.0",
         "note": "Live-verified against FR SIRENE, NO Brreg, FI PRH YTJ, GLEIF LEI, EU VIES, and OFAC/EU sanctions."
       },
@@ -420,7 +420,7 @@
       "faqs": [
         {
           "q": "What happens when EU VIES returns MS_UNAVAILABLE or MS_MAX_CONCURRENT_REQ?",
-          "a": "Unlike naive VAT checkers that throw an error or mark a real customer as invalid, this Actor retries once after 1,500ms and then sets vies.status = \"UNAVAILABLE\" with verdict = \"REVIEW\" (VIES_UNAVAILABLE_RETRY)—never a false FAIL."
+          "a": "Unlike naive VAT checkers that throw an error or mark a real customer as invalid, this Actor retries once after 1,500ms and then sets vies.status = \"UNAVAILABLE\" with verdict = \"REVIEW\" (VIES_UNAVAILABLE_RETRY)\u2014never a false FAIL."
         },
         {
           "q": "Which registries and sanctions lists are checked in one call?",
@@ -440,7 +440,7 @@
       "launchLabel": "Launching Jan 22",
       "health": {
         "state": "verified_local",
-        "label": "Verified Locally (8/8 tests) · Launches Jan 22",
+        "label": "Verified Locally (8/8 tests) \u00b7 Launches Jan 22",
         "build": "0.1.0",
         "note": "Live-verified across all 3 modes (ProPublica IRS 990 + Grants.gov Search2/Detail)."
       },
@@ -504,7 +504,7 @@
       "launchLabel": "Launching Jan 22",
       "health": {
         "state": "verified_local",
-        "label": "Verified Locally (10/10 tests) · Launches Jan 22",
+        "label": "Verified Locally (10/10 tests) \u00b7 Launches Jan 22",
         "build": "0.1.0",
         "note": "Live-verified against SEC EDGAR primary-document 8-K HTML parsing (Item 5.02 & Item 1.05)."
       },
@@ -554,7 +554,7 @@
       "faqs": [
         {
           "q": "Why parse the primary 8-K HTML document instead of just the EDGAR index?",
-          "a": "The EDGAR index only tells you \"Item 5.02\" occurred—not whether a CEO resigned, a new CFO was appointed, or a board member retired. Parsing the primary document extracts the actual role, action, and concise summary."
+          "a": "The EDGAR index only tells you \"Item 5.02\" occurred\u2014not whether a CEO resigned, a new CFO was appointed, or a board member retired. Parsing the primary document extracts the actual role, action, and concise summary."
         },
         {
           "q": "Can I wire this into n8n or Slack webhooks without duplicate alerts?",
@@ -574,7 +574,7 @@
       "launchLabel": "Launching Jan 22",
       "health": {
         "state": "verified_local",
-        "label": "Verified Locally (7/7 tests) · Launches Jan 22",
+        "label": "Verified Locally (7/7 tests) \u00b7 Launches Jan 22",
         "build": "0.1.0",
         "note": "Live-verified against ClinicalTrials.gov v2 + OpenFDA 510(k)/PMA/Drugs@FDA."
       },
@@ -642,7 +642,7 @@
       "launchLabel": "Launching Jan 22",
       "health": {
         "state": "verified_local",
-        "label": "Verified Private (0.1.2) · Launches Jan 22",
+        "label": "Verified Private (0.1.2) \u00b7 Launches Jan 22",
         "build": "0.1.2",
         "note": "Live private build verified OK on Apify; queued for Jan 22 Store publish slot #1."
       },
@@ -658,7 +658,7 @@
         "Shopify App Store Category & App Pages"
       ],
       "tagline": "Structured Shopify App Store listings with developer details, pricing tiers, review counts, star ratings, and Built for Shopify badges.",
-      "summary": "Extracts clean, structured Shopify App Store records—app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings—at $2.00 per 1,000 apps with a $0 start fee.",
+      "summary": "Extracts clean, structured Shopify App Store records\u2014app slug, developer name, pricing plans, free-trial flags, rating breakdown, review counts, and category rankings\u2014at $2.00 per 1,000 apps with a $0 start fee.",
       "idealBuyers": [
         "Shopify app developers & competitive intelligence teams",
         "Ecommerce agencies & SaaS M&A scouts",
@@ -686,7 +686,7 @@
         },
         {
           "q": "How does pricing compare to other Shopify App Store scrapers?",
-          "a": "It is priced at $0.002 per app record ($2.00 per 1,000) with a $0 start fee—less than 1/20th the cost of $0.05/app competitors—and includes automatic 10/20/30% tier discounts."
+          "a": "It is priced at $0.002 per app record ($2.00 per 1,000) with a $0 start fee\u2014less than 1/20th the cost of $0.05/app competitors\u2014and includes automatic 10/20/30% tier discounts."
         }
       ]
     }
