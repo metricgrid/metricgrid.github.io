@@ -146,8 +146,6 @@ function headMeta({ title, description, canonical, jsonLd, depth = 0 }) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light only" />
-  <meta name="theme-color" content="#ffffff" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
   <link rel="canonical" href="${esc(canonical)}" />
@@ -160,7 +158,7 @@ function headMeta({ title, description, canonical, jsonLd, depth = 0 }) {
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="${esc(title)}" />
   <meta name="twitter:description" content="${esc(description)}" />
-  <link rel="stylesheet" href="${prefix}assets/style.css?v=20261222" />
+  <link rel="stylesheet" href="${prefix}assets/style.css" />
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>`;
 }
