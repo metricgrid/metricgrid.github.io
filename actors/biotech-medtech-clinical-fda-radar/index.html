@@ -6,128 +6,178 @@
   <title>Biotech &amp; MedTech Clinical Trials + FDA 510(k) Radar — MetricGrid Apify Actor ($4.50/1k)</title>
   <meta name="description" content="ClinicalTrials.gov v2 studies joined with OpenFDA 510(k)/PMA/Drugs@FDA approvals and a FIRST_TIME_OR_EMERGING sponsor classifier. Pay-Per-Event at $4.50/1k with $0 start fee and zero government API keys." />
   <link rel="canonical" href="https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Biotech &amp; MedTech Clinical Trials + FDA 510(k) Radar — MetricGrid" />
   <meta property="og:description" content="ClinicalTrials.gov v2 studies joined with OpenFDA 510(k)/PMA/Drugs@FDA approvals and a FIRST_TIME_OR_EMERGING sponsor classifier." />
   <meta property="og:url" content="https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/" />
   <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/style.css" />
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Biotech & MedTech Clinical Trials + FDA 510(k) Radar","item":"https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MetricGrid Biotech & MedTech Clinical Trials + FDA 510(k) Radar","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud / Apify Platform / MCP","softwareVersion":"0.2","url":"https://metricgrid.github.io/actors/biotech-medtech-clinical-fda-radar/","description":"Combines pre-recruiting and active clinical trials from ClinicalTrials.gov v2 with OpenFDA device clearances and drug approvals, automatically classifying sponsors as FIRST_TIME_OR_EMERGING vs ESTABLISHED_INCUMBENT to surface high-intent CRO, lab, and regulatory consulting leads.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.0045","priceCurrency":"USD","description":"$4.50 per 1,000 records (record-extracted), $0 start fee, $0 on unchanged deltaMode rows."}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the FIRST_TIME_OR_EMERGING sponsor classifier work?","acceptedAnswer":{"@type":"Answer","text":"It cross-checks each industry sponsor against historical trial counts and incumbent pharma patterns so CROs and MedTech vendors can separate emerging biotechs needing outside help from Big Pharma with in-house teams."}},{"@type":"Question","name":"Does it cover both clinical trials and FDA device clearances?","acceptedAnswer":{"@type":"Answer","text":"Yes. It supports ClinicalTrials.gov v2 studies as well as OpenFDA 510(k), PMA, and Drugs@FDA clearances in one normalized schema."}},{"@type":"Question","name":"What is the price per record?","acceptedAnswer":{"@type":"Answer","text":"$0.0045 per record ($4.50 per 1,000) with a $0 start fee and $0 on unchanged records in deltaMode."}}]}]</script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav-row">
-      <a class="brand" href="../../index.html">Metric<span>Grid</span></a>
-      <nav>
-        <a href="../../index.html#catalog">Actors (10)</a>
-        <a href="../../index.html#pricing">Pricing</a>
-        <a href="../../index.html#mcp">MCP &amp; Skills</a>
-        <a href="../../index.html#guides">Guides</a>
-        <a href="../../llms.txt">llms.txt</a>
-      </nav>
+      <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect width="32" height="32" rx="8" fill="#0d1420" stroke="rgba(45,212,191,0.35)"/>
+  <rect x="6" y="6" width="8" height="8" rx="2" fill="#2dd4bf"/>
+  <rect x="18" y="6" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
+  <rect x="6" y="18" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
+  <rect x="18" y="18" width="8" height="8" rx="2" fill="#2dd4bf"/>
+</svg><span>Metric<em>Grid</em></span></a>
+      <div class="nav-right">
+        <nav>
+          <a href="../../index.html#catalog">Actors</a>
+          <a href="../../index.html#pricing">Pricing</a>
+          <a href="../../index.html#mcp">MCP Server</a>
+          <a href="../../index.html#guides">Guides</a>
+          <a href="../../llms.txt">llms.txt</a>
+        </nav>
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      </div>
     </div>
   </header>
   <main class="wrap">
-    <div class="breadcrumb"><a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / Biotech Trials + FDA Radar</div>
-    <h1>Biotech &amp; MedTech Clinical Trials + FDA 510(k) Radar</h1>
-    <p class="lead">ClinicalTrials.gov v2 studies joined with OpenFDA 510(k)/PMA/Drugs@FDA approvals and a FIRST_TIME_OR_EMERGING sponsor classifier.</p>
-    <div class="badge-row">
-      <span class="badge badge-soon">Verified Locally (7/7 tests) · Launches Jan 22</span>
-      <span class="badge">metricgrid/biotech-medtech-clinical-fda-radar</span>
-      <span class="badge">$4.50 / 1k · $0 start fee</span>
-      <span class="badge">Sales &amp; Funding</span>
-    </div>
+    <div class="docs-layout">
+      <aside class="docs-sidebar">
+        <div class="toc-card">
+          <div class="toc-title">On this page</div>
+          <div class="toc-links">
+            <a href="#overview">Overview &amp; Specs</a>
+            <a href="#pricing">Pay-Per-Event Pricing</a>
+            <a href="#examples">Input &amp; Output JSON</a>
+            <a href="#schema">Input Schema (13)</a>
+            <a href="#integrations">API, MCP &amp; Clay</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </div>
+        <div class="toc-card">
+          <div class="toc-title">Quick Stats</div>
+          <div style="font-size:0.84rem; display:grid; gap:8px;">
+            <div><span style="color:var(--muted)">Base rate:</span> <strong class="price-tag">$4.50 / 1k</strong></div>
+            <div><span style="color:var(--muted)">Start fee:</span> <strong class="price-tag">$0.00</strong></div>
+            <div><span style="color:var(--muted)">$5 free credit:</span> <strong>~1,111 rows</strong></div>
+            <div><span style="color:var(--muted)">Lookup key:</span> <code>nctIds</code></div>
+          </div>
+          <div style="margin-top:14px;">
+            <span class="badge badge-soon" style="width:100%; justify-content:center; padding:8px;">Launches Jan 22</span>
+          </div>
+        </div>
+      </aside>
 
-    <div class="cta-row">
-      <span class="btn">Launching Jan 22, 2027 on Apify Store</span>
-      <a class="btn" href="#integrations">API, MCP &amp; Clay Snippets</a>
-      <a class="btn" href="#schema">Input Schema (13 fields)</a>
-      
-    </div>
+      <div class="docs-main">
+        <div class="breadcrumb"><a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / Biotech Trials + FDA Radar</div>
+        <div class="badge-row">
+          <span class="badge badge-soon"><span class="dot "></span>Verified Locally (7/7 tests) · Launches Jan 22</span>
+          <span class="badge">metricgrid/biotech-medtech-clinical-fda-radar</span>
+          <span class="badge">Sales &amp; Funding</span>
+        </div>
+        <h1 style="font-size:clamp(1.75rem,3vw,2.45rem);">Biotech &amp; MedTech Clinical Trials + FDA 510(k) Radar</h1>
+        <p class="lead">ClinicalTrials.gov v2 studies joined with OpenFDA 510(k)/PMA/Drugs@FDA approvals and a FIRST_TIME_OR_EMERGING sponsor classifier.</p>
 
-    <section class="aeo-box" aria-label="Quick technical summary">
-      <strong>Direct Technical Summary</strong>
-      <p style="margin:6px 0 0;">Combines pre-recruiting and active clinical trials from ClinicalTrials.gov v2 with OpenFDA device clearances and drug approvals, automatically classifying sponsors as FIRST_TIME_OR_EMERGING vs ESTABLISHED_INCUMBENT to surface high-intent CRO, lab, and regulatory consulting leads.</p>
-      <div class="aeo-grid">
-        <div class="aeo-kv"><strong>Official Data Sources</strong>ClinicalTrials.gov API v2 · OpenFDA 510(k) &amp; PMA Device Clearances · OpenFDA Drugs@FDA</div>
-        <div class="aeo-kv"><strong>Base Pricing</strong>$0.0045/record ($4.50/1k) · $0 start fee</div>
-        <div class="aeo-kv"><strong>API Keys Needed</strong>None (ClinicalTrials.gov v2 + OpenFDA)</div>
-        <div class="aeo-kv"><strong>Single-Row Lookup Key</strong><code>nctIds</code></div>
-        <div class="aeo-kv"><strong>Billing Event &amp; Delta</strong><code>record-extracted</code> · $0 on unchanged rows</div>
-        <div class="aeo-kv"><strong>Verification Status</strong>Live-verified against ClinicalTrials.gov v2 + OpenFDA 510(k)/PMA/Drugs@FDA.</div>
-      </div>
-    </section>
+        <div class="cta-row">
+          <span class="btn">Launching Jan 22, 2027 on Apify Store</span>
+          <a class="btn" href="#integrations">Copy API / MCP Snippet</a>
+          
+        </div>
 
-    <section id="pricing">
-      <h2>Pay-Per-Event Pricing</h2>
-      <p>Billed directly through Apify with a <strong>$0 start fee</strong>, automatic Apify Store tier discounts, and <strong>$0 charge on unchanged records</strong> when using <code>deltaMode</code>. Apify's $5/month free credit covers approximately <strong>1,111 records</strong> on this Actor.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>PPE Event</th>
-              <th>Free / Starter</th>
-              <th>Bronze (-10%)</th>
-              <th>Silver (-20%)</th>
-              <th>Gold (-30%)</th>
-              <th>Start Fee</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>record-extracted</code></td>
-              <td><strong>$0.0045</strong> ($4.50/1k)</td>
-              <td>$0.004 ($4.05/1k)</td>
-              <td>$0.0036 ($3.60/1k)</td>
-              <td>$0.0031 ($3.15/1k)</td>
-              <td>$0.00</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+        <section id="overview" class="aeo-box" aria-label="Technical summary">
+          <span class="eyebrow" style="margin-bottom:4px;">Direct Technical Summary</span>
+          <p style="margin:4px 0 0; color:var(--text);">Combines pre-recruiting and active clinical trials from ClinicalTrials.gov v2 with OpenFDA device clearances and drug approvals, automatically classifying sponsors as FIRST_TIME_OR_EMERGING vs ESTABLISHED_INCUMBENT to surface high-intent CRO, lab, and regulatory consulting leads.</p>
+          <div class="aeo-grid">
+            <div class="aeo-kv"><strong>Official Sources</strong>ClinicalTrials.gov API v2 · OpenFDA 510(k) &amp; PMA Device Clearances · OpenFDA Drugs@FDA</div>
+            <div class="aeo-kv"><strong>Base Pricing</strong>$0.0045/row ($4.50/1k)</div>
+            <div class="aeo-kv"><strong>API Keys Required</strong>None (ClinicalTrials.gov v2 + OpenFDA)</div>
+            <div class="aeo-kv"><strong>Single-Row Key</strong><code>nctIds</code></div>
+            <div class="aeo-kv"><strong>PPE Event &amp; Delta</strong><code>record-extracted</code> · $0 unchanged</div>
+            <div class="aeo-kv"><strong>Health Check</strong>Live-verified against ClinicalTrials.gov v2 + OpenFDA 510(k)/PMA/Drugs@FDA.</div>
+          </div>
+        </section>
 
-    <section id="examples">
-      <h2>Sample Input &amp; Output JSON</h2>
-      <p>Example request payload (with <code>flattenForClay: true</code> where supported so nested signals hoist to flat top-level columns):</p>
-      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
-  &quot;mode&quot;: &quot;clinical_trials&quot;,
-  &quot;condition&quot;: &quot;oncology&quot;,
-  &quot;statuses&quot;: [
-    &quot;NOT_YET_RECRUITING&quot;,
-    &quot;RECRUITING&quot;
+        <section id="pricing" class="section" style="margin-top:40px;">
+          <span class="eyebrow">Transparent Billing</span>
+          <h2>Pay-Per-Event Pricing</h2>
+          <p>Zero monthly subscription and <strong>$0 start fee</strong>. Automatic Apify tier discounts apply at Bronze (-10%), Silver (-20%), and Gold (-30%). Apify's $5/month free credit covers ~<strong>1,111 records</strong>.</p>
+          <div class="table-shell">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PPE Event</th>
+                    <th>Free / Starter</th>
+                    <th>Bronze (-10%)</th>
+                    <th>Silver (-20%)</th>
+                    <th>Gold (-30%)</th>
+                    <th>Start Fee</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>record-extracted</code></td>
+                    <td><strong>$0.0045</strong> ($4.50/1k)</td>
+                    <td>$0.004 ($4.05/1k)</td>
+                    <td>$0.0036 ($3.60/1k)</td>
+                    <td>$0.0031 ($3.15/1k)</td>
+                    <td><strong>$0.00</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="examples" class="section" style="margin-top:48px;">
+          <span class="eyebrow">Live Payloads</span>
+          <h2>Sample Input &amp; Output JSON</h2>
+          <p>Pass <code>flattenForClay: true</code> (where supported) to hoist nested signals to flat top-level columns.</p>
+          <div class="code-wrap">
+    <div class="code-bar"><span>Input JSON</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>{
+  <span class="tok-k">&quot;mode&quot;:</span> <span class="tok-s">&quot;clinical_trials&quot;</span>,
+  <span class="tok-k">&quot;condition&quot;:</span> <span class="tok-s">&quot;oncology&quot;</span>,
+  <span class="tok-k">&quot;statuses&quot;:</span> [
+    <span class="tok-s">&quot;NOT_YET_RECRUITING&quot;</span>,
+    <span class="tok-s">&quot;RECRUITING&quot;</span>
   ],
-  &quot;maxItems&quot;: 20,
-  &quot;flattenForClay&quot;: true
-}</code></pre></div>
-      <p>Representative structured output record:</p>
-      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
-  &quot;nctId&quot;: &quot;NCT06781234&quot;,
-  &quot;briefTitle&quot;: &quot;Phase 1/2 Study of Novel Targeted Therapy in Solid Tumors&quot;,
-  &quot;overallStatus&quot;: &quot;NOT_YET_RECRUITING&quot;,
-  &quot;phase&quot;: &quot;PHASE1, PHASE2&quot;,
-  &quot;leadSponsorName&quot;: &quot;HELIX ONCOLOGY THERAPEUTICS INC&quot;,
-  &quot;sponsorClass&quot;: &quot;INDUSTRY&quot;,
-  &quot;signal_sponsorTier&quot;: &quot;FIRST_TIME_OR_EMERGING&quot;,
-  &quot;signal_preRecruitingCroTrigger&quot;: true
-}</code></pre></div>
-    </section>
+  <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">20</span>,
+  <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
+}</code></pre>
+  </div>
+          <div class="code-wrap">
+    <div class="code-bar"><span>Output Record JSON</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>{
+  <span class="tok-k">&quot;nctId&quot;:</span> <span class="tok-s">&quot;NCT06781234&quot;</span>,
+  <span class="tok-k">&quot;briefTitle&quot;:</span> <span class="tok-s">&quot;Phase 1/2 Study of Novel Targeted Therapy in Solid Tumors&quot;</span>,
+  <span class="tok-k">&quot;overallStatus&quot;:</span> <span class="tok-s">&quot;NOT_YET_RECRUITING&quot;</span>,
+  <span class="tok-k">&quot;phase&quot;:</span> <span class="tok-s">&quot;PHASE1, PHASE2&quot;</span>,
+  <span class="tok-k">&quot;leadSponsorName&quot;:</span> <span class="tok-s">&quot;HELIX ONCOLOGY THERAPEUTICS INC&quot;</span>,
+  <span class="tok-k">&quot;sponsorClass&quot;:</span> <span class="tok-s">&quot;INDUSTRY&quot;</span>,
+  <span class="tok-k">&quot;signal_sponsorTier&quot;:</span> <span class="tok-s">&quot;FIRST_TIME_OR_EMERGING&quot;</span>,
+  <span class="tok-k">&quot;signal_preRecruitingCroTrigger&quot;:</span> <span class="tok-b">true</span>
+}</code></pre>
+  </div>
+        </section>
 
-    <section id="schema">
-      <h2>Auto-Synced Input Parameters</h2>
-      <p>Generated directly from <code>metricgrid/biotech-medtech-clinical-fda-radar</code>'s <code>.actor/input_schema.json</code> (v0.2).</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Type</th>
-              <th>Default</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
+        <section id="schema" class="section" style="margin-top:48px;">
+          <span class="eyebrow">Auto-Synced Schema</span>
+          <h2>Input Parameters (13 fields)</h2>
+          <p>Synced straight from <code>metricgrid/biotech-medtech-clinical-fda-radar</code>'s <code>.actor/input_schema.json</code> (v0.2).</p>
+          <div class="table-shell">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Default</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
         <td><code>mode</code></td>
         <td><code>string</code></td>
         <td><code>&quot;unified&quot;</code></td>
@@ -205,94 +255,144 @@
         <td><code>false</code></td>
         <td>Hoists primary contact name/email/phone, sponsorMaturity, and buyingStage into top-level scalar columns.</td>
       </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
-    <section id="integrations">
-      <h2>Copy-Paste Integrations (REST API, MCP, Clay &amp; n8n)</h2>
-      <h3>1. Apify Synchronous REST API (cURL / n8n HTTP Request)</h3>
-      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~biotech-medtech-clinical-fda-radar/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+        <section id="integrations" class="section" style="margin-top:48px;">
+          <span class="eyebrow">Copy &amp; Ship</span>
+          <h2>REST API, MCP, Clay &amp; n8n Integrations</h2>
+          <div data-tab-group>
+            <div class="tab-strip">
+              <button class="tab-btn active" type="button" data-tab-target="curl">REST API (cURL)</button>
+              <button class="tab-btn" type="button" data-tab-target="mcp">MCP Server</button>
+              <button class="tab-btn" type="button" data-tab-target="clay">Clay.com</button>
+              <button class="tab-btn" type="button" data-tab-target="n8n">n8n HTTP</button>
+            </div>
+            <div class="tab-panel active" data-tab-panel="curl"><div class="code-wrap">
+    <div class="code-bar"><span>Bash · Synchronous Apify API</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~biotech-medtech-clinical-fda-radar/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;mode&quot;:&quot;clinical_trials&quot;,&quot;condition&quot;:&quot;oncology&quot;,&quot;statuses&quot;:[&quot;NOT_YET_RECRUITING&quot;,&quot;RECRUITING&quot;],&quot;maxItems&quot;:20,&quot;flattenForClay&quot;:true}'</code></pre></div>
-      <h3>2. Claude, Cursor &amp; Windsurf via <code>@metricgrid/mcp-server</code></h3>
-      <p>Install the open-source MIT MCP server (<code>@metricgrid/mcp-server@0.2.1</code>) to call MetricGrid Actors as native AI agent tools:</p>
-      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
-  &quot;mcpServers&quot;: {
-    &quot;metricgrid&quot;: {
-      &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [&quot;-y&quot;, &quot;@metricgrid/mcp-server&quot;],
-      &quot;env&quot;: {
-        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+  -d '{&quot;mode&quot;:&quot;clinical_trials&quot;,&quot;condition&quot;:&quot;oncology&quot;,&quot;statuses&quot;:[&quot;NOT_YET_RECRUITING&quot;,&quot;RECRUITING&quot;],&quot;maxItems&quot;:20,&quot;flattenForClay&quot;:true}'</code></pre>
+  </div></div>
+            <div class="tab-panel hidden" data-tab-panel="mcp"><div class="code-wrap">
+    <div class="code-bar"><span>Claude / Cursor / Windsurf · @metricgrid/mcp-server</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>{
+  <span class="tok-k">&quot;mcpServers&quot;:</span> {
+    <span class="tok-k">&quot;metricgrid&quot;:</span> {
+      <span class="tok-k">&quot;command&quot;:</span> <span class="tok-s">&quot;npx&quot;</span>,
+      <span class="tok-k">&quot;args&quot;:</span> [
+        <span class="tok-s">&quot;-y&quot;</span>,
+        <span class="tok-s">&quot;@metricgrid/mcp-server&quot;</span>
+      ],
+      <span class="tok-k">&quot;env&quot;:</span> {
+        <span class="tok-k">&quot;APIFY_TOKEN&quot;:</span> <span class="tok-s">&quot;YOUR_APIFY_TOKEN&quot;</span>
       }
     }
   }
-}</code></pre></div>
-      <h3>3. Who Uses This Actor</h3>
-      <ul>
-        <li>Contract Research Organizations (CROs) &amp; trial-recruitment vendors</li>
-        <li>MedTech regulatory &amp; QA consultants</li>
-        <li>Life-sciences lab supply &amp; eClinical SaaS sales teams</li>
-      </ul>
-    </section>
+}</code></pre>
+  </div></div>
+            <div class="tab-panel hidden" data-tab-panel="clay"><div class="code-wrap">
+    <div class="code-bar"><span>Clay HTTP Enrichment Body (flattenForClay: true)</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>{
+  <span class="tok-k">&quot;mode&quot;:</span> <span class="tok-s">&quot;clinical_trials&quot;</span>,
+  <span class="tok-k">&quot;condition&quot;:</span> <span class="tok-s">&quot;oncology&quot;</span>,
+  <span class="tok-k">&quot;statuses&quot;:</span> [
+    <span class="tok-s">&quot;NOT_YET_RECRUITING&quot;</span>,
+    <span class="tok-s">&quot;RECRUITING&quot;</span>
+  ],
+  <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">20</span>,
+  <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
+}</code></pre>
+  </div></div>
+            <div class="tab-panel hidden" data-tab-panel="n8n"><div class="code-wrap">
+    <div class="code-bar"><span>n8n HTTP Request Node Config</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>{
+  <span class="tok-k">&quot;method&quot;:</span> <span class="tok-s">&quot;POST&quot;</span>,
+  <span class="tok-k">&quot;url&quot;:</span> <span class="tok-s">&quot;https://api.apify.com/v2/acts/metricgrid~biotech-medtech-clinical-fda-radar/run-sync-get-dataset-items&quot;</span>,
+  <span class="tok-k">&quot;qs&quot;:</span> {
+    <span class="tok-k">&quot;token&quot;:</span> <span class="tok-s">&quot;={{$credentials.apifyToken}}&quot;</span>
+  },
+  <span class="tok-k">&quot;body&quot;:</span> {
+    <span class="tok-k">&quot;mode&quot;:</span> <span class="tok-s">&quot;clinical_trials&quot;</span>,
+    <span class="tok-k">&quot;condition&quot;:</span> <span class="tok-s">&quot;oncology&quot;</span>,
+    <span class="tok-k">&quot;statuses&quot;:</span> [
+      <span class="tok-s">&quot;NOT_YET_RECRUITING&quot;</span>,
+      <span class="tok-s">&quot;RECRUITING&quot;</span>
+    ],
+    <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">20</span>,
+    <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
+  }
+}</code></pre>
+  </div></div>
+          </div>
+          <h3 style="margin-top:24px;">Built For</h3>
+          <div class="chip-row" style="margin-top:8px;">
+            <span class="chip">Contract Research Organizations (CROs) &amp; trial-recruitment vendors</span><span class="chip">MedTech regulatory &amp; QA consultants</span><span class="chip">Life-sciences lab supply &amp; eClinical SaaS sales teams</span>
+          </div>
+        </section>
 
-    <section id="faq">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <div class="faq-item">
-          <h3>How does the FIRST_TIME_OR_EMERGING sponsor classifier work?</h3>
-          <p>It cross-checks each industry sponsor against historical trial counts and incumbent pharma patterns so CROs and MedTech vendors can separate emerging biotechs needing outside help from Big Pharma with in-house teams.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Does it cover both clinical trials and FDA device clearances?</h3>
-          <p>Yes. It supports ClinicalTrials.gov v2 studies as well as OpenFDA 510(k), PMA, and Drugs@FDA clearances in one normalized schema.</p>
-        </div>
-        <div class="faq-item">
-          <h3>What is the price per record?</h3>
-          <p>$0.0045 per record ($4.50 per 1,000) with a $0 start fee and $0 on unchanged records in deltaMode.</p>
-        </div>
-      </div>
-    </section>
+        <section id="faq" class="section" style="margin-top:48px;">
+          <span class="eyebrow">Answers</span>
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>How does the FIRST_TIME_OR_EMERGING sponsor classifier work?</summary>
+              <p>It cross-checks each industry sponsor against historical trial counts and incumbent pharma patterns so CROs and MedTech vendors can separate emerging biotechs needing outside help from Big Pharma with in-house teams.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does it cover both clinical trials and FDA device clearances?</summary>
+              <p>Yes. It supports ClinicalTrials.gov v2 studies as well as OpenFDA 510(k), PMA, and Drugs@FDA clearances in one normalized schema.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is the price per record?</summary>
+              <p>$0.0045 per record ($4.50 per 1,000) with a $0 start fee and $0 on unchanged records in deltaMode.</p>
+            </details>
+          </div>
+        </section>
 
-    <section>
-      <h2>Related MetricGrid Actors</h2>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <span class="badge badge-ok">Live v0.2</span>
-            <h3><a href="../fmcsa-dot-carrier-extractor/index.html">FMCSA US DOT + MOTUS</a></h3>
-            <p>US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.</p>
+        <section class="section" style="margin-top:48px;">
+          <h2>Related Actors</h2>
+          <div class="grid-3">
+            <article class="card actor-card">
+              <div>
+                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
+                <h3><a href="../fmcsa-dot-carrier-extractor/index.html">FMCSA US DOT + MOTUS</a></h3>
+                <p>US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price-tag">$3.00 / 1k</span>
+                <a href="../fmcsa-dot-carrier-extractor/index.html">Docs &rarr;</a>
+              </div>
+            </article>
+            <article class="card actor-card">
+              <div>
+                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
+                <h3><a href="../sec-form-d-funding-extractor/index.html">SEC Form D Startups</a></h3>
+                <p>Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price-tag">$3.00 / 1k</span>
+                <a href="../sec-form-d-funding-extractor/index.html">Docs &rarr;</a>
+              </div>
+            </article>
+            <article class="card actor-card">
+              <div>
+                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
+                <h3><a href="../sam-gov-contracts-extractor/index.html">SAM.gov + USAspending</a></h3>
+                <p>Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price-tag">$2.50 / 1k</span>
+                <a href="../sam-gov-contracts-extractor/index.html">Docs &rarr;</a>
+              </div>
+            </article>
           </div>
-          <div class="card-footer">
-            <span class="price-tag">$3.00 / 1k</span>
-            <a href="../fmcsa-dot-carrier-extractor/index.html">View docs &rarr;</a>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <span class="badge badge-ok">Live v0.2</span>
-            <h3><a href="../sec-form-d-funding-extractor/index.html">SEC Form D Startups</a></h3>
-            <p>Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
-          </div>
-          <div class="card-footer">
-            <span class="price-tag">$3.00 / 1k</span>
-            <a href="../sec-form-d-funding-extractor/index.html">View docs &rarr;</a>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <span class="badge badge-ok">Live v0.2</span>
-            <h3><a href="../sam-gov-contracts-extractor/index.html">SAM.gov + USAspending</a></h3>
-            <p>Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
-          </div>
-          <div class="card-footer">
-            <span class="price-tag">$2.50 / 1k</span>
-            <a href="../sam-gov-contracts-extractor/index.html">View docs &rarr;</a>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
   <footer>
     <div class="wrap footer-row">

@@ -6,129 +6,179 @@
   <title>FMCSA US DOT + 2026 MOTUS Insurance — MetricGrid Apify Actor ($3.00/1k)</title>
   <meta name="description" content="US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders. Pay-Per-Event at $3.00/1k with $0 start fee and zero government API keys." />
   <link rel="canonical" href="https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/" />
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="FMCSA US DOT + 2026 MOTUS Insurance — MetricGrid" />
   <meta property="og:description" content="US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders." />
   <meta property="og:url" content="https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/" />
   <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../assets/style.css" />
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"FMCSA US DOT + 2026 MOTUS Insurance","item":"https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/"}]},{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MetricGrid FMCSA US DOT + 2026 MOTUS Insurance","applicationCategory":"DeveloperApplication","operatingSystem":"Cloud / Apify Platform / MCP","softwareVersion":"0.2","url":"https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/","description":"Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD","description":"$3.00 per 1,000 records (record-extracted), $0 start fee, $0 on unchanged deltaMode rows."}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this work after the 2026 FMCSA SAFER to MOTUS migration?","acceptedAnswer":{"@type":"Answer","text":"Yes. It queries the official DOT Socrata MOTUS datasets directly for insurance filings, authority status, and out-of-service orders instead of scraping deprecated SAFER HTML tables."}},{"@type":"Question","name":"How much does it cost to enrich 1,000 USDOT carriers?","acceptedAnswer":{"@type":"Answer","text":"$3.00 per 1,000 records ($0.003 per carrier) with a $0 start fee. Apify's $5 free monthly credit covers about 1,666 carriers, and Bronze/Silver/Gold tiers receive automatic 10%, 20%, and 30% discounts."}},{"@type":"Question","name":"Can I enrich a single USDOT number from Clay.com?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass dotNumber with flattenForClay: true to receive flat top-level columns for insurance renewal window, authority status, and fleet size without writing nested JSON formulas."}}]}]</script>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap nav-row">
-      <a class="brand" href="../../index.html">Metric<span>Grid</span></a>
-      <nav>
-        <a href="../../index.html#catalog">Actors (10)</a>
-        <a href="../../index.html#pricing">Pricing</a>
-        <a href="../../index.html#mcp">MCP &amp; Skills</a>
-        <a href="../../index.html#guides">Guides</a>
-        <a href="../../llms.txt">llms.txt</a>
-      </nav>
+      <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect width="32" height="32" rx="8" fill="#0d1420" stroke="rgba(45,212,191,0.35)"/>
+  <rect x="6" y="6" width="8" height="8" rx="2" fill="#2dd4bf"/>
+  <rect x="18" y="6" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
+  <rect x="6" y="18" width="8" height="8" rx="2" fill="#14b8a6" fill-opacity="0.4"/>
+  <rect x="18" y="18" width="8" height="8" rx="2" fill="#2dd4bf"/>
+</svg><span>Metric<em>Grid</em></span></a>
+      <div class="nav-right">
+        <nav>
+          <a href="../../index.html#catalog">Actors</a>
+          <a href="../../index.html#pricing">Pricing</a>
+          <a href="../../index.html#mcp">MCP Server</a>
+          <a href="../../index.html#guides">Guides</a>
+          <a href="../../llms.txt">llms.txt</a>
+        </nav>
+        <button class="theme-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      </div>
     </div>
   </header>
   <main class="wrap">
-    <div class="breadcrumb"><a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / FMCSA US DOT + MOTUS</div>
-    <h1>FMCSA US DOT + 2026 MOTUS Insurance</h1>
-    <p class="lead">US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.</p>
-    <div class="badge-row">
-      <span class="badge badge-ok">Verified OK · 22 Dec 2026</span>
-      <span class="badge">metricgrid/fmcsa-dot-carrier-extractor</span>
-      <span class="badge">$3.00 / 1k · $0 start fee</span>
-      <span class="badge">Logistics &amp; SaaS</span>
-    </div>
+    <div class="docs-layout">
+      <aside class="docs-sidebar">
+        <div class="toc-card">
+          <div class="toc-title">On this page</div>
+          <div class="toc-links">
+            <a href="#overview">Overview &amp; Specs</a>
+            <a href="#pricing">Pay-Per-Event Pricing</a>
+            <a href="#examples">Input &amp; Output JSON</a>
+            <a href="#schema">Input Schema (16)</a>
+            <a href="#integrations">API, MCP &amp; Clay</a>
+            <a href="#faq">FAQ</a>
+          </div>
+        </div>
+        <div class="toc-card">
+          <div class="toc-title">Quick Stats</div>
+          <div style="font-size:0.84rem; display:grid; gap:8px;">
+            <div><span style="color:var(--muted)">Base rate:</span> <strong class="price-tag">$3.00 / 1k</strong></div>
+            <div><span style="color:var(--muted)">Start fee:</span> <strong class="price-tag">$0.00</strong></div>
+            <div><span style="color:var(--muted)">$5 free credit:</span> <strong>~1,666 rows</strong></div>
+            <div><span style="color:var(--muted)">Lookup key:</span> <code>dotNumber</code></div>
+          </div>
+          <div style="margin-top:14px;">
+            <a class="btn btn-primary" style="width:100%; justify-content:center;" href="https://apify.com/metricgrid/fmcsa-dot-carrier-extractor">Run on Apify &rarr;</a>
+          </div>
+        </div>
+      </aside>
 
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://apify.com/metricgrid/fmcsa-dot-carrier-extractor">Run on Apify Store</a>
-      <a class="btn" href="#integrations">API, MCP &amp; Clay Snippets</a>
-      <a class="btn" href="#schema">Input Schema (16 fields)</a>
-      <a class="btn" href="../../guides/fmcsa-motus-migration-2026.html">Read Guide</a>
-    </div>
+      <div class="docs-main">
+        <div class="breadcrumb"><a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / FMCSA US DOT + MOTUS</div>
+        <div class="badge-row">
+          <span class="badge badge-ok"><span class="dot dot-pulse"></span>Verified OK · 22 Dec 2026</span>
+          <span class="badge">metricgrid/fmcsa-dot-carrier-extractor</span>
+          <span class="badge">Logistics &amp; SaaS</span>
+        </div>
+        <h1 style="font-size:clamp(1.75rem,3vw,2.45rem);">FMCSA US DOT + 2026 MOTUS Insurance</h1>
+        <p class="lead">US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders.</p>
 
-    <section class="aeo-box" aria-label="Quick technical summary">
-      <strong>Direct Technical Summary</strong>
-      <p style="margin:6px 0 0;">Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals.</p>
-      <div class="aeo-grid">
-        <div class="aeo-kv"><strong>Official Data Sources</strong>FMCSA Motor Carrier Census · DOT Socrata 2026 MOTUS Insurance · FMCSA Authority &amp; Out-of-Service Orders</div>
-        <div class="aeo-kv"><strong>Base Pricing</strong>$0.003/record ($3.00/1k) · $0 start fee</div>
-        <div class="aeo-kv"><strong>API Keys Needed</strong>None (0 government API keys)</div>
-        <div class="aeo-kv"><strong>Single-Row Lookup Key</strong><code>dotNumber</code></div>
-        <div class="aeo-kv"><strong>Billing Event &amp; Delta</strong><code>record-extracted</code> · $0 on unchanged rows</div>
-        <div class="aeo-kv"><strong>Verification Status</strong>Latest Apify canary run succeeded on 22 Dec 2026.</div>
-      </div>
-    </section>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://apify.com/metricgrid/fmcsa-dot-carrier-extractor">Run on Apify Store &rarr;</a>
+          <a class="btn" href="#integrations">Copy API / MCP Snippet</a>
+          <a class="btn" href="../../guides/fmcsa-motus-migration-2026.html">Technical Guide</a>
+        </div>
 
-    <section id="pricing">
-      <h2>Pay-Per-Event Pricing</h2>
-      <p>Billed directly through Apify with a <strong>$0 start fee</strong>, automatic Apify Store tier discounts, and <strong>$0 charge on unchanged records</strong> when using <code>deltaMode</code>. Apify's $5/month free credit covers approximately <strong>1,666 records</strong> on this Actor.</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>PPE Event</th>
-              <th>Free / Starter</th>
-              <th>Bronze (-10%)</th>
-              <th>Silver (-20%)</th>
-              <th>Gold (-30%)</th>
-              <th>Start Fee</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>record-extracted</code></td>
-              <td><strong>$0.003</strong> ($3.00/1k)</td>
-              <td>$0.0027 ($2.70/1k)</td>
-              <td>$0.0024 ($2.40/1k)</td>
-              <td>$0.0021 ($2.10/1k)</td>
-              <td>$0.00</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+        <section id="overview" class="aeo-box" aria-label="Technical summary">
+          <span class="eyebrow" style="margin-bottom:4px;">Direct Technical Summary</span>
+          <p style="margin:4px 0 0; color:var(--text);">Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals.</p>
+          <div class="aeo-grid">
+            <div class="aeo-kv"><strong>Official Sources</strong>FMCSA Motor Carrier Census · DOT Socrata 2026 MOTUS Insurance · FMCSA Authority &amp; Out-of-Service Orders</div>
+            <div class="aeo-kv"><strong>Base Pricing</strong>$0.003/row ($3.00/1k)</div>
+            <div class="aeo-kv"><strong>API Keys Required</strong>None (0 government API keys)</div>
+            <div class="aeo-kv"><strong>Single-Row Key</strong><code>dotNumber</code></div>
+            <div class="aeo-kv"><strong>PPE Event &amp; Delta</strong><code>record-extracted</code> · $0 unchanged</div>
+            <div class="aeo-kv"><strong>Health Check</strong>Latest Apify canary run succeeded on 22 Dec 2026.</div>
+          </div>
+        </section>
 
-    <section id="examples">
-      <h2>Sample Input &amp; Output JSON</h2>
-      <p>Example request payload (with <code>flattenForClay: true</code> where supported so nested signals hoist to flat top-level columns):</p>
-      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
-  &quot;state&quot;: &quot;TX&quot;,
-  &quot;minPowerUnits&quot;: 10,
-  &quot;maxItems&quot;: 25,
-  &quot;includeMotusInsurance&quot;: true,
-  &quot;flattenForClay&quot;: true
-}</code></pre></div>
-      <p>Representative structured output record:</p>
-      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
-  &quot;dotNumber&quot;: &quot;2845120&quot;,
-  &quot;legalName&quot;: &quot;LONE STAR FREIGHT LINES LLC&quot;,
-  &quot;physicalState&quot;: &quot;TX&quot;,
-  &quot;powerUnits&quot;: 42,
-  &quot;drivers&quot;: 48,
-  &quot;authorityStatus&quot;: &quot;ACTIVE&quot;,
-  &quot;bipdInsuranceRequired&quot;: 750000,
-  &quot;bipdInsuranceOnFile&quot;: 1000000,
-  &quot;bipdRenewalDate&quot;: &quot;2027-01-18&quot;,
-  &quot;outOfServiceOrder&quot;: false,
-  &quot;signal_insuranceRenewalWindow&quot;: &quot;WITHIN_30_DAYS&quot;,
-  &quot;signal_carrierRiskTier&quot;: &quot;LOW&quot;
-}</code></pre></div>
-    </section>
+        <section id="pricing" class="section" style="margin-top:40px;">
+          <span class="eyebrow">Transparent Billing</span>
+          <h2>Pay-Per-Event Pricing</h2>
+          <p>Zero monthly subscription and <strong>$0 start fee</strong>. Automatic Apify tier discounts apply at Bronze (-10%), Silver (-20%), and Gold (-30%). Apify's $5/month free credit covers ~<strong>1,666 records</strong>.</p>
+          <div class="table-shell">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PPE Event</th>
+                    <th>Free / Starter</th>
+                    <th>Bronze (-10%)</th>
+                    <th>Silver (-20%)</th>
+                    <th>Gold (-30%)</th>
+                    <th>Start Fee</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>record-extracted</code></td>
+                    <td><strong>$0.003</strong> ($3.00/1k)</td>
+                    <td>$0.0027 ($2.70/1k)</td>
+                    <td>$0.0024 ($2.40/1k)</td>
+                    <td>$0.0021 ($2.10/1k)</td>
+                    <td><strong>$0.00</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
-    <section id="schema">
-      <h2>Auto-Synced Input Parameters</h2>
-      <p>Generated directly from <code>metricgrid/fmcsa-dot-carrier-extractor</code>'s <code>.actor/input_schema.json</code> (v0.2).</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Type</th>
-              <th>Default</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
+        <section id="examples" class="section" style="margin-top:48px;">
+          <span class="eyebrow">Live Payloads</span>
+          <h2>Sample Input &amp; Output JSON</h2>
+          <p>Pass <code>flattenForClay: true</code> (where supported) to hoist nested signals to flat top-level columns.</p>
+          <div class="code-wrap">
+    <div class="code-bar"><span>Input JSON</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>{
+  <span class="tok-k">&quot;state&quot;:</span> <span class="tok-s">&quot;TX&quot;</span>,
+  <span class="tok-k">&quot;minPowerUnits&quot;:</span> <span class="tok-n">10</span>,
+  <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">25</span>,
+  <span class="tok-k">&quot;includeMotusInsurance&quot;:</span> <span class="tok-b">true</span>,
+  <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
+}</code></pre>
+  </div>
+          <div class="code-wrap">
+    <div class="code-bar"><span>Output Record JSON</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>{
+  <span class="tok-k">&quot;dotNumber&quot;:</span> <span class="tok-s">&quot;2845120&quot;</span>,
+  <span class="tok-k">&quot;legalName&quot;:</span> <span class="tok-s">&quot;LONE STAR FREIGHT LINES LLC&quot;</span>,
+  <span class="tok-k">&quot;physicalState&quot;:</span> <span class="tok-s">&quot;TX&quot;</span>,
+  <span class="tok-k">&quot;powerUnits&quot;:</span> <span class="tok-n">42</span>,
+  <span class="tok-k">&quot;drivers&quot;:</span> <span class="tok-n">48</span>,
+  <span class="tok-k">&quot;authorityStatus&quot;:</span> <span class="tok-s">&quot;ACTIVE&quot;</span>,
+  <span class="tok-k">&quot;bipdInsuranceRequired&quot;:</span> <span class="tok-n">750000</span>,
+  <span class="tok-k">&quot;bipdInsuranceOnFile&quot;:</span> <span class="tok-n">1000000</span>,
+  <span class="tok-k">&quot;bipdRenewalDate&quot;:</span> <span class="tok-s">&quot;2027-01-18&quot;</span>,
+  <span class="tok-k">&quot;outOfServiceOrder&quot;:</span> <span class="tok-b">false</span>,
+  <span class="tok-k">&quot;signal_insuranceRenewalWindow&quot;:</span> <span class="tok-s">&quot;WITHIN_30_DAYS&quot;</span>,
+  <span class="tok-k">&quot;signal_carrierRiskTier&quot;:</span> <span class="tok-s">&quot;LOW&quot;</span>
+}</code></pre>
+  </div>
+        </section>
+
+        <section id="schema" class="section" style="margin-top:48px;">
+          <span class="eyebrow">Auto-Synced Schema</span>
+          <h2>Input Parameters (16 fields)</h2>
+          <p>Synced straight from <code>metricgrid/fmcsa-dot-carrier-extractor</code>'s <code>.actor/input_schema.json</code> (v0.2).</p>
+          <div class="table-shell">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Default</th>
+                    <th>Description</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
         <td><code>phyState</code></td>
         <td><code>string</code></td>
         <td>—</td>
@@ -224,94 +274,138 @@
         <td><code>false</code></td>
         <td>Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.</td>
       </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
 
-    <section id="integrations">
-      <h2>Copy-Paste Integrations (REST API, MCP, Clay &amp; n8n)</h2>
-      <h3>1. Apify Synchronous REST API (cURL / n8n HTTP Request)</h3>
-      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~fmcsa-dot-carrier-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
+        <section id="integrations" class="section" style="margin-top:48px;">
+          <span class="eyebrow">Copy &amp; Ship</span>
+          <h2>REST API, MCP, Clay &amp; n8n Integrations</h2>
+          <div data-tab-group>
+            <div class="tab-strip">
+              <button class="tab-btn active" type="button" data-tab-target="curl">REST API (cURL)</button>
+              <button class="tab-btn" type="button" data-tab-target="mcp">MCP Server</button>
+              <button class="tab-btn" type="button" data-tab-target="clay">Clay.com</button>
+              <button class="tab-btn" type="button" data-tab-target="n8n">n8n HTTP</button>
+            </div>
+            <div class="tab-panel active" data-tab-panel="curl"><div class="code-wrap">
+    <div class="code-bar"><span>Bash · Synchronous Apify API</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~fmcsa-dot-carrier-extractor/run-sync-get-dataset-items?token=YOUR_APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;state&quot;:&quot;TX&quot;,&quot;minPowerUnits&quot;:10,&quot;maxItems&quot;:25,&quot;includeMotusInsurance&quot;:true,&quot;flattenForClay&quot;:true}'</code></pre></div>
-      <h3>2. Claude, Cursor &amp; Windsurf via <code>@metricgrid/mcp-server</code></h3>
-      <p>Install the open-source MIT MCP server (<code>@metricgrid/mcp-server@0.2.1</code>) to call MetricGrid Actors as native AI agent tools:</p>
-      <div class="code-wrap"><button class="copy-btn" type="button">Copy</button><pre><code>{
-  &quot;mcpServers&quot;: {
-    &quot;metricgrid&quot;: {
-      &quot;command&quot;: &quot;npx&quot;,
-      &quot;args&quot;: [&quot;-y&quot;, &quot;@metricgrid/mcp-server&quot;],
-      &quot;env&quot;: {
-        &quot;APIFY_TOKEN&quot;: &quot;YOUR_APIFY_TOKEN&quot;
+  -d '{&quot;state&quot;:&quot;TX&quot;,&quot;minPowerUnits&quot;:10,&quot;maxItems&quot;:25,&quot;includeMotusInsurance&quot;:true,&quot;flattenForClay&quot;:true}'</code></pre>
+  </div></div>
+            <div class="tab-panel hidden" data-tab-panel="mcp"><div class="code-wrap">
+    <div class="code-bar"><span>Claude / Cursor / Windsurf · @metricgrid/mcp-server</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>{
+  <span class="tok-k">&quot;mcpServers&quot;:</span> {
+    <span class="tok-k">&quot;metricgrid&quot;:</span> {
+      <span class="tok-k">&quot;command&quot;:</span> <span class="tok-s">&quot;npx&quot;</span>,
+      <span class="tok-k">&quot;args&quot;:</span> [
+        <span class="tok-s">&quot;-y&quot;</span>,
+        <span class="tok-s">&quot;@metricgrid/mcp-server&quot;</span>
+      ],
+      <span class="tok-k">&quot;env&quot;:</span> {
+        <span class="tok-k">&quot;APIFY_TOKEN&quot;:</span> <span class="tok-s">&quot;YOUR_APIFY_TOKEN&quot;</span>
       }
     }
   }
-}</code></pre></div>
-      <h3>3. Who Uses This Actor</h3>
-      <ul>
-        <li>Commercial trucking insurance brokers</li>
-        <li>Freight brokerages &amp; 3PL carrier onboarding</li>
-        <li>Fleet software &amp; fuel-card sales teams</li>
-      </ul>
-    </section>
+}</code></pre>
+  </div></div>
+            <div class="tab-panel hidden" data-tab-panel="clay"><div class="code-wrap">
+    <div class="code-bar"><span>Clay HTTP Enrichment Body (flattenForClay: true)</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>{
+  <span class="tok-k">&quot;state&quot;:</span> <span class="tok-s">&quot;TX&quot;</span>,
+  <span class="tok-k">&quot;minPowerUnits&quot;:</span> <span class="tok-n">10</span>,
+  <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">25</span>,
+  <span class="tok-k">&quot;includeMotusInsurance&quot;:</span> <span class="tok-b">true</span>,
+  <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
+}</code></pre>
+  </div></div>
+            <div class="tab-panel hidden" data-tab-panel="n8n"><div class="code-wrap">
+    <div class="code-bar"><span>n8n HTTP Request Node Config</span><button class="copy-btn" type="button">Copy</button></div>
+    <pre><code>{
+  <span class="tok-k">&quot;method&quot;:</span> <span class="tok-s">&quot;POST&quot;</span>,
+  <span class="tok-k">&quot;url&quot;:</span> <span class="tok-s">&quot;https://api.apify.com/v2/acts/metricgrid~fmcsa-dot-carrier-extractor/run-sync-get-dataset-items&quot;</span>,
+  <span class="tok-k">&quot;qs&quot;:</span> {
+    <span class="tok-k">&quot;token&quot;:</span> <span class="tok-s">&quot;={{$credentials.apifyToken}}&quot;</span>
+  },
+  <span class="tok-k">&quot;body&quot;:</span> {
+    <span class="tok-k">&quot;state&quot;:</span> <span class="tok-s">&quot;TX&quot;</span>,
+    <span class="tok-k">&quot;minPowerUnits&quot;:</span> <span class="tok-n">10</span>,
+    <span class="tok-k">&quot;maxItems&quot;:</span> <span class="tok-n">25</span>,
+    <span class="tok-k">&quot;includeMotusInsurance&quot;:</span> <span class="tok-b">true</span>,
+    <span class="tok-k">&quot;flattenForClay&quot;:</span> <span class="tok-b">true</span>
+  }
+}</code></pre>
+  </div></div>
+          </div>
+          <h3 style="margin-top:24px;">Built For</h3>
+          <div class="chip-row" style="margin-top:8px;">
+            <span class="chip">Commercial trucking insurance brokers</span><span class="chip">Freight brokerages &amp; 3PL carrier onboarding</span><span class="chip">Fleet software &amp; fuel-card sales teams</span>
+          </div>
+        </section>
 
-    <section id="faq">
-      <h2>Frequently Asked Questions</h2>
-      <div class="faq-list">
-        <div class="faq-item">
-          <h3>Does this work after the 2026 FMCSA SAFER to MOTUS migration?</h3>
-          <p>Yes. It queries the official DOT Socrata MOTUS datasets directly for insurance filings, authority status, and out-of-service orders instead of scraping deprecated SAFER HTML tables.</p>
-        </div>
-        <div class="faq-item">
-          <h3>How much does it cost to enrich 1,000 USDOT carriers?</h3>
-          <p>$3.00 per 1,000 records ($0.003 per carrier) with a $0 start fee. Apify's $5 free monthly credit covers about 1,666 carriers, and Bronze/Silver/Gold tiers receive automatic 10%, 20%, and 30% discounts.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Can I enrich a single USDOT number from Clay.com?</h3>
-          <p>Yes. Pass dotNumber with flattenForClay: true to receive flat top-level columns for insurance renewal window, authority status, and fleet size without writing nested JSON formulas.</p>
-        </div>
-      </div>
-    </section>
+        <section id="faq" class="section" style="margin-top:48px;">
+          <span class="eyebrow">Answers</span>
+          <h2>Frequently Asked Questions</h2>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Does this work after the 2026 FMCSA SAFER to MOTUS migration?</summary>
+              <p>Yes. It queries the official DOT Socrata MOTUS datasets directly for insurance filings, authority status, and out-of-service orders instead of scraping deprecated SAFER HTML tables.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How much does it cost to enrich 1,000 USDOT carriers?</summary>
+              <p>$3.00 per 1,000 records ($0.003 per carrier) with a $0 start fee. Apify's $5 free monthly credit covers about 1,666 carriers, and Bronze/Silver/Gold tiers receive automatic 10%, 20%, and 30% discounts.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I enrich a single USDOT number from Clay.com?</summary>
+              <p>Yes. Pass dotNumber with flattenForClay: true to receive flat top-level columns for insurance renewal window, authority status, and fleet size without writing nested JSON formulas.</p>
+            </details>
+          </div>
+        </section>
 
-    <section>
-      <h2>Related MetricGrid Actors</h2>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <span class="badge badge-ok">Live v0.2</span>
-            <h3><a href="../sec-form-d-funding-extractor/index.html">SEC Form D Startups</a></h3>
-            <p>Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
+        <section class="section" style="margin-top:48px;">
+          <h2>Related Actors</h2>
+          <div class="grid-3">
+            <article class="card actor-card">
+              <div>
+                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
+                <h3><a href="../sec-form-d-funding-extractor/index.html">SEC Form D Startups</a></h3>
+                <p>Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price-tag">$3.00 / 1k</span>
+                <a href="../sec-form-d-funding-extractor/index.html">Docs &rarr;</a>
+              </div>
+            </article>
+            <article class="card actor-card">
+              <div>
+                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
+                <h3><a href="../sam-gov-contracts-extractor/index.html">SAM.gov + USAspending</a></h3>
+                <p>Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price-tag">$2.50 / 1k</span>
+                <a href="../sam-gov-contracts-extractor/index.html">Docs &rarr;</a>
+              </div>
+            </article>
+            <article class="card actor-card">
+              <div>
+                <span class="badge badge-ok" style="margin-bottom:10px;">Live v0.2</span>
+                <h3><a href="../eu-uk-public-tenders-extractor/index.html">EU TED &amp; UK Tenders</a></h3>
+                <p>Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values.</p>
+              </div>
+              <div class="card-footer">
+                <span class="price-tag">$4.00 / 1k</span>
+                <a href="../eu-uk-public-tenders-extractor/index.html">Docs &rarr;</a>
+              </div>
+            </article>
           </div>
-          <div class="card-footer">
-            <span class="price-tag">$3.00 / 1k</span>
-            <a href="../sec-form-d-funding-extractor/index.html">View docs &rarr;</a>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <span class="badge badge-ok">Live v0.2</span>
-            <h3><a href="../sam-gov-contracts-extractor/index.html">SAM.gov + USAspending</a></h3>
-            <p>Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
-          </div>
-          <div class="card-footer">
-            <span class="price-tag">$2.50 / 1k</span>
-            <a href="../sam-gov-contracts-extractor/index.html">View docs &rarr;</a>
-          </div>
-        </div>
-        <div class="card">
-          <div>
-            <span class="badge badge-ok">Live v0.2</span>
-            <h3><a href="../eu-uk-public-tenders-extractor/index.html">EU TED &amp; UK Tenders</a></h3>
-            <p>Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values.</p>
-          </div>
-          <div class="card-footer">
-            <span class="price-tag">$4.00 / 1k</span>
-            <a href="../eu-uk-public-tenders-extractor/index.html">View docs &rarr;</a>
-          </div>
-        </div>
+        </section>
       </div>
-    </section>
+    </div>
   </main>
   <footer>
     <div class="wrap footer-row">
