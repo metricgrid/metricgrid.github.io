@@ -19,138 +19,140 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"EU & Global KYB, VAT & Sanctions Verifier","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/","description":"Accepts messy EU VAT IDs, LEIs, registry numbers, or company names, routes each query across official national registries + GLEIF + EU VIES + OFAC/EU sanctions with fuzzy accent/suffix matching, and outputs an audit-ready PASS / REVIEW / FAIL verdict.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.02","priceCurrency":"USD","description":"$20.00 per 1,000 company-verified events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"EU & Global KYB + Sanctions","item":"https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens when EU VIES returns MS_UNAVAILABLE or MS_MAX_CONCURRENT_REQ?","acceptedAnswer":{"@type":"Answer","text":"Unlike naive VAT checkers that throw an error or mark a real customer as invalid, this Actor retries once after 1,500ms and then sets vies.status = \"UNAVAILABLE\" with verdict = \"REVIEW\" (VIES_UNAVAILABLE_RETRY)—never a false FAIL."}},{"@type":"Question","name":"Which registries and sanctions lists are checked in one call?","acceptedAnswer":{"@type":"Answer","text":"EU VIES, GLEIF LEI, France SIRENE, Norway Brreg (including all 3 insolvency flags), Finland PRH YTJ v3, plus US OFAC SDN and the EU Consolidated Sanctions CSV with accent and legal-suffix normalization."}},{"@type":"Question","name":"How is it priced?","acceptedAnswer":{"@type":"Answer","text":"$0.02 per verified company ($20 per 1,000) with a $0 start fee, 10/20/30% Apify tier discounts, and $0 on unchanged companies in deltaMode."}}]}]}</script>
 </head>
 <body>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="2" fill="#141413"/><rect x="6" y="6" width="8" height="8" fill="#f6f5f0"/><rect x="18" y="6" width="8" height="8" fill="#0d5c55"/><rect x="6" y="18" width="8" height="8" fill="#73716b"/><rect x="18" y="18" width="8" height="8" fill="#f6f5f0"/></svg>MetricGrid</a>
-    <nav class="nav-links" aria-label="Primary">
-      <a href="../../index.html#catalog">Actors</a>
-      <a href="../../index.html#pricing">Pricing</a>
-      <a href="../../index.html#mcp">MCP Server</a>
-      <a href="../../index.html#guides">Guides</a>
-      <a href="../../llms.txt">llms.txt</a>
-      <a class="nav-ext" href="https://apify.com/metricgrid" target="_blank" rel="noopener">Apify Store ↗</a>
+<div class="shell">
+  <div class="mobile-bar">
+  <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#18181B"/><rect x="7" y="7" width="7.5" height="7.5" rx="1.5" fill="#FFFFFF"/><rect x="17.5" y="7" width="7.5" height="7.5" rx="1.5" fill="#A1A1AA"/><rect x="7" y="17.5" width="7.5" height="7.5" rx="1.5" fill="#A1A1AA"/><rect x="17.5" y="17.5" width="7.5" height="7.5" rx="1.5" fill="#FFFFFF"/></svg>MetricGrid</a>
+  <a class="btn btn-primary" style="height:32px;padding:0 12px;font-size:12.5px;" href="https://apify.com/metricgrid" target="_blank" rel="noopener">Apify Store ↗</a>
+</div>
+<aside class="sidebar">
+  <a class="brand" href="../../index.html"><svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#18181B"/><rect x="7" y="7" width="7.5" height="7.5" rx="1.5" fill="#FFFFFF"/><rect x="17.5" y="7" width="7.5" height="7.5" rx="1.5" fill="#A1A1AA"/><rect x="7" y="17.5" width="7.5" height="7.5" rx="1.5" fill="#A1A1AA"/><rect x="17.5" y="17.5" width="7.5" height="7.5" rx="1.5" fill="#FFFFFF"/></svg>MetricGrid</a>
+
+  <div>
+    <div class="side-group-label">Overview</div>
+    <nav class="side-nav" aria-label="Main">
+      <a class="side-link" href="../../index.html#catalog"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Actors</span></span><span class="side-count">10</span></a>
+      <a class="side-link" href="../../index.html#pricing"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span>Pricing</span></span></a>
+      <a class="side-link" href="../../index.html#mcp"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9z"/></svg><span>MCP Server</span></span></a>
+      <a class="side-link" href="../../index.html#guides"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Guides</span></span><span class="side-count">5</span></a>
+      <a class="side-link" href="../../llms.txt"><span class="side-link-left"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><span>llms.txt</span></span></a>
     </nav>
   </div>
-</header>
 
-<main class="wrap">
-  <nav class="breadcrumb" aria-label="Breadcrumb">
-    <a href="../../index.html">MetricGrid</a> / <a href="../../index.html#catalog">Actors</a> / EU &amp; Global KYB + Sanctions
-  </nav>
+  <div>
+    <div class="side-group-label">Live Actors (5)</div>
+    <nav class="side-nav" aria-label="Live Actors">
+      <a class="side-link" href="../../actors/fmcsa-dot-carrier-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">FMCSA US DOT + MOTUS</span></a>
+      <a class="side-link" href="../../actors/sec-form-d-funding-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">SEC Form D Startups</span></a>
+      <a class="side-link" href="../../actors/sam-gov-contracts-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">SAM.gov + USAspending</span></a>
+      <a class="side-link" href="../../actors/eu-uk-public-tenders-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">EU TED &amp; UK Tenders</span></a>
+      <a class="side-link" href="../../actors/uk-companies-house-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">UK Companies House + Gazette</span></a>
+    </nav>
+  </div>
 
-  <div class="doc-grid">
-    <aside class="doc-rail">
-      <div class="rail-block">
-        <div class="rail-title">On This Page</div>
-        <nav class="rail-nav">
-          <a href="#overview">Specification</a>
-          <a href="#pricing">Pay-Per-Event Pricing</a>
-          <a href="#examples">Input &amp; Output JSON</a>
-          <a href="#integrate">API, MCP &amp; Clay</a>
-          <a href="#schema">Input Schema (11)</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-      </div>
-      <div class="rail-block">
-        <div class="rail-title">At a Glance</div>
-        <div class="rail-kv"><span>Status</span><strong>Jan 22</strong></div>
-        <div class="rail-kv"><span>Base rate</span><strong>$20.00 / 1k</strong></div>
-        <div class="rail-kv"><span>Start fee</span><strong>$0.00</strong></div>
-        <div class="rail-kv"><span>$5 credit</span><strong>~250 rows</strong></div>
-        <div class="rail-kv"><span>Lookup key</span><strong>queries</strong></div>
-        <div style="margin-top:16px;">
-          <a class="btn btn-secondary btn-sm" style="width:100%;" href="#integrate">Preview API &amp; MCP</a>
+  <div>
+    <div class="side-group-label">Launching Jan 22 (5)</div>
+    <nav class="side-nav" aria-label="Upcoming Actors">
+      <a class="side-link active" href="../../actors/eu-global-kyb-sanctions-verifier/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">EU &amp; Global KYB + Sanctions</span></a>
+      <a class="side-link" href="../../actors/us-nonprofit-990-grants-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">US Nonprofits 990 + Grants</span></a>
+      <a class="side-link" href="../../actors/sec-8k-material-events-radar/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">SEC 8-K Material Events</span></a>
+      <a class="side-link" href="../../actors/biotech-medtech-clinical-fda-radar/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Biotech Trials + FDA Radar</span></a>
+      <a class="side-link" href="../../actors/shopify-app-store-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Shopify App Store</span></a>
+    </nav>
+  </div>
+
+  <div class="side-footer">
+    <a class="side-link" href="https://apify.com/metricgrid" target="_blank" rel="noopener"><span>Apify Store</span><span>↗</span></a>
+    <a class="side-link" href="https://www.npmjs.com/package/@metricgrid/mcp-server" target="_blank" rel="noopener"><span>npm MCP Package</span><span>↗</span></a>
+    <a class="side-link" href="https://github.com/metricgrid" target="_blank" rel="noopener"><span>GitHub</span><span>↗</span></a>
+  </div>
+</aside>
+
+  <main class="workspace">
+    <div class="back-row">
+      <a class="back-link" href="../../index.html">← All Actors</a>
+      <span class="status-tag status-soon">Launching Jan 22</span>
+    </div>
+
+    <div class="detail-grid">
+      <!-- Left Summary Card (Squire Order-card style) -->
+      <aside class="card">
+        <div class="summary-label">Base Rate (Pay-Per-Event)</div>
+        <div class="summary-price">$20.00 <span style="font-size:14px;font-weight:500;color:var(--muted);">/ 1k</span></div>
+
+        <div class="kv-list">
+          <div class="kv-row"><span>Actor Slug</span><strong><code>eu-global-kyb-sanctions-verifier</code></strong></div>
+          <div class="kv-row"><span>Category</span><strong>Compliance &amp; KYB</strong></div>
+          <div class="kv-row"><span>Start Fee</span><strong>$0.00</strong></div>
+          <div class="kv-row"><span>Per Record</span><strong>$0.0200</strong></div>
+          <div class="kv-row"><span>$5 Free Credit</span><strong>~250 rows</strong></div>
+          <div class="kv-row"><span>PPE Event</span><strong><code>company-verified</code></strong></div>
+          <div class="kv-row"><span>Single-Row Key</span><strong><code>queries</code></strong></div>
+          <div class="kv-row"><span>API Keys</span><strong>None (6 free official registries + sanctions)</strong></div>
         </div>
-      </div>
-    </aside>
 
-    <article class="doc-main">
-      <div id="overview">
-        <div class="doc-meta-strip">
-          <span class="status-tag status-soon">Launching Jan 22</span>
-          <span>metricgrid/eu-global-kyb-sanctions-verifier</span>
-          <span>·</span>
-          <span>Compliance &amp; KYB</span>
+        <div class="btn-stack">
+          <a class="btn btn-primary btn-full" href="#integrate">Launching Jan 22 — Preview API</a>
+          <a class="btn btn-secondary btn-full" href="#integrate">Copy REST / MCP Snippet</a>
         </div>
-        <h1>EU &amp; Global KYB, VAT &amp; Sanctions Verifier</h1>
-        <p class="doc-lead">One-call European &amp; global KYB verification returning a deterministic PASS / REVIEW / FAIL verdict with audit proof and VIES downtime protection.</p>
-        <div class="hero-actions" style="margin-bottom:0;">
-          <a class="btn btn-primary" href="#integrate">Launching Jan 22, 2027 — Preview API</a>
-          <a class="btn btn-secondary" href="#integrate">Copy REST / MCP Snippet</a>
-        </div>
+      </aside>
 
-        <section class="spec-sheet" aria-label="Technical Specification">
-          <div class="spec-sheet-top">
-            <div class="eyebrow" style="margin-bottom:0;">Direct Technical Summary</div>
-            <p>Accepts messy EU VAT IDs, LEIs, registry numbers, or company names, routes each query across official national registries + GLEIF + EU VIES + OFAC/EU sanctions with fuzzy accent/suffix matching, and outputs an audit-ready PASS / REVIEW / FAIL verdict.</p>
+      <!-- Right Modular Cards Column -->
+      <div class="card-stack">
+        <section class="card">
+          <h1 class="page-title" style="font-size:22px;">EU &amp; Global KYB, VAT &amp; Sanctions Verifier</h1>
+          <p class="page-desc" style="margin-bottom:14px;">One-call European &amp; global KYB verification returning a deterministic PASS / REVIEW / FAIL verdict with audit proof and VIES downtime protection.</p>
+          <p style="margin:0 0 14px;color:var(--ink);font-size:14px;line-height:1.6;">Accepts messy EU VAT IDs, LEIs, registry numbers, or company names, routes each query across official national registries + GLEIF + EU VIES + OFAC/EU sanctions with fuzzy accent/suffix matching, and outputs an audit-ready PASS / REVIEW / FAIL verdict.</p>
+          <div class="summary-label">Official Sources</div>
+          <div class="source-chips">
+            <span class="source-chip">EU VIES VAT REST</span><span class="source-chip">GLEIF LEI API</span><span class="source-chip">France SIRENE</span><span class="source-chip">Norway Brreg</span><span class="source-chip">Finland PRH YTJ v3</span><span class="source-chip">OFAC SDN &amp; EU Consolidated Sanctions</span>
           </div>
-          <div class="spec-grid">
-            <div class="spec-cell">
-              <div class="spec-k">Official Sources</div>
-              <div class="spec-v">EU VIES VAT REST · GLEIF LEI API · France SIRENE · Norway Brreg · Finland PRH YTJ v3 · OFAC SDN &amp; EU Consolidated Sanctions</div>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted);"><strong>Verification:</strong> Live-verified against FR SIRENE, NO Brreg, FI PRH YTJ, GLEIF LEI, EU VIES, and OFAC/EU sanctions.</p>
+        </section>
+
+        <section id="pricing" class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Pay-Per-Event Pricing Tiers</h2>
+              <p class="card-sub">$0.00 start fee · $0 on unchanged deltaMode rows · automatic Apify volume discounts.</p>
             </div>
-            <div class="spec-cell">
-              <div class="spec-k">Base Pricing</div>
-              <div class="spec-v tnum">$0.0200/row ($20.00/1k)</div>
-            </div>
-            <div class="spec-cell">
-              <div class="spec-k">API Keys Required</div>
-              <div class="spec-v">None (6 free official registries + sanctions)</div>
-            </div>
-            <div class="spec-cell">
-              <div class="spec-k">Single-Row Key</div>
-              <div class="spec-v"><code>queries</code></div>
-            </div>
-            <div class="spec-cell">
-              <div class="spec-k">PPE Event &amp; Delta</div>
-              <div class="spec-v"><code>company-verified</code> · $0 unchanged</div>
-            </div>
-            <div class="spec-cell">
-              <div class="spec-k">Verification</div>
-              <div class="spec-v">Live-verified against FR SIRENE, NO Brreg, FI PRH YTJ, GLEIF LEI, EU VIES, and OFAC/EU sanctions.</div>
-            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>PPE Event</th>
+                  <th class="num">Free / Starter</th>
+                  <th class="num">Bronze (−10%)</th>
+                  <th class="num">Silver (−20%)</th>
+                  <th class="num">Gold (−30%)</th>
+                  <th class="num">Start Fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>company-verified</code></td>
+                  <td class="num"><div>$20.00 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0200/row</div></td>
+                  <td class="num"><div>$18.00 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0180/row</div></td>
+                  <td class="num"><div>$16.00 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0160/row</div></td>
+                  <td class="num"><div>$14.00 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0140/row</div></td>
+                  <td class="num">$0.00</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
-      </div>
 
-      <section id="pricing" class="doc-section">
-        <div class="eyebrow">01 / Billing</div>
-        <h2>Pay-Per-Event Pricing</h2>
-        <p>Zero monthly subscription and $0.00 start fee. Apify applies Bronze (−10%), Silver (−20%), and Gold (−30%) discounts automatically. Apify's $5/month free credit covers ~250 rows.</p>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>PPE Event</th>
-                <th class="num">Free / Starter</th>
-                <th class="num">Bronze (−10%)</th>
-                <th class="num">Silver (−20%)</th>
-                <th class="num">Gold (−30%)</th>
-                <th class="num">Start Fee</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>company-verified</code></td>
-                <td class="num">$0.0200 ($20.00/1k)</td>
-                <td class="num">$0.0180 ($18.00/1k)</td>
-                <td class="num">$0.0160 ($16.00/1k)</td>
-                <td class="num">$0.0140 ($14.00/1k)</td>
-                <td class="num">$0.00</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="examples" class="doc-section">
-        <div class="eyebrow">02 / Data Specimen</div>
-        <h2>Sample Input &amp; Output JSON</h2>
-        <p>Typical single-call request and structured record returned to the Apify dataset or sync HTTP response.</p>
-        <div class="two-col">
-          <div class="code-sheet">
-            <div class="code-sheet-head"><span>Input JSON</span><button class="copy-btn" type="button" data-copy-target="in-json">Copy</button></div>
-            <pre id="in-json">{
+        <section id="examples" class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Sample Input &amp; Output JSON</h2>
+              <p class="card-sub">Single-call request and structured record returned to your dataset.</p>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="code-box" style="margin-top:0;">
+              <div class="code-box-head"><span>Input JSON</span><button class="copy-btn" type="button" data-copy-target="in-json">Copy</button></div>
+              <pre id="in-json">{
   <span class="jk">&quot;queries&quot;</span>: [
     <span class="js">&quot;FR40303265045&quot;</span>,
     <span class="js">&quot;NO:923609016&quot;</span>,
@@ -159,10 +161,10 @@
   ],
   <span class="jk">&quot;flattenForClay&quot;</span>: <span class="jb">true</span>
 }</pre>
-          </div>
-          <div class="code-sheet">
-            <div class="code-sheet-head"><span>Output JSON</span><button class="copy-btn" type="button" data-copy-target="out-json">Copy</button></div>
-            <pre id="out-json">{
+            </div>
+            <div class="code-box" style="margin-top:0;">
+              <div class="code-box-head"><span>Output JSON</span><button class="copy-btn" type="button" data-copy-target="out-json">Copy</button></div>
+              <pre id="out-json">{
   <span class="jk">&quot;inputQuery&quot;</span>: <span class="js">&quot;FR40303265045&quot;</span>,
   <span class="jk">&quot;legalName&quot;</span>: <span class="js">&quot;SODIMAS&quot;</span>,
   <span class="jk">&quot;primaryRegistry&quot;</span>: <span class="js">&quot;FR_SIRENE&quot;</span>,
@@ -173,31 +175,34 @@
   <span class="jk">&quot;readyToInvoice&quot;</span>: <span class="jb">true</span>,
   <span class="jk">&quot;auditTimestampUtc&quot;</span>: <span class="js">&quot;2026-12-22T10:25:00Z&quot;</span>
 }</pre>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="integrate" class="doc-section" data-tab-group>
-        <div class="eyebrow">03 / Integration</div>
-        <h2>REST API, MCP, Clay &amp; n8n</h2>
-        <p>Call synchronously via Apify's HTTP endpoint, connect through <code>@metricgrid/mcp-server</code>, or wire directly into a Clay or n8n HTTP node.</p>
-        <div class="tab-bar">
-          <button class="stab active" type="button" data-tab="curl">REST / cURL</button>
-          <button class="stab" type="button" data-tab="mcp">MCP (Claude / Cursor)</button>
-          <button class="stab" type="button" data-tab="clay">Clay &amp; n8n</button>
-        </div>
-        <div class="tab-panel active" data-panel="curl">
-          <div class="code-sheet">
-            <div class="code-sheet-head"><span>Apify Sync Run Endpoint</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
-            <pre id="snip-curl">curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~eu-global-kyb-sanctions-verifier/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
+        <section id="integrate" class="card" data-tab-group>
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">REST API, MCP, Clay &amp; n8n</h2>
+              <p class="card-sub">Copy-paste snippets ready for sync HTTP, MCP agents, or workflow tools.</p>
+            </div>
+            <div class="seg-tabs">
+              <button class="stab active" type="button" data-tab="curl">REST / cURL</button>
+              <button class="stab" type="button" data-tab="mcp">MCP</button>
+              <button class="stab" type="button" data-tab="clay">Clay &amp; n8n</button>
+            </div>
+          </div>
+          <div class="tab-panel active" data-panel="curl">
+            <div class="code-box" style="margin-top:0;">
+              <div class="code-box-head"><span>Apify Sync Run Endpoint</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
+              <pre id="snip-curl">curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~eu-global-kyb-sanctions-verifier/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
   -d '{&quot;queries&quot;:[&quot;FR40303265045&quot;,&quot;NO:923609016&quot;,&quot;FI:0112038-9&quot;,&quot;529900S21EQ1BO4ESM68&quot;],&quot;flattenForClay&quot;:true}'</pre>
+            </div>
           </div>
-        </div>
-        <div class="tab-panel" data-panel="mcp">
-          <div class="code-sheet">
-            <div class="code-sheet-head"><span>@metricgrid/mcp-server Tool Call</span><button class="copy-btn" type="button" data-copy-target="snip-mcp">Copy</button></div>
-            <pre id="snip-mcp">// Run via @metricgrid/mcp-server in Claude Desktop or Cursor
+          <div class="tab-panel" data-panel="mcp">
+            <div class="code-box" style="margin-top:0;">
+              <div class="code-box-head"><span>@metricgrid/mcp-server Tool Call</span><button class="copy-btn" type="button" data-copy-target="snip-mcp">Copy</button></div>
+              <pre id="snip-mcp">// Run via @metricgrid/mcp-server in Claude Desktop or Cursor
 {
   &quot;tool&quot;: &quot;eu_global_kyb_verify&quot;,
   &quot;arguments&quot;: {
@@ -210,35 +215,38 @@
       &quot;flattenForClay&quot;: true
   }
 }</pre>
+            </div>
           </div>
-        </div>
-        <div class="tab-panel" data-panel="clay">
-          <div class="code-sheet">
-            <div class="code-sheet-head"><span>Clay HTTP Enrichment / n8n HTTP Request</span><button class="copy-btn" type="button" data-copy-target="snip-clay">Copy</button></div>
-            <pre id="snip-clay">// Clay HTTP API Enrichment / n8n HTTP Request Node
+          <div class="tab-panel" data-panel="clay">
+            <div class="code-box" style="margin-top:0;">
+              <div class="code-box-head"><span>Clay HTTP Enrichment / n8n HTTP Request</span><button class="copy-btn" type="button" data-copy-target="snip-clay">Copy</button></div>
+              <pre id="snip-clay">// Clay HTTP API Enrichment / n8n HTTP Request Node
 Method: POST
 URL:    https://api.apify.com/v2/acts/metricgrid~eu-global-kyb-sanctions-verifier/run-sync-get-dataset-items?token={{APIFY_TOKEN}}
 Header: Content-Type: application/json
 Body:   {&quot;queries&quot;:[&quot;FR40303265045&quot;,&quot;NO:923609016&quot;,&quot;FI:0112038-9&quot;,&quot;529900S21EQ1BO4ESM68&quot;],&quot;flattenForClay&quot;:true}</pre>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="schema" class="doc-section">
-        <div class="eyebrow">04 / Auto-Synced Schema</div>
-        <h2>Input Schema (11 Fields)</h2>
-        <p>Generated directly from this Actor's repository <code>.actor/input_schema.json</code>.</p>
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Field</th>
-                <th>Type</th>
-                <th>Default</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody><tr>
+        <section id="schema" class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Input Schema (11 Fields)</h2>
+              <p class="card-sub">Auto-synced from <code>.actor/input_schema.json</code>.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Field</th>
+                  <th>Type</th>
+                  <th>Default</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody><tr>
         <td><code>queries</code></td>
         <td>array</td>
         <td><code>null</code></td>
@@ -304,14 +312,17 @@ Body:   {&quot;queries&quot;:[&quot;FR40303265045&quot;,&quot;NO:923609016&quot;
         <td><code>false</code></td>
         <td>Hoists verdict, reason codes, VAT validity, sanctions status, and registry proof URLs into top-level scalar columns.</td>
       </tr></tbody>
-          </table>
-        </div>
-      </section>
+            </table>
+          </div>
+        </section>
 
-      <section id="faq" class="doc-section">
-        <div class="eyebrow">05 / Reference FAQ</div>
-        <h2>Frequently Asked Questions</h2>
-        <div class="faq-list"><details class="faq-item" open>
+        <section id="faq" class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Frequently Asked Questions</h2>
+            </div>
+          </div>
+          <div><details class="faq-item" open>
         <summary>What happens when EU VIES returns MS_UNAVAILABLE or MS_MAX_CONCURRENT_REQ?</summary>
         <p>Unlike naive VAT checkers that throw an error or mark a real customer as invalid, this Actor retries once after 1,500ms and then sets vies.status = &quot;UNAVAILABLE&quot; with verdict = &quot;REVIEW&quot; (VIES_UNAVAILABLE_RETRY)—never a false FAIL.</p>
       </details>
@@ -323,24 +334,11 @@ Body:   {&quot;queries&quot;:[&quot;FR40303265045&quot;,&quot;NO:923609016&quot;
         <summary>How is it priced?</summary>
         <p>$0.02 per verified company ($20 per 1,000) with a $0 start fee, 10/20/30% Apify tier discounts, and $0 on unchanged companies in deltaMode.</p>
       </details></div>
-      </section>
-    </article>
-  </div>
-</main>
-
-<footer>
-  <div class="footer-inner">
-    <div>MetricGrid · Public-record B2B data pipelines for Apify, Clay, n8n, and MCP · Updated 22 Dec 2026</div>
-    <div class="footer-links">
-      <a href="https://apify.com/metricgrid" target="_blank" rel="noopener">Apify Store</a>
-      <a href="https://www.npmjs.com/package/@metricgrid/mcp-server" target="_blank" rel="noopener">@metricgrid/mcp-server</a>
-      <a href="https://github.com/metricgrid" target="_blank" rel="noopener">GitHub</a>
-      <a href="../../llms.txt">llms.txt</a>
-      <a href="../../llms-full.txt">llms-full.txt</a>
-      <a href="../../sitemap.xml">sitemap.xml</a>
+        </section>
+      </div>
     </div>
-  </div>
-</footer>
+  </main>
+</div>
 <script src="../../assets/site.js"></script>
 <script src="../../assets/affiliate.js"></script>
 </body>

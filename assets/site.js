@@ -1,23 +1,22 @@
 (function () {
-  // Catalog filter + search
-  const rows = Array.from(document.querySelectorAll('[data-actor-row]'));
+  const cards = Array.from(document.querySelectorAll('[data-actor-card]'));
   const filterBtns = Array.from(document.querySelectorAll('.fbtn[data-filter]'));
   const searchInput = document.getElementById('actor-search');
   let activeFilter = 'all';
 
   function applyFilter() {
     const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-    rows.forEach((row) => {
-      const status = row.getAttribute('data-status') || '';
-      const cat = row.getAttribute('data-category') || '';
-      const text = (row.textContent || '').toLowerCase();
+    cards.forEach((card) => {
+      const status = card.getAttribute('data-status') || '';
+      const cat = card.getAttribute('data-category') || '';
+      const text = (card.textContent || '').toLowerCase();
       const matchFilter =
         activeFilter === 'all' ||
         (activeFilter === 'live' && status === 'live') ||
         (activeFilter === 'soon' && status !== 'live') ||
         cat === activeFilter;
       const matchQuery = !q || text.includes(q);
-      row.classList.toggle('hidden', !(matchFilter && matchQuery));
+      card.classList.toggle('hidden', !(matchFilter && matchQuery));
     });
   }
 
@@ -31,7 +30,6 @@
 
   if (searchInput) searchInput.addEventListener('input', applyFilter);
 
-  // Interactive tabs (specimen JSON & integration snippets)
   document.querySelectorAll('[data-tab-group]').forEach((group) => {
     const tabs = Array.from(group.querySelectorAll('[data-tab]'));
     const panels = Array.from(group.querySelectorAll('[data-panel]'));
@@ -44,7 +42,6 @@
     });
   });
 
-  // Copy buttons
   document.querySelectorAll('[data-copy-target]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const id = btn.getAttribute('data-copy-target');
