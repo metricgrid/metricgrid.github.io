@@ -147,6 +147,7 @@ function headMeta({ title, description, canonical, jsonLd, depth = 0 }) {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="google-site-verification" content="DJFYXrfbc7ThiS7_vMgHgLEh2xuVJ0eJMCMbw7vAUHc" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}" />
