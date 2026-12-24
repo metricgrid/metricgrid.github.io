@@ -20,9 +20,9 @@
       "category": "Logistics & SaaS",
       "apifyUrl": "https://apify.com/metricgrid/fmcsa-dot-carrier-extractor",
       "mcpTool": "fmcsa_carriers",
-      "pricePerRecord": 0.003,
+      "pricePerRecord": 0.0019,
       "pricePer1k": "$1.90",
-      "ppeEvent": "record-extracted",
+      "ppeEvent": "carrier-extracted",
       "singleRowKey": "dotNumber",
       "apiKeyRequired": "None (0 government API keys)",
       "sources": [
@@ -95,7 +95,7 @@
       "mcpTool": "sec_form_d_funding",
       "pricePerRecord": 0.003,
       "pricePer1k": "$3.00",
-      "ppeEvent": "record-extracted",
+      "ppeEvent": "filing-extracted",
       "singleRowKey": "cik",
       "apiKeyRequired": "None (direct SEC EDGAR XML)",
       "sources": [
@@ -166,7 +166,7 @@
       "mcpTool": "sam_gov_contracts",
       "pricePerRecord": 0.0025,
       "pricePer1k": "$2.50",
-      "ppeEvent": "record-extracted",
+      "ppeEvent": "opportunity-extracted",
       "singleRowKey": "solicitationNumber",
       "apiKeyRequired": "None (0 SAM.gov API keys required)",
       "sources": [
@@ -233,7 +233,7 @@
       "category": "Procurement & Grants",
       "apifyUrl": "https://apify.com/metricgrid/eu-uk-public-tenders-extractor",
       "mcpTool": "eu_uk_tenders",
-      "pricePerRecord": 0.004,
+      "pricePerRecord": 0.0025,
       "pricePer1k": "$2.50",
       "ppeEvent": "result-item",
       "singleRowKey": "noticeId",

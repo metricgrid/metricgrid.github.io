@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="google-site-verification" content="DJFYXrfbc7ThiS7_vMgHgLEh2xuVJ0eJMCMbw7vAUHc" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>EU TED &amp; UK Public Tenders + Buyer Contacts — Apify Actor &amp; API | MetricGrid</title>
   <meta name="description" content="Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines." />
@@ -23,7 +24,7 @@
   <link rel="alternate" type="application/json" href="https://metricgrid.github.io/openapi.json" title="MetricGrid OpenAPI 3.1 Spec" />
   <link rel="alternate" type="text/plain" href="https://metricgrid.github.io/llms.txt" title="MetricGrid llms.txt" />
   <link rel="stylesheet" href="../../assets/style.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"EU TED & UK Public Tenders + Buyer Contacts","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/","description":"Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.004","priceCurrency":"USD","description":"$4.00 per 1,000 result-item events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"EU TED & UK Tenders","item":"https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it cover both EU member states and post-Brexit UK tenders?","acceptedAnswer":{"@type":"Answer","text":"Yes. It queries both EU TED Search API v3 and UK Find a Tender (OCDS) in one run and normalizes both into identical output fields."}},{"@type":"Question","name":"Can I filter by CPV sector code and country?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass cpvPrefix (such as \"72\" for IT services or \"33\" for medical equipment) and country codes to pull only relevant tenders."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$0.0025 per notice ($2.50 per 1,000) with a $0 start fee, automatic 10/20/30% Apify tier discounts, and $0 on unchanged notices in deltaMode."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"EU TED & UK Public Tenders + Buyer Contacts","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/","description":"Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.0025","priceCurrency":"USD","description":"$2.50 per 1,000 result-item events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"EU TED & UK Tenders","item":"https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it cover both EU member states and post-Brexit UK tenders?","acceptedAnswer":{"@type":"Answer","text":"Yes. It queries both EU TED Search API v3 and UK Find a Tender (OCDS) in one run and normalizes both into identical output fields."}},{"@type":"Question","name":"Can I filter by CPV sector code and country?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass cpvPrefix (such as \"72\" for IT services or \"33\" for medical equipment) and country codes to pull only relevant tenders."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$0.0025 per notice ($2.50 per 1,000) with a $0 start fee, automatic 10/20/30% Apify tier discounts, and $0 on unchanged notices in deltaMode."}}]}]}</script>
 </head>
 <body>
 <div class="shell">
@@ -86,14 +87,14 @@
       <!-- Left Summary Card (Squire Order-card style) -->
       <aside class="card">
         <div class="summary-label">Base Rate (Pay-Per-Event)</div>
-        <div class="summary-price">$4.00 <span style="font-size:14px;font-weight:500;color:var(--muted);">/ 1k</span></div>
+        <div class="summary-price">$2.50 <span style="font-size:14px;font-weight:500;color:var(--muted);">/ 1k</span></div>
 
         <div class="kv-list">
           <div class="kv-row"><span>Actor Slug</span><strong><code>eu-uk-public-tenders-extractor</code></strong></div>
           <div class="kv-row"><span>Category</span><strong>Procurement &amp; Grants</strong></div>
           <div class="kv-row"><span>Start Fee</span><strong>$0.00</strong></div>
-          <div class="kv-row"><span>Per Record</span><strong>$0.0040</strong></div>
-          <div class="kv-row"><span>$5 Free Credit</span><strong>~1,250 rows</strong></div>
+          <div class="kv-row"><span>Per Record</span><strong>$0.0025</strong></div>
+          <div class="kv-row"><span>$5 Free Credit</span><strong>~2,000 rows</strong></div>
           <div class="kv-row"><span>PPE Event</span><strong><code>result-item</code></strong></div>
           <div class="kv-row"><span>Single-Row Key</span><strong><code>noticeId</code></strong></div>
           <div class="kv-row"><span>API Keys</span><strong>None (TED Search v3 + UK FTS OCDS)</strong></div>
@@ -125,7 +126,7 @@
               <p class="card-sub">$0.00 start fee · $0 on unchanged deltaMode rows · automatic Apify volume discounts.</p>
             </div>
           </div>
-          <div class="calc-box" data-cost-calc data-fixed-rate="0.004">
+          <div class="calc-box" data-cost-calc data-fixed-rate="0.0025">
             <div class="calc-controls calc-2col">
               <div class="calc-field">
                 <label for="actor-calc-vol">Records per Run</label>
@@ -148,9 +149,9 @@
               <button type="button" class="preset-btn" data-calc-preset="25000">25,000 rows</button>
             </div>
             <div class="calc-results">
-              <div><div class="calc-stat-lbl">Estimated Run Cost</div><div class="calc-stat-val" data-out-total>$4.00</div></div>
-              <div><div class="calc-stat-lbl">Effective Rate / 1k</div><div class="calc-stat-val" data-out-per1k>$4.00</div></div>
-              <div><div class="calc-stat-lbl">$5 Free Credit Covers</div><div class="calc-stat-val" data-out-free>~1,250 rows</div></div>
+              <div><div class="calc-stat-lbl">Estimated Run Cost</div><div class="calc-stat-val" data-out-total>$2.50</div></div>
+              <div><div class="calc-stat-lbl">Effective Rate / 1k</div><div class="calc-stat-val" data-out-per1k>$2.50</div></div>
+              <div><div class="calc-stat-lbl">$5 Free Credit Covers</div><div class="calc-stat-val" data-out-free>~2,000 rows</div></div>
               <div><div class="calc-stat-lbl">Start Fee</div><div class="calc-stat-val">$0.00</div></div>
             </div>
           </div>
@@ -169,10 +170,10 @@
               <tbody>
                 <tr>
                   <td><code>result-item</code></td>
-                  <td class="num"><div>$4.00 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0040/row</div></td>
-                  <td class="num"><div>$3.60 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0036/row</div></td>
-                  <td class="num"><div>$3.20 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0032/row</div></td>
-                  <td class="num"><div>$2.80 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0028/row</div></td>
+                  <td class="num"><div>$2.50 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0025/row</div></td>
+                  <td class="num"><div>$2.25 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0023/row</div></td>
+                  <td class="num"><div>$2.00 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0020/row</div></td>
+                  <td class="num"><div>$1.75 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0017/row</div></td>
                   <td class="num">$0.00</td>
                 </tr>
               </tbody>

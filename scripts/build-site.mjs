@@ -16,11 +16,11 @@ const liveCount = actors.filter((a) => a.status === 'live').length;
 const soonCount = actors.length - liveCount;
 
 const guides = [
-  { href: 'guides/fmcsa-dot-api-guide.html', title: 'FMCSA US DOT & 2026 MOTUS Insurance API Guide' },
-  { href: 'guides/sam-gov-contracts-guide.html', title: 'SAM.gov Federal Contract Awards & Set-Asides Pipeline Guide' },
-  { href: 'guides/sec-form-d-funding-guide.html', title: 'SEC Form D Net-New Startup Funding Extraction Guide' },
+  { href: 'guides/fmcsa-motus-migration-2026.html', title: 'FMCSA US DOT & 2026 MOTUS Insurance API Guide' },
+  { href: 'guides/sam-gov-usaspending-incumbents.html', title: 'SAM.gov Federal Contract Awards & Set-Asides Pipeline Guide' },
+  { href: 'guides/sec-form-d-startup-filtering.html', title: 'SEC Form D Net-New Startup Funding Extraction Guide' },
   { href: 'guides/eu-uk-tenders-guide.html', title: 'EU TED & UK Find a Tender Public Procurement API Guide' },
-  { href: 'guides/uk-companies-house-guide.html', title: 'UK Companies House PSC & Officers Enrichment Guide' },
+  { href: 'guides/uk-companies-house-gazette-kyb.html', title: 'UK Companies House PSC & Officers Enrichment Guide' },
 ];
 
 const homeFaq = [

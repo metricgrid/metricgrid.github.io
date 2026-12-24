@@ -137,7 +137,7 @@
           <span class="actor-card-slug">metricgrid/fmcsa-dot-carrier-extractor</span>
         </div>
         <div class="actor-card-foot">
-          <div><span class="price-val">$3.00</span> <span class="price-note">/ 1k · $0 start</span></div>
+          <div><span class="price-val">$1.90</span> <span class="price-note">/ 1k · $0 start</span></div>
           <span class="card-link-cta">Open →</span>
         </div>
       </a>
@@ -179,7 +179,7 @@
           <span class="actor-card-slug">metricgrid/eu-uk-public-tenders-extractor</span>
         </div>
         <div class="actor-card-foot">
-          <div><span class="price-val">$4.00</span> <span class="price-note">/ 1k · $0 start</span></div>
+          <div><span class="price-val">$2.50</span> <span class="price-note">/ 1k · $0 start</span></div>
           <span class="card-link-cta">Open →</span>
         </div>
       </a>
@@ -283,7 +283,7 @@
             <div class="calc-field">
               <label for="calc-actor">Actor</label>
               <select id="calc-actor" class="calc-select" data-calc-actor>
-                <option value="0.003">FMCSA US DOT + MOTUS ($3.00/1k)</option><option value="0.003">SEC Form D Startups ($3.00/1k)</option><option value="0.0025">SAM.gov + USAspending ($2.50/1k)</option><option value="0.004">EU TED &amp; UK Tenders ($4.00/1k)</option><option value="0.0025">UK Companies House + Gazette ($2.50/1k)</option><option value="0.02">EU &amp; Global KYB + Sanctions ($20.00/1k)</option><option value="0.003">US Nonprofits 990 + Grants ($3.00/1k)</option><option value="0.004">SEC 8-K Material Events ($4.00/1k)</option><option value="0.0045">Biotech Trials + FDA Radar ($4.50/1k)</option><option value="0.002">Shopify App Store ($2.00/1k)</option>
+                <option value="0.0019">FMCSA US DOT + MOTUS ($1.90/1k)</option><option value="0.003">SEC Form D Startups ($3.00/1k)</option><option value="0.0025">SAM.gov + USAspending ($2.50/1k)</option><option value="0.0025">EU TED &amp; UK Tenders ($2.50/1k)</option><option value="0.0025">UK Companies House + Gazette ($2.50/1k)</option><option value="0.02">EU &amp; Global KYB + Sanctions ($20.00/1k)</option><option value="0.003">US Nonprofits 990 + Grants ($3.00/1k)</option><option value="0.004">SEC 8-K Material Events ($4.00/1k)</option><option value="0.0045">Biotech Trials + FDA Radar ($4.50/1k)</option><option value="0.002">Shopify App Store ($2.00/1k)</option>
               </select>
             </div>
             <div class="calc-field">
@@ -329,17 +329,17 @@
             </thead>
             <tbody><tr>
         <td><a href="actors/fmcsa-dot-carrier-extractor/" style="font-weight:500;color:var(--ink);">FMCSA US DOT + MOTUS</a></td>
-        <td><code>record-extracted</code></td>
+        <td><code>carrier-extracted</code></td>
         <td class="num">$0.00</td>
-        <td class="num">$3.00</td>
-        <td class="num">$2.70</td>
-        <td class="num">$2.40</td>
-        <td class="num">$2.10</td>
-        <td class="num">~1,666 rows</td>
+        <td class="num">$1.90</td>
+        <td class="num">$1.71</td>
+        <td class="num">$1.52</td>
+        <td class="num">$1.33</td>
+        <td class="num">~2,631 rows</td>
       </tr>
 <tr>
         <td><a href="actors/sec-form-d-funding-extractor/" style="font-weight:500;color:var(--ink);">SEC Form D Startups</a></td>
-        <td><code>record-extracted</code></td>
+        <td><code>filing-extracted</code></td>
         <td class="num">$0.00</td>
         <td class="num">$3.00</td>
         <td class="num">$2.70</td>
@@ -349,7 +349,7 @@
       </tr>
 <tr>
         <td><a href="actors/sam-gov-contracts-extractor/" style="font-weight:500;color:var(--ink);">SAM.gov + USAspending</a></td>
-        <td><code>record-extracted</code></td>
+        <td><code>opportunity-extracted</code></td>
         <td class="num">$0.00</td>
         <td class="num">$2.50</td>
         <td class="num">$2.25</td>
@@ -361,11 +361,11 @@
         <td><a href="actors/eu-uk-public-tenders-extractor/" style="font-weight:500;color:var(--ink);">EU TED &amp; UK Tenders</a></td>
         <td><code>result-item</code></td>
         <td class="num">$0.00</td>
-        <td class="num">$4.00</td>
-        <td class="num">$3.60</td>
-        <td class="num">$3.20</td>
-        <td class="num">$2.80</td>
-        <td class="num">~1,250 rows</td>
+        <td class="num">$2.50</td>
+        <td class="num">$2.25</td>
+        <td class="num">$2.00</td>
+        <td class="num">$1.75</td>
+        <td class="num">~2,000 rows</td>
       </tr>
 <tr>
         <td><a href="actors/uk-companies-house-extractor/" style="font-weight:500;color:var(--ink);">UK Companies House + Gazette</a></td>
@@ -534,11 +534,11 @@
               <p class="card-sub">Implementation notes for registries, schemas, and automation.</p>
             </div>
           </div>
-          <div class="list-rows"><a class="list-row" href="guides/fmcsa-dot-api-guide.html">FMCSA US DOT &amp; 2026 MOTUS Insurance API Guide<span>Read guide →</span></a>
-<a class="list-row" href="guides/sam-gov-contracts-guide.html">SAM.gov Federal Contract Awards &amp; Set-Asides Pipeline Guide<span>Read guide →</span></a>
-<a class="list-row" href="guides/sec-form-d-funding-guide.html">SEC Form D Net-New Startup Funding Extraction Guide<span>Read guide →</span></a>
+          <div class="list-rows"><a class="list-row" href="guides/fmcsa-motus-migration-2026.html">FMCSA US DOT &amp; 2026 MOTUS Insurance API Guide<span>Read guide →</span></a>
+<a class="list-row" href="guides/sam-gov-usaspending-incumbents.html">SAM.gov Federal Contract Awards &amp; Set-Asides Pipeline Guide<span>Read guide →</span></a>
+<a class="list-row" href="guides/sec-form-d-startup-filtering.html">SEC Form D Net-New Startup Funding Extraction Guide<span>Read guide →</span></a>
 <a class="list-row" href="guides/eu-uk-tenders-guide.html">EU TED &amp; UK Find a Tender Public Procurement API Guide<span>Read guide →</span></a>
-<a class="list-row" href="guides/uk-companies-house-guide.html">UK Companies House PSC &amp; Officers Enrichment Guide<span>Read guide →</span></a></div>
+<a class="list-row" href="guides/uk-companies-house-gazette-kyb.html">UK Companies House PSC &amp; Officers Enrichment Guide<span>Read guide →</span></a></div>
         </div>
 
         <div class="card">

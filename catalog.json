@@ -26,10 +26,10 @@
       "mcpTool": "fmcsa_carriers",
       "pricing": {
         "model": "pay-per-event",
-        "event": "record-extracted",
+        "event": "carrier-extracted",
         "startFeeUsd": 0,
-        "perRecordUsd": 0.003,
-        "per1kUsd": 3,
+        "perRecordUsd": 0.0019,
+        "per1kUsd": 1.9,
         "deltaUnchangedUsd": 0
       },
       "apiKeyRequired": "None (0 government API keys)",
@@ -246,7 +246,7 @@
       "mcpTool": "sec_form_d_funding",
       "pricing": {
         "model": "pay-per-event",
-        "event": "record-extracted",
+        "event": "filing-extracted",
         "startFeeUsd": 0,
         "perRecordUsd": 0.003,
         "per1kUsd": 3,
@@ -431,7 +431,7 @@
       "mcpTool": "sam_gov_contracts",
       "pricing": {
         "model": "pay-per-event",
-        "event": "record-extracted",
+        "event": "opportunity-extracted",
         "startFeeUsd": 0,
         "perRecordUsd": 0.0025,
         "per1kUsd": 2.5,
@@ -626,8 +626,8 @@
         "model": "pay-per-event",
         "event": "result-item",
         "startFeeUsd": 0,
-        "perRecordUsd": 0.004,
-        "per1kUsd": 4,
+        "perRecordUsd": 0.0025,
+        "per1kUsd": 2.5,
         "deltaUnchangedUsd": 0
       },
       "apiKeyRequired": "None (TED Search v3 + UK FTS OCDS)",

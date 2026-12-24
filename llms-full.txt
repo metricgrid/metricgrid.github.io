@@ -5,7 +5,7 @@
 - Apify Store: https://apify.com/metricgrid/fmcsa-dot-carrier-extractor
 - Status: Live v0.2
 - Category: Logistics & SaaS
-- Pricing: $0.0030/record-extracted ($3.00/1k), $0.00 start fee, $0 unchanged deltaMode
+- Pricing: $0.0019/carrier-extracted ($1.90/1k), $0.00 start fee, $0 unchanged deltaMode
 - Official Sources: FMCSA Motor Carrier Census, DOT Socrata 2026 MOTUS Insurance, FMCSA Authority & Out-of-Service Orders
 - API Keys Needed: None (0 government API keys)
 - Summary: Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals.
@@ -17,7 +17,7 @@
 - Apify Store: https://apify.com/metricgrid/sec-form-d-funding-extractor
 - Status: Live v0.2
 - Category: Sales & Funding
-- Pricing: $0.0030/record-extracted ($3.00/1k), $0.00 start fee, $0 unchanged deltaMode
+- Pricing: $0.0030/filing-extracted ($3.00/1k), $0.00 start fee, $0 unchanged deltaMode
 - Official Sources: SEC EDGAR Form D & Form D/A XML, Historical Form D Amendment Diffs
 - API Keys Needed: None (direct SEC EDGAR XML)
 - Summary: Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.
@@ -29,7 +29,7 @@
 - Apify Store: https://apify.com/metricgrid/sam-gov-contracts-extractor
 - Status: Live v0.2
 - Category: Procurement & Grants
-- Pricing: $0.0025/record-extracted ($2.50/1k), $0.00 start fee, $0 unchanged deltaMode
+- Pricing: $0.0025/opportunity-extracted ($2.50/1k), $0.00 start fee, $0 unchanged deltaMode
 - Official Sources: SAM.gov Contract Opportunities, USAspending.gov Historical Award API
 - API Keys Needed: None (0 SAM.gov API keys required)
 - Summary: Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency.
@@ -41,7 +41,7 @@
 - Apify Store: https://apify.com/metricgrid/eu-uk-public-tenders-extractor
 - Status: Live v0.2
 - Category: Procurement & Grants
-- Pricing: $0.0040/result-item ($4.00/1k), $0.00 start fee, $0 unchanged deltaMode
+- Pricing: $0.0025/result-item ($2.50/1k), $0.00 start fee, $0 unchanged deltaMode
 - Official Sources: EU Tenders Electronic Daily (TED API v3), UK Find a Tender Service (OCDS)
 - API Keys Needed: None (TED Search v3 + UK FTS OCDS)
 - Summary: Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.

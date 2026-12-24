@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="google-site-verification" content="DJFYXrfbc7ThiS7_vMgHgLEh2xuVJ0eJMCMbw7vAUHc" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>FMCSA US DOT + 2026 MOTUS Insurance — Apify Actor &amp; API | MetricGrid</title>
   <meta name="description" content="Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals." />
@@ -23,7 +24,7 @@
   <link rel="alternate" type="application/json" href="https://metricgrid.github.io/openapi.json" title="MetricGrid OpenAPI 3.1 Spec" />
   <link rel="alternate" type="text/plain" href="https://metricgrid.github.io/llms.txt" title="MetricGrid llms.txt" />
   <link rel="stylesheet" href="../../assets/style.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"FMCSA US DOT + 2026 MOTUS Insurance","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/","description":"Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD","description":"$3.00 per 1,000 record-extracted events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"FMCSA US DOT + MOTUS","item":"https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this work after the 2026 FMCSA SAFER to MOTUS migration?","acceptedAnswer":{"@type":"Answer","text":"Yes. It queries the official DOT Socrata MOTUS datasets directly for insurance filings, authority status, and out-of-service orders instead of scraping deprecated SAFER HTML tables."}},{"@type":"Question","name":"How much does it cost to enrich 1,000 USDOT carriers?","acceptedAnswer":{"@type":"Answer","text":"$1.90 per 1,000 records ($0.0019 per carrier) with a $0 start fee. Apify's $5 free monthly credit covers about 2,631 carriers, and Bronze/Silver/Gold tiers receive automatic 10%, 20%, and 30% discounts."}},{"@type":"Question","name":"Can I enrich a single USDOT number from Clay.com?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass dotNumber with flattenForClay: true to receive flat top-level columns for insurance renewal window, authority status, and fleet size without writing nested JSON formulas."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"FMCSA US DOT + 2026 MOTUS Insurance","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/","description":"Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.0019","priceCurrency":"USD","description":"$1.90 per 1,000 carrier-extracted events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"FMCSA US DOT + MOTUS","item":"https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this work after the 2026 FMCSA SAFER to MOTUS migration?","acceptedAnswer":{"@type":"Answer","text":"Yes. It queries the official DOT Socrata MOTUS datasets directly for insurance filings, authority status, and out-of-service orders instead of scraping deprecated SAFER HTML tables."}},{"@type":"Question","name":"How much does it cost to enrich 1,000 USDOT carriers?","acceptedAnswer":{"@type":"Answer","text":"$1.90 per 1,000 records ($0.0019 per carrier) with a $0 start fee. Apify's $5 free monthly credit covers about 2,631 carriers, and Bronze/Silver/Gold tiers receive automatic 10%, 20%, and 30% discounts."}},{"@type":"Question","name":"Can I enrich a single USDOT number from Clay.com?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pass dotNumber with flattenForClay: true to receive flat top-level columns for insurance renewal window, authority status, and fleet size without writing nested JSON formulas."}}]}]}</script>
 </head>
 <body>
 <div class="shell">
@@ -86,15 +87,15 @@
       <!-- Left Summary Card (Squire Order-card style) -->
       <aside class="card">
         <div class="summary-label">Base Rate (Pay-Per-Event)</div>
-        <div class="summary-price">$3.00 <span style="font-size:14px;font-weight:500;color:var(--muted);">/ 1k</span></div>
+        <div class="summary-price">$1.90 <span style="font-size:14px;font-weight:500;color:var(--muted);">/ 1k</span></div>
 
         <div class="kv-list">
           <div class="kv-row"><span>Actor Slug</span><strong><code>fmcsa-dot-carrier-extractor</code></strong></div>
           <div class="kv-row"><span>Category</span><strong>Logistics &amp; SaaS</strong></div>
           <div class="kv-row"><span>Start Fee</span><strong>$0.00</strong></div>
-          <div class="kv-row"><span>Per Record</span><strong>$0.0030</strong></div>
-          <div class="kv-row"><span>$5 Free Credit</span><strong>~1,666 rows</strong></div>
-          <div class="kv-row"><span>PPE Event</span><strong><code>record-extracted</code></strong></div>
+          <div class="kv-row"><span>Per Record</span><strong>$0.0019</strong></div>
+          <div class="kv-row"><span>$5 Free Credit</span><strong>~2,631 rows</strong></div>
+          <div class="kv-row"><span>PPE Event</span><strong><code>carrier-extracted</code></strong></div>
           <div class="kv-row"><span>Single-Row Key</span><strong><code>dotNumber</code></strong></div>
           <div class="kv-row"><span>API Keys</span><strong>None (0 government API keys)</strong></div>
         </div>
@@ -125,7 +126,7 @@
               <p class="card-sub">$0.00 start fee · $0 on unchanged deltaMode rows · automatic Apify volume discounts.</p>
             </div>
           </div>
-          <div class="calc-box" data-cost-calc data-fixed-rate="0.003">
+          <div class="calc-box" data-cost-calc data-fixed-rate="0.0019">
             <div class="calc-controls calc-2col">
               <div class="calc-field">
                 <label for="actor-calc-vol">Records per Run</label>
@@ -148,9 +149,9 @@
               <button type="button" class="preset-btn" data-calc-preset="25000">25,000 rows</button>
             </div>
             <div class="calc-results">
-              <div><div class="calc-stat-lbl">Estimated Run Cost</div><div class="calc-stat-val" data-out-total>$3.00</div></div>
-              <div><div class="calc-stat-lbl">Effective Rate / 1k</div><div class="calc-stat-val" data-out-per1k>$3.00</div></div>
-              <div><div class="calc-stat-lbl">$5 Free Credit Covers</div><div class="calc-stat-val" data-out-free>~1,666 rows</div></div>
+              <div><div class="calc-stat-lbl">Estimated Run Cost</div><div class="calc-stat-val" data-out-total>$1.90</div></div>
+              <div><div class="calc-stat-lbl">Effective Rate / 1k</div><div class="calc-stat-val" data-out-per1k>$1.90</div></div>
+              <div><div class="calc-stat-lbl">$5 Free Credit Covers</div><div class="calc-stat-val" data-out-free>~2,631 rows</div></div>
               <div><div class="calc-stat-lbl">Start Fee</div><div class="calc-stat-val">$0.00</div></div>
             </div>
           </div>
@@ -168,11 +169,11 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><code>record-extracted</code></td>
-                  <td class="num"><div>$3.00 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0030/row</div></td>
-                  <td class="num"><div>$2.70 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0027/row</div></td>
-                  <td class="num"><div>$2.40 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0024/row</div></td>
-                  <td class="num"><div>$2.10 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0021/row</div></td>
+                  <td><code>carrier-extracted</code></td>
+                  <td class="num"><div>$1.90 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0019/row</div></td>
+                  <td class="num"><div>$1.71 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0017/row</div></td>
+                  <td class="num"><div>$1.52 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0015/row</div></td>
+                  <td class="num"><div>$1.33 / 1k</div><div style="font-size:11.5px;color:var(--muted);">$0.0013/row</div></td>
                   <td class="num">$0.00</td>
                 </tr>
               </tbody>
