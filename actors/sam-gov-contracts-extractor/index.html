@@ -4,27 +4,27 @@
   <meta charset="utf-8" />
   <meta name="google-site-verification" content="DJFYXrfbc7ThiS7_vMgHgLEh2xuVJ0eJMCMbw7vAUHc" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SAM.gov Contracts + USAspending Incumbents — Apify Actor &amp; API | MetricGrid</title>
-  <meta name="description" content="Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency." />
+  <title>SAM.gov Contracts + USAspending NAICS Market History — Apify Actor &amp; API | MetricGrid</title>
+  <meta name="description" content="Extracts active US federal solicitations without requiring a SAM.gov API key, reads each notice's detail record for contacts, NAICS, PSC, set-aside, place of performance, description, attachments and award winner, and adds the largest USAspending.gov awards in the notice's NAICS code as market context (not the previous winner of that contract)." />
   <link rel="canonical" href="https://metricgrid.github.io/actors/sam-gov-contracts-extractor/" />
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="MetricGrid" />
-  <meta property="og:title" content="SAM.gov Contracts + USAspending Incumbents — Apify Actor &amp; API | MetricGrid" />
-  <meta property="og:description" content="Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency." />
+  <meta property="og:title" content="SAM.gov Contracts + USAspending NAICS Market History — Apify Actor &amp; API | MetricGrid" />
+  <meta property="og:description" content="Extracts active US federal solicitations without requiring a SAM.gov API key, reads each notice's detail record for contacts, NAICS, PSC, set-aside, place of performance, description, attachments and award winner, and adds the largest USAspending.gov awards in the notice's NAICS code as market context (not the previous winner of that contract)." />
   <meta property="og:url" content="https://metricgrid.github.io/actors/sam-gov-contracts-extractor/" />
   <meta property="og:image" content="https://metricgrid.github.io/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SAM.gov Contracts + USAspending Incumbents — Apify Actor &amp; API | MetricGrid" />
-  <meta name="twitter:description" content="Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency." />
+  <meta name="twitter:title" content="SAM.gov Contracts + USAspending NAICS Market History — Apify Actor &amp; API | MetricGrid" />
+  <meta name="twitter:description" content="Extracts active US federal solicitations without requiring a SAM.gov API key, reads each notice's detail record for contacts, NAICS, PSC, set-aside, place of performance, description, attachments and award winner, and adds the largest USAspending.gov awards in the notice's NAICS code as market context (not the previous winner of that contract)." />
   <meta name="twitter:image" content="https://metricgrid.github.io/assets/og-card.png" />
   <link rel="alternate" type="application/json" href="https://metricgrid.github.io/catalog.json" title="MetricGrid JSON Catalog" />
   <link rel="alternate" type="application/json" href="https://metricgrid.github.io/openapi.json" title="MetricGrid OpenAPI 3.1 Spec" />
   <link rel="alternate" type="text/plain" href="https://metricgrid.github.io/llms.txt" title="MetricGrid llms.txt" />
   <link rel="stylesheet" href="../../assets/style.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SAM.gov Contracts + USAspending Incumbents","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/sam-gov-contracts-extractor/","description":"Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.0025","priceCurrency":"USD","description":"$2.50 per 1,000 opportunity-extracted events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"SAM.gov + USAspending","item":"https://metricgrid.github.io/actors/sam-gov-contracts-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a SAM.gov API key to run this Actor?","acceptedAnswer":{"@type":"Answer","text":"No. It works out of the box with zero government API keys or registration delays."}},{"@type":"Question","name":"How are USAspending.gov incumbents matched?","acceptedAnswer":{"@type":"Answer","text":"Each active solicitation is enriched live against USAspending.gov using its NAICS code and awarding agency to surface the top historical recipient and prior contract count."}},{"@type":"Question","name":"What is the cost per solicitation?","acceptedAnswer":{"@type":"Answer","text":"$0.0025 per record ($2.50 per 1,000) with a $0 start fee. Apify's $5 free monthly credit covers up to 2,000 solicitations."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SAM.gov Contracts + USAspending NAICS Market History","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/sam-gov-contracts-extractor/","description":"Extracts active US federal solicitations without requiring a SAM.gov API key, reads each notice's detail record for contacts, NAICS, PSC, set-aside, place of performance, description, attachments and award winner, and adds the largest USAspending.gov awards in the notice's NAICS code as market context (not the previous winner of that contract).","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.0025","priceCurrency":"USD","description":"$2.50 per 1,000 opportunity-extracted events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"SAM.gov + USAspending","item":"https://metricgrid.github.io/actors/sam-gov-contracts-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a SAM.gov API key to run this Actor?","acceptedAnswer":{"@type":"Answer","text":"No. It works out of the box with zero government API keys or registration delays."}},{"@type":"Question","name":"What does the USAspending.gov join show?","acceptedAnswer":{"@type":"Answer","text":"Each notice is joined with the largest USAspending.gov awards in its own NAICS code (naicsMarketHistory_topRecipient, naicsMarketHistory_topAwardUsd). This is market context, not the previous winner of that contract. The winner of an award notice is in awardeeName, awardeeUei and awardAmountUsd."}},{"@type":"Question","name":"What is the cost per solicitation?","acceptedAnswer":{"@type":"Answer","text":"$0.0025 per record ($2.50 per 1,000) with a $0 start fee. Apify's $5 free monthly credit covers up to 2,000 solicitations."}}]}]}</script>
 </head>
 <body>
 <div class="shell">
@@ -109,9 +109,9 @@
       <!-- Right Modular Cards Column -->
       <div class="card-stack">
         <section class="card">
-          <h1 class="page-title" style="font-size:22px;">SAM.gov Contracts + USAspending Incumbents</h1>
-          <p class="page-desc" style="margin-bottom:14px;">Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.</p>
-          <p style="margin:0 0 14px;color:var(--ink);font-size:14px;line-height:1.6;">Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency.</p>
+          <h1 class="page-title" style="font-size:22px;">SAM.gov Contracts + USAspending NAICS Market History</h1>
+          <p class="page-desc" style="margin-bottom:14px;">Active US federal RFPs with each notice's detail record (contacts, NAICS, PSC, set-aside, attachments, award winner), USAspending.gov NAICS market history, and deadline urgency tiers.</p>
+          <p style="margin:0 0 14px;color:var(--ink);font-size:14px;line-height:1.6;">Extracts active US federal solicitations without requiring a SAM.gov API key, reads each notice's detail record for contacts, NAICS, PSC, set-aside, place of performance, description, attachments and award winner, and adds the largest USAspending.gov awards in the notice's NAICS code as market context (not the previous winner of that contract).</p>
           <div class="summary-label">Official Sources</div>
           <div class="source-chips">
             <span class="source-chip">SAM.gov Contract Opportunities</span><span class="source-chip">USAspending.gov Historical Award API</span>
@@ -192,9 +192,11 @@
             <div class="code-box" style="margin-top:0;">
               <div class="code-box-head"><span>Input JSON</span><button class="copy-btn" type="button" data-copy-target="in-json">Copy</button></div>
               <pre id="in-json">{
-  <span class="jk">&quot;naicsCode&quot;</span>: <span class="js">&quot;541512&quot;</span>,
+  <span class="jk">&quot;naicsCodes&quot;</span>: [
+    <span class="js">&quot;541511&quot;</span>
+  ],
   <span class="jk">&quot;activeOnly&quot;</span>: <span class="jb">true</span>,
-  <span class="jk">&quot;includeUsaspendingIncumbent&quot;</span>: <span class="jb">true</span>,
+  <span class="jk">&quot;includePastAwards&quot;</span>: <span class="jb">true</span>,
   <span class="jk">&quot;maxItems&quot;</span>: <span class="jn">25</span>,
   <span class="jk">&quot;flattenForClay&quot;</span>: <span class="jb">true</span>
 }</pre>
@@ -202,16 +204,19 @@
             <div class="code-box" style="margin-top:0;">
               <div class="code-box-head"><span>Output JSON</span><button class="copy-btn" type="button" data-copy-target="out-json">Copy</button></div>
               <pre id="out-json">{
-  <span class="jk">&quot;solicitationNumber&quot;</span>: <span class="js">&quot;W912DY-26-R-0041&quot;</span>,
-  <span class="jk">&quot;title&quot;</span>: &quot;Cloud Security Operations &amp; Zero Trust Engineering<span class="js">&quot;,
-  &quot;</span>department<span class="js">&quot;: &quot;</span>DEPT OF DEFENSE<span class="js">&quot;,
-  &quot;</span>naicsCode<span class="js">&quot;: &quot;</span><span class="jn">541512</span><span class="js">&quot;,
-  &quot;</span>setAside<span class="js">&quot;: &quot;</span>SBA<span class="js">&quot;,
-  &quot;</span>responseDeadline<span class="js">&quot;: &quot;</span><span class="jn">2027</span><span class="jn">-01</span><span class="jn">-12</span><span class="js">&quot;,
-  &quot;</span>topIncumbentName<span class="js">&quot;: &quot;</span>BOOZ ALLEN HAMILTON INC<span class="js">&quot;,
-  &quot;</span>historicalAwardsCount<span class="js">&quot;: 18,
-  &quot;</span>signal_urgencyTier<span class="js">&quot;: &quot;</span>CLOSING_<span class="jn">30</span>D<span class="js">&quot;,
-  &quot;</span>signal_smallBusinessFriendly&quot;: <span class="jb">true</span>
+  <span class="jk">&quot;noticeId&quot;</span>: <span class="js">&quot;8b16716e44154b199f65b9c614177045&quot;</span>,
+  <span class="jk">&quot;solicitationNumber&quot;</span>: <span class="js">&quot;140R1726Q0052&quot;</span>,
+  <span class="jk">&quot;title&quot;</span>: <span class="js">&quot;D--Leavenworth SWISP Programming&quot;</span>,
+  <span class="jk">&quot;noticeType&quot;</span>: <span class="js">&quot;Award Notice&quot;</span>,
+  <span class="jk">&quot;department&quot;</span>: <span class="js">&quot;INTERIOR, DEPARTMENT OF THE&quot;</span>,
+  <span class="jk">&quot;naicsCode&quot;</span>: <span class="js">&quot;541511&quot;</span>,
+  <span class="jk">&quot;pscCode&quot;</span>: <span class="js">&quot;DH01&quot;</span>,
+  <span class="jk">&quot;contactEmail&quot;</span>: <span class="js">&quot;msanderlin@usbr.gov&quot;</span>,
+  <span class="jk">&quot;awardeeName&quot;</span>: <span class="js">&quot;SOAP ENGINEERING, LLC&quot;</span>,
+  <span class="jk">&quot;awardAmountUsd&quot;</span>: <span class="jn">24210</span>,
+  <span class="jk">&quot;naicsMarketHistory_topRecipient&quot;</span>: <span class="js">&quot;NORTHROP GRUMMAN SYSTEMS CORPORATION&quot;</span>,
+  <span class="jk">&quot;signal_urgency_tier&quot;</span>: <span class="js">&quot;unknown&quot;</span>,
+  <span class="jk">&quot;delta_status&quot;</span>: <span class="js">&quot;new&quot;</span>
 }</pre>
             </div>
           </div>
@@ -240,9 +245,11 @@
               </div>
             </div>
             <textarea class="json-editor" data-pg-input spellcheck="false" aria-label="Edit Actor input JSON">{
-  &quot;naicsCode&quot;: &quot;541512&quot;,
+  &quot;naicsCodes&quot;: [
+    &quot;541511&quot;
+  ],
   &quot;activeOnly&quot;: true,
-  &quot;includeUsaspendingIncumbent&quot;: true,
+  &quot;includePastAwards&quot;: true,
   &quot;maxItems&quot;: 25,
   &quot;flattenForClay&quot;: true
 }</textarea>
@@ -252,7 +259,7 @@
               <div class="code-box-head"><span>Apify Sync Run Endpoint (cURL)</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
               <pre id="snip-curl">curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~sam-gov-contracts-extractor/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;naicsCode&quot;:&quot;541512&quot;,&quot;activeOnly&quot;:true,&quot;includeUsaspendingIncumbent&quot;:true,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}'</pre>
+  -d '{&quot;naicsCodes&quot;:[&quot;541511&quot;],&quot;activeOnly&quot;:true,&quot;includePastAwards&quot;:true,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}'</pre>
             </div>
           </div>
           <div class="tab-panel" data-panel="node">
@@ -264,9 +271,11 @@
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      &quot;naicsCode&quot;: &quot;541512&quot;,
+      &quot;naicsCodes&quot;: [
+        &quot;541511&quot;
+      ],
       &quot;activeOnly&quot;: true,
-      &quot;includeUsaspendingIncumbent&quot;: true,
+      &quot;includePastAwards&quot;: true,
       &quot;maxItems&quot;: 25,
       &quot;flattenForClay&quot;: true
     }),
@@ -283,9 +292,11 @@ console.log(rows);</pre>
 
 url = f&quot;https://api.apify.com/v2/acts/metricgrid~sam-gov-contracts-extractor/run-sync-get-dataset-items?token={os.environ['APIFY_TOKEN']}&quot;
 payload = {
-  &quot;naicsCode&quot;: &quot;541512&quot;,
+  &quot;naicsCodes&quot;: [
+    &quot;541511&quot;
+  ],
   &quot;activeOnly&quot;: True,
-  &quot;includeUsaspendingIncumbent&quot;: True,
+  &quot;includePastAwards&quot;: True,
   &quot;maxItems&quot;: 25,
   &quot;flattenForClay&quot;: True
 }
@@ -300,9 +311,11 @@ print(rows)</pre>
 {
   &quot;tool&quot;: &quot;sam_gov_contracts&quot;,
   &quot;arguments&quot;: {
-      &quot;naicsCode&quot;: &quot;541512&quot;,
+      &quot;naicsCodes&quot;: [
+          &quot;541511&quot;
+      ],
       &quot;activeOnly&quot;: true,
-      &quot;includeUsaspendingIncumbent&quot;: true,
+      &quot;includePastAwards&quot;: true,
       &quot;maxItems&quot;: 25,
       &quot;flattenForClay&quot;: true
   }
@@ -316,7 +329,7 @@ print(rows)</pre>
 Method: POST
 URL:    https://api.apify.com/v2/acts/metricgrid~sam-gov-contracts-extractor/run-sync-get-dataset-items?token={{APIFY_TOKEN}}
 Header: Content-Type: application/json
-Body:   {&quot;naicsCode&quot;:&quot;541512&quot;,&quot;activeOnly&quot;:true,&quot;includeUsaspendingIncumbent&quot;:true,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}</pre>
+Body:   {&quot;naicsCodes&quot;:[&quot;541511&quot;],&quot;activeOnly&quot;:true,&quot;includePastAwards&quot;:true,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}</pre>
             </div>
           </div>
         </section>
@@ -324,7 +337,7 @@ Body:   {&quot;naicsCode&quot;:&quot;541512&quot;,&quot;activeOnly&quot;:true,&q
         <section id="schema" class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Input Schema (14 Fields)</h2>
+              <h2 class="card-title">Input Schema (21 Fields)</h2>
               <p class="card-sub">Auto-synced from <code>.actor/input_schema.json</code>.</p>
             </div>
           </div>
@@ -342,13 +355,19 @@ Body:   {&quot;naicsCode&quot;:&quot;541512&quot;,&quot;activeOnly&quot;:true,&q
         <td><code>keywords</code></td>
         <td>string</td>
         <td><code>null</code></td>
-        <td>Search text sent as the q parameter. Example: fasteners.</td>
+        <td>Search text sent to SAM.gov as q. SAM.gov searches the full notice text and attachments, not only the title, so results can include notices that mention the word in boilerplate. Example: fasteners.</td>
       </tr>
 <tr>
         <td><code>naicsCodes</code></td>
         <td>array</td>
         <td><code>null</code></td>
-        <td>2 to 6 digit NAICS codes. Example: 332722.</td>
+        <td>2 to 6 digit NAICS codes, sent to SAM.gov as naics (comma-separated). Example: 541511.</td>
+      </tr>
+<tr>
+        <td><code>pscCodes</code></td>
+        <td>array</td>
+        <td><code>null</code></td>
+        <td>Optional. Product or service codes sent to SAM.gov as psc. Example: S222.</td>
       </tr>
 <tr>
         <td><code>setAsideTypes</code></td>
@@ -360,19 +379,37 @@ Body:   {&quot;naicsCode&quot;:&quot;541512&quot;,&quot;activeOnly&quot;:true,&q
         <td><code>noticeTypes</code></td>
         <td>array</td>
         <td><code>null</code></td>
-        <td>presolicitation, solicitation, combined, award, justification, sources-sought, or special-notice.</td>
+        <td>presolicitation, solicitation, combined, award, justification, sources-sought, or special-notice. SAM letter codes (p, o, k, a, u, r, s) are also accepted.</td>
+      </tr>
+<tr>
+        <td><code>placeOfPerformanceStates</code></td>
+        <td>array</td>
+        <td><code>null</code></td>
+        <td>Optional. 2-letter US state codes sent as pop_state. Example: TX.</td>
       </tr>
 <tr>
         <td><code>postedFrom</code></td>
         <td>string</td>
         <td><code>null</code></td>
-        <td>Inclusive start date, YYYY-MM-DD.</td>
+        <td>Inclusive start date, YYYY-MM-DD. Sent as publish_date.from in the form YYYY-MM-DD-00:00. SAM.gov applies the range to the UTC calendar day.</td>
       </tr>
 <tr>
         <td><code>postedTo</code></td>
         <td>string</td>
         <td><code>null</code></td>
-        <td>Inclusive end date, YYYY-MM-DD.</td>
+        <td>Inclusive end date, YYYY-MM-DD. Sent as publish_date.to in the form YYYY-MM-DD-00:00. SAM.gov applies the range to the UTC calendar day.</td>
+      </tr>
+<tr>
+        <td><code>responseDeadlineFrom</code></td>
+        <td>string</td>
+        <td><code>null</code></td>
+        <td>Optional. YYYY-MM-DD, sent as response_date.from (YYYY-MM-DD-00:00).</td>
+      </tr>
+<tr>
+        <td><code>responseDeadlineTo</code></td>
+        <td>string</td>
+        <td><code>null</code></td>
+        <td>Optional. YYYY-MM-DD, sent as response_date.to (YYYY-MM-DD-00:00).</td>
       </tr>
 <tr>
         <td><code>activeOnly</code></td>
@@ -393,10 +430,28 @@ Body:   {&quot;naicsCode&quot;:&quot;541512&quot;,&quot;activeOnly&quot;:true,&q
         <td>Hard cap. The first request asks only for this many rows, and the run stops when that many unique notice IDs are saved. Cannot exceed 2000.</td>
       </tr>
 <tr>
+        <td><code>includeDetails</code></td>
+        <td>boolean</td>
+        <td><code>true</code></td>
+        <td>When true (default), each notice's SAM.gov detail record and attachment list are read to fill NAICS, PSC, set-aside, contacts, place of performance, description, attachments and award winner.</td>
+      </tr>
+<tr>
         <td><code>includePastAwards</code></td>
         <td>boolean</td>
         <td><code>true</code></td>
-        <td>Enriches each opportunity with live USAspending.gov historical awards for the matching NAICS code (top incumbent, award count, median &amp; total USD).</td>
+        <td>Adds the largest USAspending.gov awards in each notice's OWN NAICS code (market context only, not the previous winner of this contract). Left empty when the notice has no NAICS.</td>
+      </tr>
+<tr>
+        <td><code>agencyNames</code></td>
+        <td>array</td>
+        <td><code>null</code></td>
+        <td>Optional agency, department, sub-agency, or office names to match (case-insensitive substring match), e.g. Department of Defense, NASA, Veterans Affairs.</td>
+      </tr>
+<tr>
+        <td><code>agencyOrganizationIds</code></td>
+        <td>array</td>
+        <td><code>null</code></td>
+        <td>Optional. SAM.gov organization IDs sent as organization_id. Example: 100013241 (Forest Service).</td>
       </tr>
 <tr>
         <td><code>deltaMode</code></td>
@@ -419,8 +474,8 @@ Body:   {&quot;naicsCode&quot;:&quot;541512&quot;,&quot;activeOnly&quot;:true,&q
 <tr>
         <td><code>flattenForClay</code></td>
         <td>boolean</td>
-        <td><code>false</code></td>
-        <td>Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.</td>
+        <td><code>true</code></td>
+        <td>Hoists key nested fields (_signals, _delta, contacts, officer and market-context summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.</td>
       </tr></tbody>
             </table>
           </div>
@@ -437,8 +492,8 @@ Body:   {&quot;naicsCode&quot;:&quot;541512&quot;,&quot;activeOnly&quot;:true,&q
         <p>No. It works out of the box with zero government API keys or registration delays.</p>
       </details>
 <details class="faq-item">
-        <summary>How are USAspending.gov incumbents matched?</summary>
-        <p>Each active solicitation is enriched live against USAspending.gov using its NAICS code and awarding agency to surface the top historical recipient and prior contract count.</p>
+        <summary>What does the USAspending.gov join show?</summary>
+        <p>Each notice is joined with the largest USAspending.gov awards in its own NAICS code (naicsMarketHistory_topRecipient, naicsMarketHistory_topAwardUsd). This is market context, not the previous winner of that contract. The winner of an award notice is in awardeeName, awardeeUei and awardAmountUsd.</p>
       </details>
 <details class="faq-item">
         <summary>What is the cost per solicitation?</summary>

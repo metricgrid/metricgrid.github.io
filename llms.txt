@@ -13,9 +13,9 @@
 ## Live v0.2 Actors
 - [FMCSA US DOT + 2026 MOTUS Insurance](https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/): US motor carrier profiles joined with live 2026 MOTUS BIPD insurance renewals, operating authority, and out-of-service orders. ($1.90/1k, $0 start fee)
 - [SEC Form D Startups & Net-New Raises](https://metricgrid.github.io/actors/sec-form-d-funding-extractor/): Operating startup funding rounds from SEC EDGAR with pooled funds/REITs/SPVs stripped out and net-new capital calculated on amendments. ($3.00/1k, $0 start fee)
-- [SAM.gov Contracts + USAspending Incumbents](https://metricgrid.github.io/actors/sam-gov-contracts-extractor/): Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers. ($2.50/1k, $0 start fee)
+- [SAM.gov Contracts + USAspending NAICS Market History](https://metricgrid.github.io/actors/sam-gov-contracts-extractor/): Active US federal RFPs with each notice's detail record (contacts, NAICS, PSC, set-aside, attachments, award winner), USAspending.gov NAICS market history, and deadline urgency tiers. ($2.50/1k, $0 start fee)
 - [EU TED & UK Public Tenders + Buyer Contacts](https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/): Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values. ($2.50/1k, $0 start fee)
-- [UK Companies House + London Gazette KYB](https://metricgrid.github.io/actors/uk-companies-house-extractor/): UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0–100 counterparty health score. ($2.50/1k, $0 start fee)
+- [UK Companies House + London Gazette KYB](https://metricgrid.github.io/actors/uk-companies-house-extractor/): UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0–100 filing & status risk score. ($2.50/1k, $0 start fee)
 
 ## Launching Jan 22, 2027 (Built & Tested)
 - [EU & Global KYB, VAT & Sanctions Verifier](https://metricgrid.github.io/actors/eu-global-kyb-sanctions-verifier/): One-call European & global KYB verification returning a deterministic PASS / REVIEW / FAIL verdict with audit proof and VIES downtime protection. ($20.00/1k, $0 start fee)

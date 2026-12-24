@@ -27,8 +27,8 @@
     <h2>The KYB Blind Spot</h2>
     <p>A counterparty can show <code>companyStatus: "active"</code> on Companies House while already facing a winding-up petition in The Gazette, overdue confirmation statements, or overdue annual accounts.</p>
 
-    <h2>Deterministic 0–100 Health Scoring</h2>
-    <p><a href="https://apify.com/metricgrid/uk-companies-house-extractor"><code>metricgrid/uk-companies-house-extractor</code></a> (<code>sEd1yI3BxAykiWEP0</code>) joins Companies House profiles, directors, and recent filings with <code>thegazette.co.uk/insolvency/notice/data.json</code> whenever <code>includeGazetteInsolvency: true</code> (default) and outputs a deterministic 0–100 score (<code>signal_health_score</code>) and band (<code>signal_health_band</code>).</p>
+    <h2>Deterministic 0–100 Filing &amp; Status Risk Scoring</h2>
+    <p><a href="https://apify.com/metricgrid/uk-companies-house-extractor"><code>metricgrid/uk-companies-house-extractor</code></a> (<code>sEd1yI3BxAykiWEP0</code>) joins Companies House profiles, directors, and recent filings with <code>thegazette.co.uk/insolvency/notice/data.json</code> whenever <code>includeGazetteInsolvency: true</code> (default) and outputs a deterministic 0–100 filing &amp; status risk score (<code>filing_status_risk_score</code> with <code>flattenForClay: true</code>, <code>_signals.filingStatusRiskScore</code> in nested output) and band (<code>filing_status_risk_band</code>: low_risk, moderate_risk, elevated_risk, high_risk). The score uses filing, status, charges and insolvency signals, not financial accounts. Nested output also keeps the old names <code>healthScore</code>, <code>healthBand</code> and <code>healthDeductions</code>.</p>
 
     <h2>Example v0.2 Payload: Single-Company KYB Lookup</h2>
 <pre><code>{
@@ -43,22 +43,29 @@
 
     <h2>Sample Verified Output</h2>
 <pre><code>{
-  "companyNumber": "00445790",
-  "companyName": "TESCO PLC",
-  "companyStatus": "Active",
-  "dateOfCreation": "27 November 1947",
-  "accountsOverdue": false,
-  "confirmationOverdue": false,
-  "hasCharges": false,
-  "gazetteInsolvency": { "source": "thegazette.co.uk", "noticeCount": 0 },
-  "signal_health_score": 100,
-  "signal_health_band": "strong",
-  "signal_company_age_years": 79,
+  "company_number": "00445790",
+  "company_name": "TESCO PLC",
+  "company_status": "Active",
+  "date_of_creation": "27 November 1947",
+  "accounts_overdue": false,
+  "confirmation_overdue": false,
+  "has_charges": true,
+  "charges_registered": 9,
+  "charges_outstanding": 2,
+  "officers_total": 75,
+  "officers_active_total": 12,
+  "officers_resigned_total": 63,
+  "gazette_status": "checked",
+  "gazette_insolvency_count": 0,
+  "filing_status_risk_score": 85,
+  "filing_status_risk_band": "low_risk",
+  "filing_status_risk_deductions": "-10: High officer turnover (63 resigned vs 12 active) | -5: 2 outstanding charge(s) out of 9 registered",
+  "company_age_years": 79.1,
   "delta_status": "new"
 }</code></pre>
 
     <div class="callout">
-      <strong>Zero API key setup:</strong> Leave <code>apiKey</code> empty to use public Companies House endpoints, or pass your own key if you prefer. Also available via MCP tool <code>lookup_uk_company</code> ($2.50/1k).
+      <strong>Zero API key setup:</strong> Companies House authentication is built in—no user API key required. Search by keyword, SIC code, location, incorporation date, or company number. Also available via MCP tool <code>lookup_uk_company</code> ($2.50/1k).
     </div>
   </main>
   <footer>

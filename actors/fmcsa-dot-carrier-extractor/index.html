@@ -192,28 +192,28 @@
             <div class="code-box" style="margin-top:0;">
               <div class="code-box-head"><span>Input JSON</span><button class="copy-btn" type="button" data-copy-target="in-json">Copy</button></div>
               <pre id="in-json">{
-  <span class="jk">&quot;state&quot;</span>: <span class="js">&quot;TX&quot;</span>,
+  <span class="jk">&quot;phyState&quot;</span>: <span class="js">&quot;TX&quot;</span>,
   <span class="jk">&quot;minPowerUnits&quot;</span>: <span class="jn">10</span>,
   <span class="jk">&quot;maxItems&quot;</span>: <span class="jn">25</span>,
-  <span class="jk">&quot;includeMotusInsurance&quot;</span>: <span class="jb">true</span>,
+  <span class="jk">&quot;includeMotusJoin&quot;</span>: <span class="jb">true</span>,
   <span class="jk">&quot;flattenForClay&quot;</span>: <span class="jb">true</span>
 }</pre>
             </div>
             <div class="code-box" style="margin-top:0;">
               <div class="code-box-head"><span>Output JSON</span><button class="copy-btn" type="button" data-copy-target="out-json">Copy</button></div>
               <pre id="out-json">{
-  <span class="jk">&quot;dotNumber&quot;</span>: <span class="js">&quot;2845120&quot;</span>,
-  <span class="jk">&quot;legalName&quot;</span>: <span class="js">&quot;LONE STAR FREIGHT LINES LLC&quot;</span>,
-  <span class="jk">&quot;physicalState&quot;</span>: <span class="js">&quot;TX&quot;</span>,
-  <span class="jk">&quot;powerUnits&quot;</span>: <span class="jn">42</span>,
-  <span class="jk">&quot;drivers&quot;</span>: <span class="jn">48</span>,
-  <span class="jk">&quot;authorityStatus&quot;</span>: <span class="js">&quot;ACTIVE&quot;</span>,
-  <span class="jk">&quot;bipdInsuranceRequired&quot;</span>: <span class="jn">750000</span>,
-  <span class="jk">&quot;bipdInsuranceOnFile&quot;</span>: <span class="jn">1000000</span>,
-  <span class="jk">&quot;bipdRenewalDate&quot;</span>: <span class="js">&quot;2027-01-18&quot;</span>,
-  <span class="jk">&quot;outOfServiceOrder&quot;</span>: <span class="jb">false</span>,
-  <span class="jk">&quot;signal_insuranceRenewalWindow&quot;</span>: <span class="js">&quot;WITHIN_30_DAYS&quot;</span>,
-  <span class="jk">&quot;signal_carrierRiskTier&quot;</span>: <span class="js">&quot;LOW&quot;</span>
+  <span class="jk">&quot;dotNumber&quot;</span>: <span class="js">&quot;1000486&quot;</span>,
+  <span class="jk">&quot;legalName&quot;</span>: <span class="js">&quot;F FLORES TRUCKING LLC&quot;</span>,
+  <span class="jk">&quot;powerUnits&quot;</span>: <span class="jn">5</span>,
+  <span class="jk">&quot;drivers&quot;</span>: <span class="jn">5</span>,
+  <span class="jk">&quot;usdotStatusLabel&quot;</span>: <span class="js">&quot;Active&quot;</span>,
+  <span class="jk">&quot;docketNumber&quot;</span>: <span class="js">&quot;MC625298&quot;</span>,
+  <span class="jk">&quot;addDate&quot;</span>: <span class="js">&quot;2026-12-15&quot;</span>,
+  <span class="jk">&quot;bipd_insurer_name&quot;</span>: <span class="js">&quot;Great West Casualty Co&quot;</span>,
+  <span class="jk">&quot;signal_fleet_size_tier&quot;</span>: <span class="js">&quot;small_2_10&quot;</span>,
+  <span class="jk">&quot;signal_usdot_age_days&quot;</span>: <span class="jn">9</span>,
+  <span class="jk">&quot;signal_is_new_usdot30d&quot;</span>: <span class="jb">true</span>,
+  <span class="jk">&quot;signal_motus_authority_status&quot;</span>: <span class="js">&quot;Active&quot;</span>
 }</pre>
             </div>
           </div>
@@ -242,10 +242,10 @@
               </div>
             </div>
             <textarea class="json-editor" data-pg-input spellcheck="false" aria-label="Edit Actor input JSON">{
-  &quot;state&quot;: &quot;TX&quot;,
+  &quot;phyState&quot;: &quot;TX&quot;,
   &quot;minPowerUnits&quot;: 10,
   &quot;maxItems&quot;: 25,
-  &quot;includeMotusInsurance&quot;: true,
+  &quot;includeMotusJoin&quot;: true,
   &quot;flattenForClay&quot;: true
 }</textarea>
           </div>
@@ -254,7 +254,7 @@
               <div class="code-box-head"><span>Apify Sync Run Endpoint (cURL)</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
               <pre id="snip-curl">curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~fmcsa-dot-carrier-extractor/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;state&quot;:&quot;TX&quot;,&quot;minPowerUnits&quot;:10,&quot;maxItems&quot;:25,&quot;includeMotusInsurance&quot;:true,&quot;flattenForClay&quot;:true}'</pre>
+  -d '{&quot;phyState&quot;:&quot;TX&quot;,&quot;minPowerUnits&quot;:10,&quot;maxItems&quot;:25,&quot;includeMotusJoin&quot;:true,&quot;flattenForClay&quot;:true}'</pre>
             </div>
           </div>
           <div class="tab-panel" data-panel="node">
@@ -266,10 +266,10 @@
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      &quot;state&quot;: &quot;TX&quot;,
+      &quot;phyState&quot;: &quot;TX&quot;,
       &quot;minPowerUnits&quot;: 10,
       &quot;maxItems&quot;: 25,
-      &quot;includeMotusInsurance&quot;: true,
+      &quot;includeMotusJoin&quot;: true,
       &quot;flattenForClay&quot;: true
     }),
   }
@@ -285,10 +285,10 @@ console.log(rows);</pre>
 
 url = f&quot;https://api.apify.com/v2/acts/metricgrid~fmcsa-dot-carrier-extractor/run-sync-get-dataset-items?token={os.environ['APIFY_TOKEN']}&quot;
 payload = {
-  &quot;state&quot;: &quot;TX&quot;,
+  &quot;phyState&quot;: &quot;TX&quot;,
   &quot;minPowerUnits&quot;: 10,
   &quot;maxItems&quot;: 25,
-  &quot;includeMotusInsurance&quot;: True,
+  &quot;includeMotusJoin&quot;: True,
   &quot;flattenForClay&quot;: True
 }
 rows = requests.post(url, json=payload, timeout=120).json()
@@ -302,10 +302,10 @@ print(rows)</pre>
 {
   &quot;tool&quot;: &quot;fmcsa_carriers&quot;,
   &quot;arguments&quot;: {
-      &quot;state&quot;: &quot;TX&quot;,
+      &quot;phyState&quot;: &quot;TX&quot;,
       &quot;minPowerUnits&quot;: 10,
       &quot;maxItems&quot;: 25,
-      &quot;includeMotusInsurance&quot;: true,
+      &quot;includeMotusJoin&quot;: true,
       &quot;flattenForClay&quot;: true
   }
 }</pre>
@@ -318,7 +318,7 @@ print(rows)</pre>
 Method: POST
 URL:    https://api.apify.com/v2/acts/metricgrid~fmcsa-dot-carrier-extractor/run-sync-get-dataset-items?token={{APIFY_TOKEN}}
 Header: Content-Type: application/json
-Body:   {&quot;state&quot;:&quot;TX&quot;,&quot;minPowerUnits&quot;:10,&quot;maxItems&quot;:25,&quot;includeMotusInsurance&quot;:true,&quot;flattenForClay&quot;:true}</pre>
+Body:   {&quot;phyState&quot;:&quot;TX&quot;,&quot;minPowerUnits&quot;:10,&quot;maxItems&quot;:25,&quot;includeMotusJoin&quot;:true,&quot;flattenForClay&quot;:true}</pre>
             </div>
           </div>
         </section>
@@ -326,7 +326,7 @@ Body:   {&quot;state&quot;:&quot;TX&quot;,&quot;minPowerUnits&quot;:10,&quot;max
         <section id="schema" class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Input Schema (16 Fields)</h2>
+              <h2 class="card-title">Input Schema (21 Fields)</h2>
               <p class="card-sub">Auto-synced from <code>.actor/input_schema.json</code>.</p>
             </div>
           </div>
@@ -435,6 +435,36 @@ Body:   {&quot;state&quot;:&quot;TX&quot;,&quot;minPowerUnits&quot;:10,&quot;max
         <td>boolean</td>
         <td><code>false</code></td>
         <td>Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.</td>
+      </tr>
+<tr>
+        <td><code>usdotStatus</code></td>
+        <td>string</td>
+        <td><code>null</code></td>
+        <td>Filter census records by USDOT status code: A = Active, I = Inactive.</td>
+      </tr>
+<tr>
+        <td><code>authorityStatus</code></td>
+        <td>string</td>
+        <td><code>null</code></td>
+        <td>Keep carriers whose 2026 MOTUS operating authority matches this status (requires includeMotusJoin: true).</td>
+      </tr>
+<tr>
+        <td><code>hasInsurance</code></td>
+        <td>boolean</td>
+        <td><code>false</code></td>
+        <td>Keep only carriers that matched an insurance policy in 2026 MOTUS Complete Insurance.</td>
+      </tr>
+<tr>
+        <td><code>renewalWithinDays</code></td>
+        <td>integer</td>
+        <td><code>null</code></td>
+        <td>Keep only carriers whose estimated BIPD policy anniversary is within this many days (e.g. 30, 60, or 90).</td>
+      </tr>
+<tr>
+        <td><code>entityType</code></td>
+        <td>string</td>
+        <td><code>null</code></td>
+        <td>Filter by role using census carship and MOTUS authority type.</td>
       </tr></tbody>
             </table>
           </div>

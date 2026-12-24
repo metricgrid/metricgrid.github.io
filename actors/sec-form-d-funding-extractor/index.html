@@ -24,7 +24,7 @@
   <link rel="alternate" type="application/json" href="https://metricgrid.github.io/openapi.json" title="MetricGrid OpenAPI 3.1 Spec" />
   <link rel="alternate" type="text/plain" href="https://metricgrid.github.io/llms.txt" title="MetricGrid llms.txt" />
   <link rel="stylesheet" href="../../assets/style.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SEC Form D Startups & Net-New Raises","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/sec-form-d-funding-extractor/","description":"Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD","description":"$3.00 per 1,000 filing-extracted events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"SEC Form D Startups","item":"https://metricgrid.github.io/actors/sec-form-d-funding-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does excludePooledFunds filter out hedge funds and SPVs?","acceptedAnswer":{"@type":"Answer","text":"It inspects the SEC Form D XML industryGroupType, federalExemptionsExclusions (3C.1 / 3C.7), and entity-name patterns to remove pooled investment funds, REITs, and SPVs—typically cutting 60–70% of non-startup noise."}},{"@type":"Question","name":"Why does Form D/A net-new capital matter?","acceptedAnswer":{"@type":"Answer","text":"Form D/A amendments report cumulative totalAmountSold, not incremental dollars. This Actor compares prior filings for the same issuer to compute netNewCapitalSold so you never double-count an old round."}},{"@type":"Question","name":"How does deltaMode prevent paying twice for the same filing?","acceptedAnswer":{"@type":"Answer","text":"Set deltaMode: \"new_only\" with a stateStoreName. Previously seen accession numbers emit zero billable events ($0 cost)."}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"SEC Form D Startups & Net-New Raises","applicationCategory":"BusinessApplication","operatingSystem":"Cloud (Apify Platform)","url":"https://metricgrid.github.io/actors/sec-form-d-funding-extractor/","description":"Parses raw SEC EDGAR Form D and Form D/A XML filings, strips ~60–70% pooled investment funds, hedge funds, and REITs when excludePooledFunds is enabled, and computes net-new capital raised between amendments.","publisher":{"@type":"Organization","name":"MetricGrid","url":"https://metricgrid.github.io"},"offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD","description":"$3.00 per 1,000 filing-extracted events ($0.00 start fee)"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MetricGrid","item":"https://metricgrid.github.io/"},{"@type":"ListItem","position":2,"name":"Actors","item":"https://metricgrid.github.io/#catalog"},{"@type":"ListItem","position":3,"name":"SEC Form D Startups","item":"https://metricgrid.github.io/actors/sec-form-d-funding-extractor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does excludePooledFunds filter out hedge funds and SPVs?","acceptedAnswer":{"@type":"Answer","text":"It inspects the SEC Form D XML industryGroupType, federalExemptionsExclusions (3C.1 / 3C.7), and entity-name patterns to remove pooled investment funds, REITs, and SPVs—typically cutting 60–70% of non-startup noise."}},{"@type":"Question","name":"Why does Form D/A net-new capital matter?","acceptedAnswer":{"@type":"Answer","text":"Form D/A amendments report cumulative totalAmountSold, not incremental dollars. This Actor compares prior filings for the same issuer to compute netNewAmountSold so you never double-count an old round."}},{"@type":"Question","name":"How does deltaMode prevent paying twice for the same filing?","acceptedAnswer":{"@type":"Answer","text":"Set deltaMode: \"new_only\" with a stateStoreName. Previously seen accession numbers emit zero billable events ($0 cost)."}}]}]}</script>
 </head>
 <body>
 <div class="shell">
@@ -192,7 +192,6 @@
             <div class="code-box" style="margin-top:0;">
               <div class="code-box-head"><span>Input JSON</span><button class="copy-btn" type="button" data-copy-target="in-json">Copy</button></div>
               <pre id="in-json">{
-  <span class="jk">&quot;daysBack&quot;</span>: <span class="jn">7</span>,
   <span class="jk">&quot;excludePooledFunds&quot;</span>: <span class="jb">true</span>,
   <span class="jk">&quot;minAmountSold&quot;</span>: <span class="jn">1000000</span>,
   <span class="jk">&quot;maxItems&quot;</span>: <span class="jn">25</span>,
@@ -202,18 +201,22 @@
             <div class="code-box" style="margin-top:0;">
               <div class="code-box-head"><span>Output JSON</span><button class="copy-btn" type="button" data-copy-target="out-json">Copy</button></div>
               <pre id="out-json">{
-  <span class="jk">&quot;cik&quot;</span>: <span class="js">&quot;0001984210&quot;</span>,
-  <span class="jk">&quot;entityName&quot;</span>: <span class="js">&quot;NORTHSTAR ROBOTICS INC.&quot;</span>,
+  <span class="jk">&quot;accessionNumber&quot;</span>: <span class="js">&quot;0002171147-26-000002&quot;</span>,
+  <span class="jk">&quot;cik&quot;</span>: <span class="js">&quot;0002171147&quot;</span>,
+  <span class="jk">&quot;issuerName&quot;</span>: <span class="js">&quot;Siftsy, LLC&quot;</span>,
   <span class="jk">&quot;formType&quot;</span>: <span class="js">&quot;D/A&quot;</span>,
-  <span class="jk">&quot;filingDate&quot;</span>: <span class="js">&quot;2026-12-19&quot;</span>,
+  <span class="jk">&quot;filedAt&quot;</span>: <span class="js">&quot;2026-12-23&quot;</span>,
   <span class="jk">&quot;industryGroup&quot;</span>: <span class="js">&quot;Other Technology&quot;</span>,
-  <span class="jk">&quot;state&quot;</span>: <span class="js">&quot;CA&quot;</span>,
-  <span class="jk">&quot;totalOfferingAmount&quot;</span>: <span class="jn">12000000</span>,
-  <span class="jk">&quot;totalAmountSold&quot;</span>: <span class="jn">8500000</span>,
-  <span class="jk">&quot;netNewCapitalSold&quot;</span>: <span class="jn">3500000</span>,
-  <span class="jk">&quot;isPooledInvestmentFund&quot;</span>: <span class="jb">false</span>,
-  <span class="jk">&quot;signal_roundStage&quot;</span>: <span class="js">&quot;SERIES_A_LIKE&quot;</span>,
-  <span class="jk">&quot;signal_isNetNewRaise&quot;</span>: <span class="jb">true</span>
+  <span class="jk">&quot;state&quot;</span>: <span class="js">&quot;NY&quot;</span>,
+  <span class="jk">&quot;totalOfferingAmount&quot;</span>: <span class="jn">395000</span>,
+  <span class="jk">&quot;totalAmountSold&quot;</span>: <span class="jn">395000</span>,
+  <span class="jk">&quot;investorsCount&quot;</span>: <span class="jn">11</span>,
+  <span class="jk">&quot;priorAmountSold&quot;</span>: <span class="jn">395000</span>,
+  <span class="jk">&quot;netNewAmountSold&quot;</span>: <span class="jn">0</span>,
+  <span class="jk">&quot;issuerPhone&quot;</span>: <span class="js">&quot;6463896186&quot;</span>,
+  <span class="jk">&quot;signal_entity_class&quot;</span>: <span class="js">&quot;operating_startup&quot;</span>,
+  <span class="jk">&quot;signal_percent_sold&quot;</span>: <span class="jn">100</span>,
+  <span class="jk">&quot;delta_status&quot;</span>: <span class="js">&quot;new&quot;</span>
 }</pre>
             </div>
           </div>
@@ -242,7 +245,6 @@
               </div>
             </div>
             <textarea class="json-editor" data-pg-input spellcheck="false" aria-label="Edit Actor input JSON">{
-  &quot;daysBack&quot;: 7,
   &quot;excludePooledFunds&quot;: true,
   &quot;minAmountSold&quot;: 1000000,
   &quot;maxItems&quot;: 25,
@@ -254,7 +256,7 @@
               <div class="code-box-head"><span>Apify Sync Run Endpoint (cURL)</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
               <pre id="snip-curl">curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~sec-form-d-funding-extractor/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;daysBack&quot;:7,&quot;excludePooledFunds&quot;:true,&quot;minAmountSold&quot;:1000000,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}'</pre>
+  -d '{&quot;excludePooledFunds&quot;:true,&quot;minAmountSold&quot;:1000000,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}'</pre>
             </div>
           </div>
           <div class="tab-panel" data-panel="node">
@@ -266,7 +268,6 @@
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      &quot;daysBack&quot;: 7,
       &quot;excludePooledFunds&quot;: true,
       &quot;minAmountSold&quot;: 1000000,
       &quot;maxItems&quot;: 25,
@@ -285,7 +286,6 @@ console.log(rows);</pre>
 
 url = f&quot;https://api.apify.com/v2/acts/metricgrid~sec-form-d-funding-extractor/run-sync-get-dataset-items?token={os.environ['APIFY_TOKEN']}&quot;
 payload = {
-  &quot;daysBack&quot;: 7,
   &quot;excludePooledFunds&quot;: True,
   &quot;minAmountSold&quot;: 1000000,
   &quot;maxItems&quot;: 25,
@@ -302,7 +302,6 @@ print(rows)</pre>
 {
   &quot;tool&quot;: &quot;sec_form_d_funding&quot;,
   &quot;arguments&quot;: {
-      &quot;daysBack&quot;: 7,
       &quot;excludePooledFunds&quot;: true,
       &quot;minAmountSold&quot;: 1000000,
       &quot;maxItems&quot;: 25,
@@ -318,7 +317,7 @@ print(rows)</pre>
 Method: POST
 URL:    https://api.apify.com/v2/acts/metricgrid~sec-form-d-funding-extractor/run-sync-get-dataset-items?token={{APIFY_TOKEN}}
 Header: Content-Type: application/json
-Body:   {&quot;daysBack&quot;:7,&quot;excludePooledFunds&quot;:true,&quot;minAmountSold&quot;:1000000,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}</pre>
+Body:   {&quot;excludePooledFunds&quot;:true,&quot;minAmountSold&quot;:1000000,&quot;maxItems&quot;:25,&quot;flattenForClay&quot;:true}</pre>
             </div>
           </div>
         </section>
@@ -326,7 +325,7 @@ Body:   {&quot;daysBack&quot;:7,&quot;excludePooledFunds&quot;:true,&quot;minAmo
         <section id="schema" class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Input Schema (13 Fields)</h2>
+              <h2 class="card-title">Input Schema (17 Fields)</h2>
               <p class="card-sub">Auto-synced from <code>.actor/input_schema.json</code>.</p>
             </div>
           </div>
@@ -353,6 +352,24 @@ Body:   {&quot;daysBack&quot;:7,&quot;excludePooledFunds&quot;:true,&quot;minAmo
         <td>Required. Inclusive filing date, YYYY-MM-DD. Sent to EDGAR as enddt.</td>
       </tr>
 <tr>
+        <td><code>excludePooledFunds</code></td>
+        <td>boolean</td>
+        <td><code>false</code></td>
+        <td>Filters out the ~60-70% of Form D filings from hedge funds, private equity funds, REITs, and SPVs so you only pay for operating startups.</td>
+      </tr>
+<tr>
+        <td><code>filingType</code></td>
+        <td>string</td>
+        <td><code>&quot;all&quot;</code></td>
+        <td>Filter between initial Form D filings and Form D/A amendments.</td>
+      </tr>
+<tr>
+        <td><code>latestPerIssuer</code></td>
+        <td>boolean</td>
+        <td><code>false</code></td>
+        <td>Deduplicate by CIK so an issuer with both a Form D and a Form D/A in the window is emitted once.</td>
+      </tr>
+<tr>
         <td><code>minOfferingAmount</code></td>
         <td>integer</td>
         <td><code>null</code></td>
@@ -363,6 +380,18 @@ Body:   {&quot;daysBack&quot;:7,&quot;excludePooledFunds&quot;:true,&quot;minAmo
         <td>integer</td>
         <td><code>null</code></td>
         <td>Keep filings whose XML total offering amount is at most this many dollars.</td>
+      </tr>
+<tr>
+        <td><code>minAmountSold</code></td>
+        <td>number</td>
+        <td><code>null</code></td>
+        <td>Keep filings whose totalAmountSold is at least this many dollars.</td>
+      </tr>
+<tr>
+        <td><code>minInvestors</code></td>
+        <td>integer</td>
+        <td><code>null</code></td>
+        <td>Keep filings with at least this many investors already invested.</td>
       </tr>
 <tr>
         <td><code>industryGroup</code></td>
@@ -389,12 +418,6 @@ Body:   {&quot;daysBack&quot;:7,&quot;excludePooledFunds&quot;:true,&quot;minAmo
         <td>Hard cap on saved filings. Each saved filing is one XML request. Default 50. Cannot exceed 500.</td>
       </tr>
 <tr>
-        <td><code>excludePooledFunds</code></td>
-        <td>boolean</td>
-        <td><code>false</code></td>
-        <td>Filters out the ~60-70% of Form D filings from hedge funds, private equity funds, REITs, and SPVs so you only pay for operating startups.</td>
-      </tr>
-<tr>
         <td><code>deltaMode</code></td>
         <td>string</td>
         <td><code>&quot;off&quot;</code></td>
@@ -415,8 +438,8 @@ Body:   {&quot;daysBack&quot;:7,&quot;excludePooledFunds&quot;:true,&quot;minAmo
 <tr>
         <td><code>flattenForClay</code></td>
         <td>boolean</td>
-        <td><code>false</code></td>
-        <td>Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.</td>
+        <td><code>true</code></td>
+        <td>Hoists key nested fields (_signals, _delta, contacts and executive summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.</td>
       </tr></tbody>
             </table>
           </div>
@@ -434,7 +457,7 @@ Body:   {&quot;daysBack&quot;:7,&quot;excludePooledFunds&quot;:true,&quot;minAmo
       </details>
 <details class="faq-item">
         <summary>Why does Form D/A net-new capital matter?</summary>
-        <p>Form D/A amendments report cumulative totalAmountSold, not incremental dollars. This Actor compares prior filings for the same issuer to compute netNewCapitalSold so you never double-count an old round.</p>
+        <p>Form D/A amendments report cumulative totalAmountSold, not incremental dollars. This Actor compares prior filings for the same issuer to compute netNewAmountSold so you never double-count an old round.</p>
       </details>
 <details class="faq-item">
         <summary>How does deltaMode prevent paying twice for the same filing?</summary>

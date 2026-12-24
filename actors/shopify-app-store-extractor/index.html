@@ -192,21 +192,21 @@
             <div class="code-box" style="margin-top:0;">
               <div class="code-box-head"><span>Input JSON</span><button class="copy-btn" type="button" data-copy-target="in-json">Copy</button></div>
               <pre id="in-json">{
-  <span class="jk">&quot;category&quot;</span>: <span class="js">&quot;marketing&quot;</span>,
+  <span class="jk">&quot;categoryUrl&quot;</span>: <span class="js">&quot;marketing-and-conversion-marketing-email-marketing/all&quot;</span>,
   <span class="jk">&quot;maxItems&quot;</span>: <span class="jn">50</span>
 }</pre>
             </div>
             <div class="code-box" style="margin-top:0;">
               <div class="code-box-head"><span>Output JSON</span><button class="copy-btn" type="button" data-copy-target="out-json">Copy</button></div>
               <pre id="out-json">{
-  <span class="jk">&quot;appSlug&quot;</span>: <span class="js">&quot;klaviyo-email-marketing&quot;</span>,
-  <span class="jk">&quot;appName&quot;</span>: &quot;Klaviyo: Email Marketing &amp; SMS<span class="js">&quot;,
-  &quot;</span>developerName<span class="js">&quot;: &quot;</span>Klaviyo<span class="js">&quot;,
+  <span class="jk">&quot;slug&quot;</span>: <span class="js">&quot;klaviyo-email-marketing&quot;</span>,
+  <span class="jk">&quot;name&quot;</span>: &quot;Klaviyo: Email Marketing &amp; SMS<span class="js">&quot;,
+  &quot;</span>developer<span class="js">&quot;: &quot;</span>Klaviyo<span class="js">&quot;,
   &quot;</span>rating<span class="js">&quot;: 4.7,
-  &quot;</span>reviewsCount<span class="js">&quot;: 2480,
+  &quot;</span>reviewCount<span class="js">&quot;: 2480,
   &quot;</span>builtForShopify<span class="js">&quot;: true,
   &quot;</span>hasFreePlan<span class="js">&quot;: true,
-  &quot;</span>startingPriceUsd&quot;: <span class="jn">20</span>
+  &quot;</span>lowestPaidPriceUsd&quot;: <span class="jn">20</span>
 }</pre>
             </div>
           </div>
@@ -235,7 +235,7 @@
               </div>
             </div>
             <textarea class="json-editor" data-pg-input spellcheck="false" aria-label="Edit Actor input JSON">{
-  &quot;category&quot;: &quot;marketing&quot;,
+  &quot;categoryUrl&quot;: &quot;marketing-and-conversion-marketing-email-marketing/all&quot;,
   &quot;maxItems&quot;: 50
 }</textarea>
           </div>
@@ -244,7 +244,7 @@
               <div class="code-box-head"><span>Apify Sync Run Endpoint (cURL)</span><button class="copy-btn" type="button" data-copy-target="snip-curl">Copy</button></div>
               <pre id="snip-curl">curl -X POST &quot;https://api.apify.com/v2/acts/metricgrid~shopify-app-store-extractor/run-sync-get-dataset-items?token=$APIFY_TOKEN&quot; \
   -H &quot;Content-Type: application/json&quot; \
-  -d '{&quot;category&quot;:&quot;marketing&quot;,&quot;maxItems&quot;:50}'</pre>
+  -d '{&quot;categoryUrl&quot;:&quot;marketing-and-conversion-marketing-email-marketing/all&quot;,&quot;maxItems&quot;:50}'</pre>
             </div>
           </div>
           <div class="tab-panel" data-panel="node">
@@ -256,7 +256,7 @@
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      &quot;category&quot;: &quot;marketing&quot;,
+      &quot;categoryUrl&quot;: &quot;marketing-and-conversion-marketing-email-marketing/all&quot;,
       &quot;maxItems&quot;: 50
     }),
   }
@@ -272,7 +272,7 @@ console.log(rows);</pre>
 
 url = f&quot;https://api.apify.com/v2/acts/metricgrid~shopify-app-store-extractor/run-sync-get-dataset-items?token={os.environ['APIFY_TOKEN']}&quot;
 payload = {
-  &quot;category&quot;: &quot;marketing&quot;,
+  &quot;categoryUrl&quot;: &quot;marketing-and-conversion-marketing-email-marketing/all&quot;,
   &quot;maxItems&quot;: 50
 }
 rows = requests.post(url, json=payload, timeout=120).json()
@@ -286,7 +286,7 @@ print(rows)</pre>
 {
   &quot;tool&quot;: &quot;shopify_app_store&quot;,
   &quot;arguments&quot;: {
-      &quot;category&quot;: &quot;marketing&quot;,
+      &quot;categoryUrl&quot;: &quot;marketing-and-conversion-marketing-email-marketing/all&quot;,
       &quot;maxItems&quot;: 50
   }
 }</pre>
@@ -299,7 +299,7 @@ print(rows)</pre>
 Method: POST
 URL:    https://api.apify.com/v2/acts/metricgrid~shopify-app-store-extractor/run-sync-get-dataset-items?token={{APIFY_TOKEN}}
 Header: Content-Type: application/json
-Body:   {&quot;category&quot;:&quot;marketing&quot;,&quot;maxItems&quot;:50}</pre>
+Body:   {&quot;categoryUrl&quot;:&quot;marketing-and-conversion-marketing-email-marketing/all&quot;,&quot;maxItems&quot;:50}</pre>
             </div>
           </div>
         </section>
@@ -307,7 +307,7 @@ Body:   {&quot;category&quot;:&quot;marketing&quot;,&quot;maxItems&quot;:50}</pr
         <section id="schema" class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Input Schema (6 Fields)</h2>
+              <h2 class="card-title">Input Schema (8 Fields)</h2>
               <p class="card-sub">Auto-synced from <code>.actor/input_schema.json</code>.</p>
             </div>
           </div>
@@ -337,7 +337,7 @@ Body:   {&quot;category&quot;:&quot;marketing&quot;,&quot;maxItems&quot;:50}</pr
         <td><code>categoryUrl</code></td>
         <td>string</td>
         <td><code>null</code></td>
-        <td>Optional Shopify App Store category URL or slug (e.g., 'marketing-and-conversion' or 'https://apps.shopify.com/categories/marketing-and-conversion').</td>
+        <td>Optional Shopify App Store category URL or slug (e.g., 'marketing-and-conversion-marketing-email-marketing/all'). A full list URL ending in /all is paged with ?page=N. A category showcase page has no full list, so its subcategories are followed until maxItems is reached.</td>
       </tr>
 <tr>
         <td><code>includeReviews</code></td>
@@ -356,6 +356,18 @@ Body:   {&quot;category&quot;:&quot;marketing&quot;,&quot;maxItems&quot;:50}</pr
         <td>integer</td>
         <td><code>25</code></td>
         <td>Strict maximum number of unique Shopify apps to extract.</td>
+      </tr>
+<tr>
+        <td><code>reviewSort</code></td>
+        <td>string</td>
+        <td><code>&quot;relevant&quot;</code></td>
+        <td>'relevant' (site default) or 'newest'.</td>
+      </tr>
+<tr>
+        <td><code>reviewRatings</code></td>
+        <td>array</td>
+        <td><code>null</code></td>
+        <td>Optional. Only reviews with these star ratings, e.g. [1, 2] for complaints.</td>
       </tr></tbody>
             </table>
           </div>

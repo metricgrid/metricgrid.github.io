@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SAM.gov + USAspending.gov: Matching Active Federal RFPs to Incumbent Past Awards — MetricGrid</title>
-  <meta name="description" content="Enrich active SAM.gov federal solicitations with live USAspending.gov incumbent award history and deadline urgency tiers without a SAM.gov API key." />
+  <title>SAM.gov + USAspending.gov: Matching Active Federal RFPs to USAspending NAICS Market History — MetricGrid</title>
+  <meta name="description" content="Enrich active SAM.gov federal solicitations with notice details, live USAspending.gov NAICS market history and deadline urgency tiers without a SAM.gov API key." />
   <link rel="stylesheet" href="../assets/style.css" />
 </head>
 <body>
@@ -21,18 +21,18 @@
   </header>
   <main class="wrap">
     <div class="breadcrumb"><a href="../index.html">MetricGrid</a> / Guides</div>
-    <h1>SAM.gov + USAspending.gov: Matching Active Federal RFPs to Incumbent Past Awards</h1>
-    <p class="lead">Knowing an RFP is open on SAM.gov is only half the bid/no-bid decision. GovCon BD teams need to know who holds the incumbent awards in that NAICS code and how many days remain before the response deadline.</p>
+    <h1>SAM.gov + USAspending.gov: Matching Active Federal RFPs to NAICS Market History</h1>
+    <p class="lead">Knowing an RFP is open on SAM.gov is only half the bid/no-bid decision. GovCon BD teams need to know who wins the largest awards in that NAICS code and how many days remain before the response deadline.</p>
 
     <h2>Why SAM.gov Alone Isn't Enough</h2>
     <ul>
-      <li><strong>No incumbent context:</strong> SAM.gov opportunity notices rarely list prior award winners or historical spend volume in that NAICS code.</li>
+      <li><strong>No market context:</strong> SAM.gov opportunity notices rarely list prior award winners or historical spend volume in that NAICS code.</li>
       <li><strong>90-day API key churn:</strong> Official SAM.gov public API keys expire every 90 days and impose tight daily quotas.</li>
       <li><strong>Deadline triage:</strong> Solicitations with 3 days left require a very different workflow from presolicitations 45 days out.</li>
     </ul>
 
     <h2>Live SAM.gov + USAspending Join (No API Key)</h2>
-    <p><a href="https://apify.com/metricgrid/sam-gov-contracts-extractor"><code>metricgrid/sam-gov-contracts-extractor</code></a> (<code>rBfY4nammhKe9o21q</code>) fetches active solicitations and joins each opportunity's 4-to-6-digit NAICS code against live USAspending.gov past awards when <code>includePastAwards: true</code> (default).</p>
+    <p><a href="https://apify.com/metricgrid/sam-gov-contracts-extractor"><code>metricgrid/sam-gov-contracts-extractor</code></a> (<code>rBfY4nammhKe9o21q</code>) fetches active solicitations and reads each notice's detail record (contacts, NAICS, PSC, set-aside, place of performance, description, attachments, award winner) and joins the notice's NAICS code against the largest live USAspending.gov awards in that NAICS, as market context rather than the previous winner of that contract, when <code>includePastAwards: true</code> (default).</p>
 
     <h2>Example v0.2 Payload: Active IT &amp; Cybersecurity Solicitations</h2>
 <pre><code>{
@@ -49,17 +49,18 @@
 
     <h2>Sample Flattened Output</h2>
 <pre><code>{
-  "noticeId": "32fe971c6d0d497fa788b11c4718f007",
-  "title": "CRYOGENIC VENT CLEANING",
-  "solicitationNumber": "N0040627Q0091",
+  "noticeId": "30caf970ae41458d8c343fd03087e45d",
+  "title": "OFFICE AUTOMATION ASSISTANT SUPPORT SERVICES",
+  "solicitationNumber": "N00244-27-R-0005",
   "noticeType": "Solicitation",
   "agency": "DEPT OF DEFENSE",
-  "responseDeadline": "2026-12-30T17:00:00+00:00",
-  "signal_days_to_deadline": 9,
-  "signal_urgency_tier": "active_30d",
-  "signal_is_set_aside": false,
-  "signal_has_incumbent_history": true,
-  "signal_incumbent_name": "ACME FEDERAL SERVICES LLC",
+  "responseDeadline": "2028-01-18T18:00:00.000Z",
+  "signal_days_to_deadline": 390,
+  "signal_urgency_tier": "long_window",
+  "signal_is_set_aside": true,
+  "pscCode": "R699",
+  "contactEmail": "jose.g.juarez8.civ@us.navy.mil",
+  "naicsMarketHistory_topRecipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
   "delta_status": "new"
 }</code></pre>
 

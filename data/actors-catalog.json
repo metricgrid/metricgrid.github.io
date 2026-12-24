@@ -42,25 +42,25 @@
         "title": "2026 FMCSA MOTUS Migration Guide"
       },
       "sampleInput": {
-        "state": "TX",
+        "phyState": "TX",
         "minPowerUnits": 10,
         "maxItems": 25,
-        "includeMotusInsurance": true,
+        "includeMotusJoin": true,
         "flattenForClay": true
       },
       "sampleOutput": {
-        "dotNumber": "2845120",
-        "legalName": "LONE STAR FREIGHT LINES LLC",
-        "physicalState": "TX",
-        "powerUnits": 42,
-        "drivers": 48,
-        "authorityStatus": "ACTIVE",
-        "bipdInsuranceRequired": 750000,
-        "bipdInsuranceOnFile": 1000000,
-        "bipdRenewalDate": "2027-01-18",
-        "outOfServiceOrder": false,
-        "signal_insuranceRenewalWindow": "WITHIN_30_DAYS",
-        "signal_carrierRiskTier": "LOW"
+        "dotNumber": "1000486",
+        "legalName": "F FLORES TRUCKING LLC",
+        "powerUnits": 5,
+        "drivers": 5,
+        "usdotStatusLabel": "Active",
+        "docketNumber": "MC625298",
+        "addDate": "2026-12-15",
+        "bipd_insurer_name": "Great West Casualty Co",
+        "signal_fleet_size_tier": "small_2_10",
+        "signal_usdot_age_days": 9,
+        "signal_is_new_usdot30d": true,
+        "signal_motus_authority_status": "Active"
       },
       "faqs": [
         {
@@ -114,25 +114,28 @@
         "title": "Filtering SEC Form D Filings for Operating Startups"
       },
       "sampleInput": {
-        "daysBack": 7,
         "excludePooledFunds": true,
         "minAmountSold": 1000000,
         "maxItems": 25,
         "flattenForClay": true
       },
       "sampleOutput": {
-        "cik": "0001984210",
-        "entityName": "NORTHSTAR ROBOTICS INC.",
+        "accessionNumber": "0002171147-26-000002",
+        "cik": "0002171147",
+        "issuerName": "Siftsy, LLC",
         "formType": "D/A",
-        "filingDate": "2026-12-19",
+        "filedAt": "2026-12-23",
         "industryGroup": "Other Technology",
-        "state": "CA",
-        "totalOfferingAmount": 12000000,
-        "totalAmountSold": 8500000,
-        "netNewCapitalSold": 3500000,
-        "isPooledInvestmentFund": false,
-        "signal_roundStage": "SERIES_A_LIKE",
-        "signal_isNetNewRaise": true
+        "state": "NY",
+        "totalOfferingAmount": 395000,
+        "totalAmountSold": 395000,
+        "investorsCount": 11,
+        "priorAmountSold": 395000,
+        "netNewAmountSold": 0,
+        "issuerPhone": "6463896186",
+        "signal_entity_class": "operating_startup",
+        "signal_percent_sold": 100,
+        "delta_status": "new"
       },
       "faqs": [
         {
@@ -141,7 +144,7 @@
         },
         {
           "q": "Why does Form D/A net-new capital matter?",
-          "a": "Form D/A amendments report cumulative totalAmountSold, not incremental dollars. This Actor compares prior filings for the same issuer to compute netNewCapitalSold so you never double-count an old round."
+          "a": "Form D/A amendments report cumulative totalAmountSold, not incremental dollars. This Actor compares prior filings for the same issuer to compute netNewAmountSold so you never double-count an old round."
         },
         {
           "q": "How does deltaMode prevent paying twice for the same filing?",
@@ -151,7 +154,7 @@
     },
     {
       "slug": "sam-gov-contracts-extractor",
-      "name": "SAM.gov Contracts + USAspending Incumbents",
+      "name": "SAM.gov Contracts + USAspending NAICS Market History",
       "shortName": "SAM.gov + USAspending",
       "status": "live",
       "launchLabel": "Live v0.2",
@@ -173,8 +176,8 @@
         "SAM.gov Contract Opportunities",
         "USAspending.gov Historical Award API"
       ],
-      "tagline": "Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.",
-      "summary": "Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency.",
+      "tagline": "Active US federal RFPs with each notice's detail record (contacts, NAICS, PSC, set-aside, attachments, award winner), USAspending.gov NAICS market history, and deadline urgency tiers.",
+      "summary": "Extracts active US federal solicitations without requiring a SAM.gov API key, reads each notice's detail record for contacts, NAICS, PSC, set-aside, place of performance, description, attachments and award winner, and adds the largest USAspending.gov awards in the notice's NAICS code as market context (not the previous winner of that contract).",
       "idealBuyers": [
         "GovCon business development & capture teams",
         "Federal IT & staffing contractors",
@@ -182,26 +185,31 @@
       ],
       "relatedGuide": {
         "href": "guides/sam-gov-usaspending-incumbents.html",
-        "title": "Matching SAM.gov RFPs to USAspending Incumbents"
+        "title": "Matching SAM.gov RFPs to USAspending NAICS Market History"
       },
       "sampleInput": {
-        "naicsCode": "541512",
+        "naicsCodes": [
+          "541511"
+        ],
         "activeOnly": true,
-        "includeUsaspendingIncumbent": true,
+        "includePastAwards": true,
         "maxItems": 25,
         "flattenForClay": true
       },
       "sampleOutput": {
-        "solicitationNumber": "W912DY-26-R-0041",
-        "title": "Cloud Security Operations & Zero Trust Engineering",
-        "department": "DEPT OF DEFENSE",
-        "naicsCode": "541512",
-        "setAside": "SBA",
-        "responseDeadline": "2027-01-12",
-        "topIncumbentName": "BOOZ ALLEN HAMILTON INC",
-        "historicalAwardsCount": 18,
-        "signal_urgencyTier": "CLOSING_30D",
-        "signal_smallBusinessFriendly": true
+        "noticeId": "8b16716e44154b199f65b9c614177045",
+        "solicitationNumber": "140R1726Q0052",
+        "title": "D--Leavenworth SWISP Programming",
+        "noticeType": "Award Notice",
+        "department": "INTERIOR, DEPARTMENT OF THE",
+        "naicsCode": "541511",
+        "pscCode": "DH01",
+        "contactEmail": "msanderlin@usbr.gov",
+        "awardeeName": "SOAP ENGINEERING, LLC",
+        "awardAmountUsd": 24210,
+        "naicsMarketHistory_topRecipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+        "signal_urgency_tier": "unknown",
+        "delta_status": "new"
       },
       "faqs": [
         {
@@ -209,8 +217,8 @@
           "a": "No. It works out of the box with zero government API keys or registration delays."
         },
         {
-          "q": "How are USAspending.gov incumbents matched?",
-          "a": "Each active solicitation is enriched live against USAspending.gov using its NAICS code and awarding agency to surface the top historical recipient and prior contract count."
+          "q": "What does the USAspending.gov join show?",
+          "a": "Each notice is joined with the largest USAspending.gov awards in its own NAICS code (naicsMarketHistory_topRecipient, naicsMarketHistory_topAwardUsd). This is market context, not the previous winner of that contract. The winner of an award notice is in awardeeName, awardeeUei and awardAmountUsd."
         },
         {
           "q": "What is the cost per solicitation?",
@@ -243,7 +251,7 @@
         "UK Find a Tender Service (OCDS)"
       ],
       "tagline": "Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values.",
-      "summary": "Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.",
+      "summary": "Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines. By default only open tenders are returned (noticeStage: open_tenders); set noticeStage to awards, planning or all for other stages.",
       "idealBuyers": [
         "European & UK B2G sales teams",
         "Bid intelligence & tender alert SaaS platforms",
@@ -254,25 +262,27 @@
         "title": "Clay.com Single-Row Enrichment Recipes"
       },
       "sampleInput": {
-        "sources": [
-          "EU_TED",
-          "UK_FTS"
-        ],
-        "cpvPrefix": "72",
+        "sourceMode": "BOTH",
+        "noticeStage": "open_tenders",
+        "cpvCode": "72",
         "maxItems": 25,
         "flattenForClay": true
       },
       "sampleOutput": {
-        "noticeId": "TED-2026-784120",
         "source": "EU_TED",
-        "country": "DE",
-        "title": "Managed Cloud Infrastructure and SOC Services",
-        "cpvCode": "72222300",
-        "buyerName": "Bundesamt f\u00fcr Informationstechnik",
-        "buyerEmail": "vergabe@example.bund.de",
-        "estimatedValueEur": 2400000,
-        "submissionDeadline": "2027-01-25",
-        "signal_hasDirectBuyerEmail": true
+        "stage": "open_tender",
+        "noticeId": "902800-2026",
+        "country": "DEU",
+        "title": "Germany \u2013 IT services: consulting, software development, Internet and support \u2013 Projektcontrolling",
+        "cpv_codes_joined": "72000000",
+        "buyerName": "Universit\u00e4tsklinikum Essen Anstalt des \u00f6ffentlichen Rechts",
+        "buyerEmail": "vergabe@ebnerstolz.de",
+        "publicationDate": "2026-12-24",
+        "deadlineDate": "2027-01-22",
+        "deadlineType": "tender",
+        "primary_email": "vergabe@ebnerstolz.de",
+        "signal_has_buyer_contact": true,
+        "delta_status": "new"
       },
       "faqs": [
         {
@@ -281,7 +291,7 @@
         },
         {
           "q": "Can I filter by CPV sector code and country?",
-          "a": "Yes. Pass cpvPrefix (such as \"72\" for IT services or \"33\" for medical equipment) and country codes to pull only relevant tenders."
+          "a": "Yes. Pass cpvCode (such as \"72\" for IT services or \"33\" for medical equipment) and country codes to pull only relevant tenders."
         },
         {
           "q": "How much does it cost?",
@@ -314,8 +324,8 @@
         "UK Companies House Public Registry",
         "The London Gazette Insolvency Notices"
       ],
-      "tagline": "UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0\u2013100 counterparty health score.",
-      "summary": "Extracts UK Companies House company profiles, SIC codes, directors, and overdue-accounts flags, then checks The London Gazette for winding-up petitions and insolvency notices to compute a deterministic 0\u2013100 KYB health score.",
+      "tagline": "UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0\u2013100 filing & status risk score.",
+      "summary": "Extracts UK Companies House company profiles, SIC codes, directors, and overdue-accounts flags, then checks The London Gazette for winding-up petitions and insolvency notices to compute a deterministic 0\u2013100 filing & status risk score (based on filing, status, charges and insolvency signals, not financial accounts).",
       "idealBuyers": [
         "UK B2B fintech & credit underwriting teams",
         "KYB & supplier onboarding workflows",
@@ -326,25 +336,27 @@
         "title": "UK Companies House + London Gazette KYB Scoring"
       },
       "sampleInput": {
-        "companyNumbers": [
-          "00000006",
-          "00445790"
-        ],
+        "companyNumber": "00445790",
+        "includeOfficers": true,
         "includeGazetteInsolvency": true,
         "flattenForClay": true
       },
       "sampleOutput": {
-        "companyNumber": "00445790",
-        "companyName": "TESCO PLC",
-        "companyStatus": "active",
-        "incorporationDate": "1947-11-27",
-        "sicCodes": [
-          "47110"
-        ],
-        "accountsOverdue": false,
-        "gazetteInsolvencyNoticesCount": 0,
-        "signal_healthScore": 98,
-        "signal_kybVerdict": "HEALTHY"
+        "company_number": "00445790",
+        "company_name": "TESCO PLC",
+        "company_status": "Active",
+        "date_of_creation": "27 November 1947",
+        "charges_registered": 9,
+        "charges_outstanding": 2,
+        "officers_total": 75,
+        "officers_active_total": 12,
+        "officers_resigned_total": 63,
+        "gazette_status": "checked",
+        "gazette_insolvency_count": 0,
+        "filing_status_risk_score": 85,
+        "filing_status_risk_band": "low_risk",
+        "filing_status_risk_deductions": "-10: High officer turnover (63 resigned vs 12 active) | -5: 2 outstanding charge(s) out of 9 registered",
+        "delta_status": "new"
       },
       "faqs": [
         {
@@ -356,8 +368,8 @@
           "a": "No. The Actor works out of the box with zero registration or API keys."
         },
         {
-          "q": "How is the 0\u2013100 health score calculated?",
-          "a": "It is a deterministic rule-based score deducting points for non-active status, overdue accounts or confirmation statements, insolvency flags, and recent London Gazette notices."
+          "q": "How is the 0\u2013100 filing & status risk score calculated?",
+          "a": "It is a deterministic rule-based score (higher = lower risk) that starts at 100 and deducts points for non-active or insolvency status, overdue accounts or confirmation statements, outstanding charges, high officer turnover, Companies House insolvency cases and London Gazette notices. Bands: low_risk, moderate_risk, elevated_risk, high_risk. Nested output also keeps the old names healthScore, healthBand and healthDeductions."
         }
       ]
     },
@@ -666,18 +678,18 @@
       ],
       "relatedGuide": null,
       "sampleInput": {
-        "category": "marketing",
+        "categoryUrl": "marketing-and-conversion-marketing-email-marketing/all",
         "maxItems": 50
       },
       "sampleOutput": {
-        "appSlug": "klaviyo-email-marketing",
-        "appName": "Klaviyo: Email Marketing & SMS",
-        "developerName": "Klaviyo",
+        "slug": "klaviyo-email-marketing",
+        "name": "Klaviyo: Email Marketing & SMS",
+        "developer": "Klaviyo",
         "rating": 4.7,
-        "reviewsCount": 2480,
+        "reviewCount": 2480,
         "builtForShopify": true,
         "hasFreePlan": true,
-        "startingPriceUsd": 20
+        "lowestPaidPriceUsd": 20
       },
       "faqs": [
         {

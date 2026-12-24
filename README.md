@@ -16,7 +16,7 @@
 
 - [2026 FMCSA MOTUS Migration Guide](https://metricgrid.github.io/guides/fmcsa-motus-migration-2026.html)
 - [Filtering SEC Form D Filings for Operating Startups](https://metricgrid.github.io/guides/sec-form-d-startup-filtering.html)
-- [SAM.gov + USAspending Incumbent Intelligence](https://metricgrid.github.io/guides/sam-gov-usaspending-incumbents.html)
+- [SAM.gov + USAspending NAICS Market History](https://metricgrid.github.io/guides/sam-gov-usaspending-incumbents.html)
 - [UK Companies House + London Gazette KYB](https://metricgrid.github.io/guides/uk-companies-house-gazette-kyb.html)
 - [Clay.com Single-Row Enrichment](https://metricgrid.github.io/guides/clay-single-row-enrichment.html)
 

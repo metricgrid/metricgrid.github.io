@@ -39,25 +39,25 @@
         "FMCSA Authority & Out-of-Service Orders"
       ],
       "sampleInput": {
-        "state": "TX",
+        "phyState": "TX",
         "minPowerUnits": 10,
         "maxItems": 25,
-        "includeMotusInsurance": true,
+        "includeMotusJoin": true,
         "flattenForClay": true
       },
       "sampleOutput": {
-        "dotNumber": "2845120",
-        "legalName": "LONE STAR FREIGHT LINES LLC",
-        "physicalState": "TX",
-        "powerUnits": 42,
-        "drivers": 48,
-        "authorityStatus": "ACTIVE",
-        "bipdInsuranceRequired": 750000,
-        "bipdInsuranceOnFile": 1000000,
-        "bipdRenewalDate": "2027-01-18",
-        "outOfServiceOrder": false,
-        "signal_insuranceRenewalWindow": "WITHIN_30_DAYS",
-        "signal_carrierRiskTier": "LOW"
+        "dotNumber": "1000486",
+        "legalName": "F FLORES TRUCKING LLC",
+        "powerUnits": 5,
+        "drivers": 5,
+        "usdotStatusLabel": "Active",
+        "docketNumber": "MC625298",
+        "addDate": "2026-12-15",
+        "bipd_insurer_name": "Great West Casualty Co",
+        "signal_fleet_size_tier": "small_2_10",
+        "signal_usdot_age_days": 9,
+        "signal_is_new_usdot30d": true,
+        "signal_motus_authority_status": "Active"
       },
       "inputProperties": [
         {
@@ -227,6 +227,68 @@
           "description": "Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.",
           "prefill": false,
           "required": false
+        },
+        {
+          "name": "usdotStatus",
+          "title": "USDOT status",
+          "type": "string",
+          "default": null,
+          "enum": [
+            "A",
+            "I"
+          ],
+          "description": "Filter census records by USDOT status code: A = Active, I = Inactive.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "authorityStatus",
+          "title": "MOTUS operating authority status",
+          "type": "string",
+          "default": null,
+          "enum": [
+            "Active",
+            "Inactive",
+            "Pending",
+            "Withdrawn"
+          ],
+          "description": "Keep carriers whose 2026 MOTUS operating authority matches this status (requires includeMotusJoin: true).",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "hasInsurance",
+          "title": "Only carriers with MOTUS insurance on file",
+          "type": "boolean",
+          "default": false,
+          "enum": null,
+          "description": "Keep only carriers that matched an insurance policy in 2026 MOTUS Complete Insurance.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "renewalWithinDays",
+          "title": "BIPD renewal within (days)",
+          "type": "integer",
+          "default": null,
+          "enum": null,
+          "description": "Keep only carriers whose estimated BIPD policy anniversary is within this many days (e.g. 30, 60, or 90).",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "entityType",
+          "title": "Entity type (carrier / broker / forwarder)",
+          "type": "string",
+          "default": null,
+          "enum": [
+            "carrier",
+            "broker",
+            "freight_forwarder"
+          ],
+          "description": "Filter by role using census carship and MOTUS authority type.",
+          "prefill": null,
+          "required": false
         }
       ]
     },
@@ -258,25 +320,28 @@
         "Historical Form D Amendment Diffs"
       ],
       "sampleInput": {
-        "daysBack": 7,
         "excludePooledFunds": true,
         "minAmountSold": 1000000,
         "maxItems": 25,
         "flattenForClay": true
       },
       "sampleOutput": {
-        "cik": "0001984210",
-        "entityName": "NORTHSTAR ROBOTICS INC.",
+        "accessionNumber": "0002171147-26-000002",
+        "cik": "0002171147",
+        "issuerName": "Siftsy, LLC",
         "formType": "D/A",
-        "filingDate": "2026-12-19",
+        "filedAt": "2026-12-23",
         "industryGroup": "Other Technology",
-        "state": "CA",
-        "totalOfferingAmount": 12000000,
-        "totalAmountSold": 8500000,
-        "netNewCapitalSold": 3500000,
-        "isPooledInvestmentFund": false,
-        "signal_roundStage": "SERIES_A_LIKE",
-        "signal_isNetNewRaise": true
+        "state": "NY",
+        "totalOfferingAmount": 395000,
+        "totalAmountSold": 395000,
+        "investorsCount": 11,
+        "priorAmountSold": 395000,
+        "netNewAmountSold": 0,
+        "issuerPhone": "6463896186",
+        "signal_entity_class": "operating_startup",
+        "signal_percent_sold": 100,
+        "delta_status": "new"
       },
       "inputProperties": [
         {
@@ -300,6 +365,40 @@
           "required": false
         },
         {
+          "name": "excludePooledFunds",
+          "title": "Exclude Pooled Funds, REITs & SPVs (Operating Startups Only)",
+          "type": "boolean",
+          "default": false,
+          "enum": null,
+          "description": "Filters out the ~60-70% of Form D filings from hedge funds, private equity funds, REITs, and SPVs so you only pay for operating startups.",
+          "prefill": false,
+          "required": false
+        },
+        {
+          "name": "filingType",
+          "title": "Filing type",
+          "type": "string",
+          "default": "all",
+          "enum": [
+            "all",
+            "new_only",
+            "amendments_only"
+          ],
+          "description": "Filter between initial Form D filings and Form D/A amendments.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "latestPerIssuer",
+          "title": "Keep only latest filing per issuer",
+          "type": "boolean",
+          "default": false,
+          "enum": null,
+          "description": "Deduplicate by CIK so an issuer with both a Form D and a Form D/A in the window is emitted once.",
+          "prefill": null,
+          "required": false
+        },
+        {
           "name": "minOfferingAmount",
           "title": "Minimum offering amount (USD)",
           "type": "integer",
@@ -316,6 +415,26 @@
           "default": null,
           "enum": null,
           "description": "Keep filings whose XML total offering amount is at most this many dollars.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "minAmountSold",
+          "title": "Minimum amount sold (USD)",
+          "type": "number",
+          "default": null,
+          "enum": null,
+          "description": "Keep filings whose totalAmountSold is at least this many dollars.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "minInvestors",
+          "title": "Minimum investors already invested",
+          "type": "integer",
+          "default": null,
+          "enum": null,
+          "description": "Keep filings with at least this many investors already invested.",
           "prefill": null,
           "required": false
         },
@@ -360,16 +479,6 @@
           "required": false
         },
         {
-          "name": "excludePooledFunds",
-          "title": "Exclude Pooled Funds, REITs & SPVs (Operating Startups Only)",
-          "type": "boolean",
-          "default": false,
-          "enum": null,
-          "description": "Filters out the ~60-70% of Form D filings from hedge funds, private equity funds, REITs, and SPVs so you only pay for operating startups.",
-          "prefill": false,
-          "required": false
-        },
-        {
           "name": "deltaMode",
           "title": "Stateful Delta Mode ($0 on unchanged rows)",
           "type": "string",
@@ -407,10 +516,10 @@
           "name": "flattenForClay",
           "title": "Flatten Output for Clay / n8n / Sheets",
           "type": "boolean",
-          "default": false,
+          "default": true,
           "enum": null,
-          "description": "Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.",
-          "prefill": false,
+          "description": "Hoists key nested fields (_signals, _delta, contacts and executive summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.",
+          "prefill": true,
           "required": false
         }
       ]
@@ -418,13 +527,13 @@
     {
       "slug": "sam-gov-contracts-extractor",
       "actorId": "metricgrid/sam-gov-contracts-extractor",
-      "name": "SAM.gov Contracts + USAspending Incumbents",
+      "name": "SAM.gov Contracts + USAspending NAICS Market History",
       "shortName": "SAM.gov + USAspending",
       "status": "live",
       "launchLabel": "Live v0.2",
       "category": "Procurement & Grants",
-      "tagline": "Active US federal RFPs joined with live USAspending.gov top incumbent contractors, historical award counts, and deadline urgency tiers.",
-      "summary": "Extracts active US federal solicitations without requiring a SAM.gov API key, then joins each opportunity by NAICS code and agency against USAspending.gov to reveal likely incumbents, past award volume, and response-deadline urgency.",
+      "tagline": "Active US federal RFPs with each notice's detail record (contacts, NAICS, PSC, set-aside, attachments, award winner), USAspending.gov NAICS market history, and deadline urgency tiers.",
+      "summary": "Extracts active US federal solicitations without requiring a SAM.gov API key, reads each notice's detail record for contacts, NAICS, PSC, set-aside, place of performance, description, attachments and award winner, and adds the largest USAspending.gov awards in the notice's NAICS code as market context (not the previous winner of that contract).",
       "url": "https://metricgrid.github.io/actors/sam-gov-contracts-extractor/",
       "apifyUrl": "https://apify.com/metricgrid/sam-gov-contracts-extractor",
       "syncEndpoint": "https://api.apify.com/v2/acts/metricgrid~sam-gov-contracts-extractor/run-sync-get-dataset-items",
@@ -443,23 +552,28 @@
         "USAspending.gov Historical Award API"
       ],
       "sampleInput": {
-        "naicsCode": "541512",
+        "naicsCodes": [
+          "541511"
+        ],
         "activeOnly": true,
-        "includeUsaspendingIncumbent": true,
+        "includePastAwards": true,
         "maxItems": 25,
         "flattenForClay": true
       },
       "sampleOutput": {
-        "solicitationNumber": "W912DY-26-R-0041",
-        "title": "Cloud Security Operations & Zero Trust Engineering",
-        "department": "DEPT OF DEFENSE",
-        "naicsCode": "541512",
-        "setAside": "SBA",
-        "responseDeadline": "2027-01-12",
-        "topIncumbentName": "BOOZ ALLEN HAMILTON INC",
-        "historicalAwardsCount": 18,
-        "signal_urgencyTier": "CLOSING_30D",
-        "signal_smallBusinessFriendly": true
+        "noticeId": "8b16716e44154b199f65b9c614177045",
+        "solicitationNumber": "140R1726Q0052",
+        "title": "D--Leavenworth SWISP Programming",
+        "noticeType": "Award Notice",
+        "department": "INTERIOR, DEPARTMENT OF THE",
+        "naicsCode": "541511",
+        "pscCode": "DH01",
+        "contactEmail": "msanderlin@usbr.gov",
+        "awardeeName": "SOAP ENGINEERING, LLC",
+        "awardAmountUsd": 24210,
+        "naicsMarketHistory_topRecipient": "NORTHROP GRUMMAN SYSTEMS CORPORATION",
+        "signal_urgency_tier": "unknown",
+        "delta_status": "new"
       },
       "inputProperties": [
         {
@@ -468,7 +582,7 @@
           "type": "string",
           "default": null,
           "enum": null,
-          "description": "Search text sent as the q parameter. Example: fasteners.",
+          "description": "Search text sent to SAM.gov as q. SAM.gov searches the full notice text and attachments, not only the title, so results can include notices that mention the word in boilerplate. Example: fasteners.",
           "prefill": null,
           "required": false
         },
@@ -478,7 +592,17 @@
           "type": "array",
           "default": null,
           "enum": null,
-          "description": "2 to 6 digit NAICS codes. Example: 332722.",
+          "description": "2 to 6 digit NAICS codes, sent to SAM.gov as naics (comma-separated). Example: 541511.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "pscCodes",
+          "title": "PSC codes (product/service codes)",
+          "type": "array",
+          "default": null,
+          "enum": null,
+          "description": "Optional. Product or service codes sent to SAM.gov as psc. Example: S222.",
           "prefill": null,
           "required": false
         },
@@ -498,7 +622,17 @@
           "type": "array",
           "default": null,
           "enum": null,
-          "description": "presolicitation, solicitation, combined, award, justification, sources-sought, or special-notice.",
+          "description": "presolicitation, solicitation, combined, award, justification, sources-sought, or special-notice. SAM letter codes (p, o, k, a, u, r, s) are also accepted.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "placeOfPerformanceStates",
+          "title": "Place of performance states",
+          "type": "array",
+          "default": null,
+          "enum": null,
+          "description": "Optional. 2-letter US state codes sent as pop_state. Example: TX.",
           "prefill": null,
           "required": false
         },
@@ -508,7 +642,7 @@
           "type": "string",
           "default": null,
           "enum": null,
-          "description": "Inclusive start date, YYYY-MM-DD.",
+          "description": "Inclusive start date, YYYY-MM-DD. Sent as publish_date.from in the form YYYY-MM-DD-00:00. SAM.gov applies the range to the UTC calendar day.",
           "prefill": null,
           "required": false
         },
@@ -518,7 +652,27 @@
           "type": "string",
           "default": null,
           "enum": null,
-          "description": "Inclusive end date, YYYY-MM-DD.",
+          "description": "Inclusive end date, YYYY-MM-DD. Sent as publish_date.to in the form YYYY-MM-DD-00:00. SAM.gov applies the range to the UTC calendar day.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "responseDeadlineFrom",
+          "title": "Response deadline from",
+          "type": "string",
+          "default": null,
+          "enum": null,
+          "description": "Optional. YYYY-MM-DD, sent as response_date.from (YYYY-MM-DD-00:00).",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "responseDeadlineTo",
+          "title": "Response deadline to",
+          "type": "string",
+          "default": null,
+          "enum": null,
+          "description": "Optional. YYYY-MM-DD, sent as response_date.to (YYYY-MM-DD-00:00).",
           "prefill": null,
           "required": false
         },
@@ -553,13 +707,43 @@
           "required": false
         },
         {
-          "name": "includePastAwards",
-          "title": "Include USAspending.gov Past Awards & Incumbent Join",
+          "name": "includeDetails",
+          "title": "Read each notice's detail record and attachments",
           "type": "boolean",
           "default": true,
           "enum": null,
-          "description": "Enriches each opportunity with live USAspending.gov historical awards for the matching NAICS code (top incumbent, award count, median & total USD).",
+          "description": "When true (default), each notice's SAM.gov detail record and attachment list are read to fill NAICS, PSC, set-aside, contacts, place of performance, description, attachments and award winner.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "includePastAwards",
+          "title": "Include USAspending.gov NAICS market history",
+          "type": "boolean",
+          "default": true,
+          "enum": null,
+          "description": "Adds the largest USAspending.gov awards in each notice's OWN NAICS code (market context only, not the previous winner of this contract). Left empty when the notice has no NAICS.",
           "prefill": true,
+          "required": false
+        },
+        {
+          "name": "agencyNames",
+          "title": "Agency names",
+          "type": "array",
+          "default": null,
+          "enum": null,
+          "description": "Optional agency, department, sub-agency, or office names to match (case-insensitive substring match), e.g. Department of Defense, NASA, Veterans Affairs.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "agencyOrganizationIds",
+          "title": "Agency organization IDs",
+          "type": "array",
+          "default": null,
+          "enum": null,
+          "description": "Optional. SAM.gov organization IDs sent as organization_id. Example: 100013241 (Forest Service).",
+          "prefill": null,
           "required": false
         },
         {
@@ -600,10 +784,10 @@
           "name": "flattenForClay",
           "title": "Flatten Output for Clay / n8n / Sheets",
           "type": "boolean",
-          "default": false,
+          "default": true,
           "enum": null,
-          "description": "Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.",
-          "prefill": false,
+          "description": "Hoists key nested fields (_signals, _delta, contacts, officer and market-context summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.",
+          "prefill": true,
           "required": false
         }
       ]
@@ -617,7 +801,7 @@
       "launchLabel": "Live v0.2",
       "category": "Procurement & Grants",
       "tagline": "Unified EU TED and UK Find a Tender procurement notices with normalized buyer emails, phone numbers, CPV prefixes, and estimated values.",
-      "summary": "Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines.",
+      "summary": "Combines EU TED (27 member states) and UK Find a Tender notices into one clean schema with normalized CPV codes, buyer contact emails and phones, contract values, and submission deadlines. By default only open tenders are returned (noticeStage: open_tenders); set noticeStage to awards, planning or all for other stages.",
       "url": "https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/",
       "apifyUrl": "https://apify.com/metricgrid/eu-uk-public-tenders-extractor",
       "syncEndpoint": "https://api.apify.com/v2/acts/metricgrid~eu-uk-public-tenders-extractor/run-sync-get-dataset-items",
@@ -636,34 +820,56 @@
         "UK Find a Tender Service (OCDS)"
       ],
       "sampleInput": {
-        "sources": [
-          "EU_TED",
-          "UK_FTS"
-        ],
-        "cpvPrefix": "72",
+        "sourceMode": "BOTH",
+        "noticeStage": "open_tenders",
+        "cpvCode": "72",
         "maxItems": 25,
         "flattenForClay": true
       },
       "sampleOutput": {
-        "noticeId": "TED-2026-784120",
         "source": "EU_TED",
-        "country": "DE",
-        "title": "Managed Cloud Infrastructure and SOC Services",
-        "cpvCode": "72222300",
-        "buyerName": "Bundesamt für Informationstechnik",
-        "buyerEmail": "vergabe@example.bund.de",
-        "estimatedValueEur": 2400000,
-        "submissionDeadline": "2027-01-25",
-        "signal_hasDirectBuyerEmail": true
+        "stage": "open_tender",
+        "noticeId": "902800-2026",
+        "country": "DEU",
+        "title": "Germany – IT services: consulting, software development, Internet and support – Projektcontrolling",
+        "cpv_codes_joined": "72000000",
+        "buyerName": "Universitätsklinikum Essen Anstalt des öffentlichen Rechts",
+        "buyerEmail": "vergabe@ebnerstolz.de",
+        "publicationDate": "2026-12-24",
+        "deadlineDate": "2027-01-22",
+        "deadlineType": "tender",
+        "primary_email": "vergabe@ebnerstolz.de",
+        "signal_has_buyer_contact": true,
+        "delta_status": "new"
       },
       "inputProperties": [
         {
-          "name": "noticeId",
-          "title": "Direct Notice ID (Clay Lookup)",
+          "name": "keywords",
+          "title": "Keywords",
           "type": "string",
           "default": null,
           "enum": null,
-          "description": "Fetch a single procurement notice by EU TED publication number (e.g., '831828-2026') or UK FTS OCID (e.g., 'ocds-h6vhtk-07d852'). Takes precedence over search filters.",
+          "description": "Optional keyword filter across notice titles and descriptions on EU TED (and titles, descriptions and buyer names on UK Find a Tender), e.g. software, medical, construction. UK Find a Tender has no keyword filter on its API, so UK notices are filtered after download.",
+          "prefill": "",
+          "required": false
+        },
+        {
+          "name": "cpvCode",
+          "title": "CPV Code Prefix",
+          "type": "string",
+          "default": null,
+          "enum": null,
+          "description": "Optional CPV classification prefix (e.g., '72' for IT services, '3314' for medical consumables, '45' for construction).",
+          "prefill": "",
+          "required": false
+        },
+        {
+          "name": "country",
+          "title": "Country Code (ISO-2 or ISO-3)",
+          "type": "string",
+          "default": null,
+          "enum": null,
+          "description": "Optional country code or alias (e.g., 'DE'/'DEU', 'FR'/'FRA', 'RO'/'ROU', 'PL'/'POL', 'UK'/'GB'/'GBR'). UK/GB/GBR queries UK FTS; EU/EEA codes query EU TED.",
           "prefill": "",
           "required": false
         },
@@ -682,33 +888,18 @@
           "required": false
         },
         {
-          "name": "keywords",
-          "title": "Keywords",
+          "name": "noticeStage",
+          "title": "Notice Stage",
           "type": "string",
-          "default": null,
-          "enum": null,
-          "description": "Optional keyword filter across notice titles and buyer names (e.g., 'software', 'medical', 'construction').",
-          "prefill": "",
-          "required": false
-        },
-        {
-          "name": "country",
-          "title": "Country Code (ISO-3)",
-          "type": "string",
-          "default": null,
-          "enum": null,
-          "description": "Optional ISO-3 country code (e.g., 'DEU', 'FRA', 'POL', 'ROU', 'GBR'). Setting 'GBR' queries UK FTS; EU codes query EU TED.",
-          "prefill": "",
-          "required": false
-        },
-        {
-          "name": "cpvCode",
-          "title": "CPV Code Prefix",
-          "type": "string",
-          "default": null,
-          "enum": null,
-          "description": "Optional CPV classification prefix (e.g., '72' for IT services, '3314' for medical consumables, '45' for construction).",
-          "prefill": "",
+          "default": "open_tenders",
+          "enum": [
+            "open_tenders",
+            "all",
+            "awards",
+            "planning"
+          ],
+          "description": "Filter by procurement lifecycle stage. Defaults to 'open_tenders' (active competitions you can still bid on). Choose 'awards' for competitor intelligence, 'planning' for early market engagement, or 'all' for every notice type.",
+          "prefill": null,
           "required": false
         },
         {
@@ -719,6 +910,16 @@
           "enum": null,
           "description": "Look back window in days from today.",
           "prefill": null,
+          "required": false
+        },
+        {
+          "name": "noticeId",
+          "title": "Direct Notice ID (Clay Lookup)",
+          "type": "string",
+          "default": null,
+          "enum": null,
+          "description": "Fetch a single procurement notice by EU TED publication number (e.g., '831828-2026') or UK FTS OCID (e.g., 'ocds-h6vhtk-07d852'). Takes precedence over search filters.",
+          "prefill": "",
           "required": false
         },
         {
@@ -769,10 +970,10 @@
           "name": "flattenForClay",
           "title": "Flatten Output for Clay / n8n / Sheets",
           "type": "boolean",
-          "default": false,
+          "default": true,
           "enum": null,
-          "description": "Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.",
-          "prefill": false,
+          "description": "Hoists key nested fields (_signals, _delta, contacts and award summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.",
+          "prefill": true,
           "required": false
         }
       ]
@@ -785,8 +986,8 @@
       "status": "live",
       "launchLabel": "Live v0.2",
       "category": "Compliance & KYB",
-      "tagline": "UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0–100 counterparty health score.",
-      "summary": "Extracts UK Companies House company profiles, SIC codes, directors, and overdue-accounts flags, then checks The London Gazette for winding-up petitions and insolvency notices to compute a deterministic 0–100 KYB health score.",
+      "tagline": "UK company profiles, officers, and filing compliance joined with London Gazette insolvency notices and a 0–100 filing & status risk score.",
+      "summary": "Extracts UK Companies House company profiles, SIC codes, directors, and overdue-accounts flags, then checks The London Gazette for winding-up petitions and insolvency notices to compute a deterministic 0–100 filing & status risk score (based on filing, status, charges and insolvency signals, not financial accounts).",
       "url": "https://metricgrid.github.io/actors/uk-companies-house-extractor/",
       "apifyUrl": "https://apify.com/metricgrid/uk-companies-house-extractor",
       "syncEndpoint": "https://api.apify.com/v2/acts/metricgrid~uk-companies-house-extractor/run-sync-get-dataset-items",
@@ -805,45 +1006,77 @@
         "The London Gazette Insolvency Notices"
       ],
       "sampleInput": {
-        "companyNumbers": [
-          "00000006",
-          "00445790"
-        ],
+        "companyNumber": "00445790",
+        "includeOfficers": true,
         "includeGazetteInsolvency": true,
         "flattenForClay": true
       },
       "sampleOutput": {
-        "companyNumber": "00445790",
-        "companyName": "TESCO PLC",
-        "companyStatus": "active",
-        "incorporationDate": "1947-11-27",
-        "sicCodes": [
-          "47110"
-        ],
-        "accountsOverdue": false,
-        "gazetteInsolvencyNoticesCount": 0,
-        "signal_healthScore": 98,
-        "signal_kybVerdict": "HEALTHY"
+        "company_number": "00445790",
+        "company_name": "TESCO PLC",
+        "company_status": "Active",
+        "date_of_creation": "27 November 1947",
+        "charges_registered": 9,
+        "charges_outstanding": 2,
+        "officers_total": 75,
+        "officers_active_total": 12,
+        "officers_resigned_total": 63,
+        "gazette_status": "checked",
+        "gazette_insolvency_count": 0,
+        "filing_status_risk_score": 85,
+        "filing_status_risk_band": "low_risk",
+        "filing_status_risk_deductions": "-10: High officer turnover (63 resigned vs 12 active) | -5: 2 outstanding charge(s) out of 9 registered",
+        "delta_status": "new"
       },
       "inputProperties": [
-        {
-          "name": "companyNumber",
-          "title": "Direct Company Number (Clay Lookup)",
-          "type": "string",
-          "default": null,
-          "enum": null,
-          "description": "Extract a single UK company by its 8-character Companies House number (e.g., '00445790' for TESCO PLC). Takes precedence over searchQuery.",
-          "prefill": "",
-          "required": false
-        },
         {
           "name": "searchQuery",
           "title": "Search Query",
           "type": "string",
-          "default": "tesco",
+          "default": null,
           "enum": null,
-          "description": "Company name or keyword to search on UK Companies House (e.g., 'tesco', 'fintech', 'robotics').",
-          "prefill": "tesco",
+          "description": "Company name or keyword to search on UK Companies House (e.g. robotics, bakery). Leave empty when looking up a company by number.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "sicCodes",
+          "title": "SIC codes (industry)",
+          "type": "array",
+          "default": null,
+          "enum": null,
+          "description": "Optional. UK SIC 2007 industry codes, 5 digits. Returns companies with any of these codes. Example: [\"62012\"] for business and domestic software development. Can be combined with location and incorporation dates.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "location",
+          "title": "Location",
+          "type": "string",
+          "default": null,
+          "enum": null,
+          "description": "Optional. Town, county or part of the registered office address. Example: Manchester.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "incorporatedFrom",
+          "title": "Incorporated from",
+          "type": "string",
+          "default": null,
+          "enum": null,
+          "description": "Optional. Earliest incorporation date, YYYY-MM-DD. Use with Incorporated to to list newly registered companies.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "incorporatedTo",
+          "title": "Incorporated to",
+          "type": "string",
+          "default": null,
+          "enum": null,
+          "description": "Optional. Latest incorporation date, YYYY-MM-DD.",
+          "prefill": null,
           "required": false
         },
         {
@@ -857,7 +1090,47 @@
             "dissolved",
             "liquidation"
           ],
-          "description": "Optional filter by company status.",
+          "description": "Optional company status filter ('dissolved' also matches Closed UK establishments; 'liquidation' also matches insolvency/administration/receivership).",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "currentNameOnly",
+          "title": "Current Name Only",
+          "type": "boolean",
+          "default": false,
+          "enum": null,
+          "description": "When searching by name, exclude companies that matched only on a previous company name.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "companyNumber",
+          "title": "Direct Company Number (Clay Lookup)",
+          "type": "string",
+          "default": null,
+          "enum": null,
+          "description": "Extract a single UK company by its 8-character Companies House number (e.g., '00445790' for TESCO PLC). Takes precedence over searchQuery.",
+          "prefill": "",
+          "required": false
+        },
+        {
+          "name": "companyNumbers",
+          "title": "Company numbers (list)",
+          "type": "array",
+          "default": null,
+          "enum": null,
+          "description": "Optional list of UK company numbers to look up directly (e.g. 00445790, 09384423, BR008975). Up to maxItems.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "maxItems",
+          "title": "Max Companies",
+          "type": "integer",
+          "default": 25,
+          "enum": null,
+          "description": "Strict maximum number of unique UK companies to extract.",
           "prefill": null,
           "required": false
         },
@@ -882,6 +1155,16 @@
           "required": false
         },
         {
+          "name": "includePsc",
+          "title": "Include Persons with Significant Control (PSC)",
+          "type": "boolean",
+          "default": true,
+          "enum": null,
+          "description": "Fetch beneficial owners (PSC list) and any PSC exemption reason for UK companies.",
+          "prefill": null,
+          "required": false
+        },
+        {
           "name": "includeFilings",
           "title": "Include Recent Filings",
           "type": "boolean",
@@ -902,32 +1185,12 @@
           "required": false
         },
         {
-          "name": "apiKey",
-          "title": "Optional Companies House API Key",
-          "type": "string",
-          "default": null,
-          "enum": null,
-          "description": "Leave empty to use public Companies House web endpoints (no key needed). Provide an official Companies House REST API key for higher official API rate limits.",
-          "prefill": null,
-          "required": false
-        },
-        {
-          "name": "maxItems",
-          "title": "Max Companies",
-          "type": "integer",
-          "default": 25,
-          "enum": null,
-          "description": "Strict maximum number of unique UK companies to extract.",
-          "prefill": null,
-          "required": false
-        },
-        {
           "name": "includeGazetteInsolvency",
           "title": "Include The Gazette (London Gazette) Insolvency Join",
           "type": "boolean",
           "default": true,
           "enum": null,
-          "description": "Checks The Gazette public insolvency & winding-up feed for each UK company and factors notices into the 0-100 Financial Health Score.",
+          "description": "Checks The Gazette public insolvency & winding-up feed for each UK company and factors notices into the 0-100 Filing & Status Risk Score.",
           "prefill": true,
           "required": false
         },
@@ -971,7 +1234,7 @@
           "type": "boolean",
           "default": false,
           "enum": null,
-          "description": "Hoists key nested fields (_signals, _delta, contacts, incumbent/officer summaries) into clean top-level scalar columns so Clay and Sheets users need zero JSON formulas.",
+          "description": "Flatten each company into strictly scalar columns (no nested arrays or objects) with numbered director and PSC columns for Clay, Google Sheets, and CSV.",
           "prefill": false,
           "required": false
         }
@@ -1793,18 +2056,18 @@
         "Shopify App Store Category & App Pages"
       ],
       "sampleInput": {
-        "category": "marketing",
+        "categoryUrl": "marketing-and-conversion-marketing-email-marketing/all",
         "maxItems": 50
       },
       "sampleOutput": {
-        "appSlug": "klaviyo-email-marketing",
-        "appName": "Klaviyo: Email Marketing & SMS",
-        "developerName": "Klaviyo",
+        "slug": "klaviyo-email-marketing",
+        "name": "Klaviyo: Email Marketing & SMS",
+        "developer": "Klaviyo",
         "rating": 4.7,
-        "reviewsCount": 2480,
+        "reviewCount": 2480,
         "builtForShopify": true,
         "hasFreePlan": true,
-        "startingPriceUsd": 20
+        "lowestPaidPriceUsd": 20
       },
       "inputProperties": [
         {
@@ -1833,7 +2096,7 @@
           "type": "string",
           "default": null,
           "enum": null,
-          "description": "Optional Shopify App Store category URL or slug (e.g., 'marketing-and-conversion' or 'https://apps.shopify.com/categories/marketing-and-conversion').",
+          "description": "Optional Shopify App Store category URL or slug (e.g., 'marketing-and-conversion-marketing-email-marketing/all'). A full list URL ending in /all is paged with ?page=N. A category showcase page has no full list, so its subcategories are followed until maxItems is reached.",
           "prefill": null,
           "required": false
         },
@@ -1864,6 +2127,29 @@
           "default": 25,
           "enum": null,
           "description": "Strict maximum number of unique Shopify apps to extract.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "reviewSort",
+          "title": "Review sort",
+          "type": "string",
+          "default": "relevant",
+          "enum": [
+            "relevant",
+            "newest"
+          ],
+          "description": "'relevant' (site default) or 'newest'.",
+          "prefill": null,
+          "required": false
+        },
+        {
+          "name": "reviewRatings",
+          "title": "Review star ratings",
+          "type": "array",
+          "default": null,
+          "enum": null,
+          "description": "Optional. Only reviews with these star ratings, e.g. [1, 2] for complaints.",
           "prefill": null,
           "required": false
         }
