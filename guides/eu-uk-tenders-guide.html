@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EU TED &amp; UK Find a Tender Public Procurement API Guide — MetricGrid</title>
+  <meta name="description" content="Find open public tenders from EU TED and UK Find a Tender in one run, with buyer contacts, submission deadlines and values in EUR. No API key needed." />
+  <link rel="stylesheet" href="../assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="../index.html">Metric<span>Grid</span></a>
+      <nav>
+        <a href="../index.html#catalog">Actors</a>
+        <a href="../index.html#mcp">MCP &amp; Skills</a>
+        <a href="../index.html#guides">All Guides</a>
+        <a href="../llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="breadcrumb"><a href="../index.html">MetricGrid</a> / Guides</div>
+    <h1>EU TED &amp; UK Find a Tender: Open Public Tenders with Buyer Contacts and Deadlines</h1>
+    <p class="lead">Suppliers and bid teams that sell to public bodies in the EU and the UK have to watch two separate portals. EU TED and UK Find a Tender publish notices in different formats, and the buyer contact, deadline and contract value are spread across each notice. This guide shows how to pull both into one table. No API key needed.</p>
+
+    <h2>What One Run Returns</h2>
+    <p><a href="https://apify.com/metricgrid/eu-uk-public-tenders-extractor"><code>metricgrid/eu-uk-public-tenders-extractor</code></a> (<code>1IME0dAbg0DjdfR1u</code>) reads EU TED (Search API v3) and UK Find a Tender (OCDS API) when the run starts, and writes one row per notice with the same fields for both sources:</p>
+    <ul>
+      <li><strong>The notice:</strong> <code>source</code> (<code>EU_TED</code> or <code>UK_FTS</code>), <code>stage</code>, <code>noticeId</code>, <code>title</code>, <code>description</code>, <code>noticeType</code>, <code>procedureType</code> and <code>sourceUrl</code>.</li>
+      <li><strong>The buyer:</strong> <code>buyerName</code>, <code>buyerContactName</code>, <code>buyerEmail</code>, <code>buyerPhone</code>, <code>buyerCity</code> and <code>buyerWebsite</code>, only where the notice publishes them.</li>
+      <li><strong>Deadlines:</strong> <code>publicationDate</code>, <code>deadlineDate</code>, <code>deadlineType</code> (for example <code>tender</code> or a participation-request deadline) and <code>enquiryDeadline</code>.</li>
+      <li><strong>Value and classification:</strong> <code>estimatedValue</code> with <code>currency</code>, <code>estimatedValueEur</code> converted with European Central Bank reference rates, <code>cpvCodes</code>, <code>contractNature</code>, <code>lotCount</code>, <code>contractDuration</code> and <code>smeSuitable</code>.</li>
+      <li><strong>Where to bid:</strong> <code>submissionUrl</code> and <code>documentUrl</code>.</li>
+      <li><strong>Awards:</strong> on award notices, <code>priorAwardReference</code> holds the winner, award value and award date (flat columns <code>award_winner_name</code>, <code>award_value</code>, <code>award_currency</code>, <code>award_date</code>).</li>
+    </ul>
+
+    <h2>Choosing Which Notices Come Back</h2>
+    <ul>
+      <li><code>noticeStage</code> defaults to <code>open_tenders</code>, so only competitions you can still bid on are returned. Use <code>awards</code> for contracts already awarded, <code>planning</code> for early market notices, or <code>all</code> for every notice type.</li>
+      <li><code>sourceMode</code> is <code>BOTH</code> by default, or <code>EU_TED</code> / <code>UK_FTS</code> for one source.</li>
+      <li><code>keywords</code> matches notice titles and descriptions on EU TED, and titles, descriptions and buyer names on UK Find a Tender.</li>
+      <li><code>cpvCode</code> is a CPV prefix, for example <code>72</code> for IT services, <code>45</code> for construction or <code>3314</code> for medical consumables.</li>
+      <li><code>country</code> accepts ISO-2 or ISO-3 codes and aliases such as <code>DE</code>, <code>ROU</code> or <code>UK</code>. <code>UK</code>, <code>GB</code> and <code>GBR</code> query UK Find a Tender; EU codes query EU TED.</li>
+      <li><code>publishedSinceDays</code> is the look-back window (default 14, maximum 365). <code>maxItems</code> caps the number of notices (default 25, maximum 1000).</li>
+      <li><code>noticeId</code> fetches one notice by EU TED publication number (for example <code>831828-2026</code>) or UK Find a Tender OCID (for example <code>ocds-h6vhtk-07d852</code>), whatever its stage.</li>
+    </ul>
+
+    <h2>Example v0.2 Payload: Open IT Services Tenders in the EU and UK</h2>
+<pre><code>{
+  "sourceMode": "BOTH",
+  "noticeStage": "open_tenders",
+  "cpvCode": "72",
+  "publishedSinceDays": 14,
+  "maxItems": 25,
+  "flattenForClay": true
+}</code></pre>
+
+    <h2>Sample Output</h2>
+    <p>Shortened from a real saved row of a local run on 24 Dec 2026 with default settings and <code>flattenForClay: true</code>:</p>
+<pre><code>{
+  "source": "EU_TED",
+  "stage": "open_tender",
+  "noticeId": "902800-2026",
+  "title": "Germany – IT services: consulting, software development, Internet and support – Projektcontrolling",
+  "buyerName": "Universitätsklinikum Essen Anstalt des öffentlichen Rechts",
+  "buyerEmail": "vergabe@ebnerstolz.de",
+  "buyerCity": "Essen",
+  "country": "DEU",
+  "cpv_codes_joined": "72000000",
+  "contractNature": "services",
+  "contractDuration": "48 months",
+  "estimatedValue": null,
+  "currency": null,
+  "estimatedValueEur": null,
+  "publicationDate": "2026-12-24",
+  "deadlineDate": "2027-01-22",
+  "deadlineType": "tender",
+  "submissionUrl": "https://www.xvergabe.de",
+  "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/902800-2026",
+  "signal_days_to_deadline": 28,
+  "signal_urgency_tier": "active_30d",
+  "signal_high_value_tier": "undisclosed",
+  "signal_has_buyer_contact": true,
+  "primary_email": "vergabe@ebnerstolz.de",
+  "delta_status": "new"
+}</code></pre>
+
+    <h2>Key Output Signals</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Field (nested / flat)</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>_signals.daysToDeadline</code> / <code>signal_days_to_deadline</code></td><td>Days from the run date to <code>deadlineDate</code></td></tr>
+          <tr><td><code>_signals.urgencyTier</code> / <code>signal_urgency_tier</code></td><td><code>expired</code>, <code>urgent_7d</code> (7 days or fewer), <code>active_30d</code> (8 to 30 days), <code>long_window</code> (over 30 days), or <code>unknown</code> when there is no deadline</td></tr>
+          <tr><td><code>_signals.highValueTier</code> / <code>signal_high_value_tier</code></td><td>Value band in EUR: <code>standard_&lt;250k</code>, <code>mid_250k_1m</code>, <code>large_1m_5m</code>, <code>mega_5m_plus</code>, or <code>undisclosed</code></td></tr>
+          <tr><td><code>_signals.hasBuyerContact</code> / <code>signal_has_buyer_contact</code></td><td><code>true</code> when the buyer email or phone passes the Actor's validity check</td></tr>
+          <tr><td><code>_signals.hasAwardReference</code> / <code>signal_has_award_reference</code></td><td><code>true</code> when the row carries award details</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>With <code>flattenForClay: true</code> (the default), nested objects become flat columns for Clay, n8n and spreadsheets. With <code>flattenForClay: false</code>, the same data stays nested under <code>_signals</code>, <code>_delta</code>, <code>contactHygiene</code> and <code>priorAwardReference</code>.</p>
+
+    <h2>Limits to Know Before You Rely on It</h2>
+    <ul>
+      <li>Contact details appear only when the buyer publishes them. EU TED rows often have a buyer email but no named contact person.</li>
+      <li>Some notices do not state an estimated value, so <code>estimatedValue</code> and <code>estimatedValueEur</code> can be empty.</li>
+      <li>UK coverage is Find a Tender only, which covers higher-value UK contracts. Smaller UK contracts on Contracts Finder are not included.</li>
+      <li>UK Find a Tender has no keyword or CPV filter on its API, so those filters are applied after download.</li>
+      <li>EU TED keyword search is broad, so a keyword can match a notice where the word appears outside the main subject. Check the title before bidding.</li>
+    </ul>
+
+    <h2>Pricing</h2>
+    <p>Pay-per-event: <code>result-item</code> is charged once per unique notice saved to the dataset. The start fee is $0. In <code>deltaMode</code> (<code>new_only</code> or <code>new_and_changed</code>), unchanged notices are skipped and cost $0.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Apify tier</th><th>Price per notice</th><th>Price per 1,000 notices</th></tr></thead>
+        <tbody>
+          <tr><td>Free (base)</td><td>$0.0025</td><td>$2.50</td></tr>
+          <tr><td>Bronze (−10%)</td><td>$0.00225</td><td>$2.25</td></tr>
+          <tr><td>Silver (−20%)</td><td>$0.002</td><td>$2.00</td></tr>
+          <tr><td>Gold (−30%)</td><td>$0.00175</td><td>$1.75</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>No API key needed:</strong> EU TED, UK Find a Tender and the ECB exchange rates are read without any key from you. Look up one notice with <code>{"noticeId": "831828-2026", "flattenForClay": true}</code>, or call MCP tool <code>search_eu_uk_tenders</code> ($2.50/1k; $0 on unchanged rows in <code>deltaMode</code>). See the <a href="../actors/eu-uk-public-tenders-extractor/">Actor page</a> for the full input list.
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>MetricGrid · Public-Record B2B Data Pipelines</span>
+      <span>
+        <a href="https://apify.com/metricgrid">Apify Store</a> ·
+        <a href="https://github.com/metricgrid/metricgrid-mcp">GitHub MCP</a> ·
+        <a href="../llms.txt">llms.txt</a>
+      </span>
+    </div>
+  </footer>
+  <script src="../assets/affiliate.js"></script>
+</body>
+</html>
