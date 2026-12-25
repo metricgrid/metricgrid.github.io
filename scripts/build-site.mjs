@@ -878,8 +878,12 @@ ${guides.map((g) => `- [${g.title}](${baseUrl}/${g.href})`).join('\n')}
     ...actors.map((a) => `${baseUrl}/actors/${a.slug}/`),
     ...guides.map((g) => `${baseUrl}/${g.href}`),
   ];
+  // Per-page dates that differ from the catalog-wide updatedAt.
+  const lastmodOverrides = {
+    [`${baseUrl}/guides/eu-uk-tenders-guide.html`]: '2026-12-25',
+  };
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map((u) => `  <url><loc>${u}</loc><lastmod>${updated}</lastmod></url>`).join('\n') +
+    urls.map((u) => `  <url><loc>${u}</loc><lastmod>${lastmodOverrides[u] || updated}</lastmod></url>`).join('\n') +
     `\n</urlset>\n`;
 
   fs.writeFileSync(path.join(root, 'llms.txt'), llmsTxt);

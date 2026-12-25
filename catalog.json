@@ -805,7 +805,7 @@
       "url": "https://metricgrid.github.io/actors/eu-uk-public-tenders-extractor/",
       "apifyUrl": "https://apify.com/metricgrid/eu-uk-public-tenders-extractor",
       "syncEndpoint": "https://api.apify.com/v2/acts/metricgrid~eu-uk-public-tenders-extractor/run-sync-get-dataset-items",
-      "mcpTool": "eu_uk_tenders",
+      "mcpTool": "search_eu_uk_tenders",
       "pricing": {
         "model": "pay-per-event",
         "event": "result-item",

@@ -240,7 +240,7 @@
       },
       "category": "Procurement & Grants",
       "apifyUrl": "https://apify.com/metricgrid/eu-uk-public-tenders-extractor",
-      "mcpTool": "eu_uk_tenders",
+      "mcpTool": "search_eu_uk_tenders",
       "pricePerRecord": 0.0025,
       "pricePer1k": "$2.50",
       "ppeEvent": "result-item",
