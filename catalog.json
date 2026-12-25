@@ -305,7 +305,7 @@
       "url": "https://metricgrid.github.io/actors/sec-form-d-funding-extractor/",
       "apifyUrl": "https://apify.com/metricgrid/sec-form-d-funding-extractor",
       "syncEndpoint": "https://api.apify.com/v2/acts/metricgrid~sec-form-d-funding-extractor/run-sync-get-dataset-items",
-      "mcpTool": "sec_form_d_funding",
+      "mcpTool": "search_sec_form_d",
       "pricing": {
         "model": "pay-per-event",
         "event": "filing-extracted",
@@ -537,7 +537,7 @@
       "url": "https://metricgrid.github.io/actors/sam-gov-contracts-extractor/",
       "apifyUrl": "https://apify.com/metricgrid/sam-gov-contracts-extractor",
       "syncEndpoint": "https://api.apify.com/v2/acts/metricgrid~sam-gov-contracts-extractor/run-sync-get-dataset-items",
-      "mcpTool": "sam_gov_contracts",
+      "mcpTool": "search_sam_gov",
       "pricing": {
         "model": "pay-per-event",
         "event": "opportunity-extracted",
@@ -991,7 +991,7 @@
       "url": "https://metricgrid.github.io/actors/uk-companies-house-extractor/",
       "apifyUrl": "https://apify.com/metricgrid/uk-companies-house-extractor",
       "syncEndpoint": "https://api.apify.com/v2/acts/metricgrid~uk-companies-house-extractor/run-sync-get-dataset-items",
-      "mcpTool": "uk_companies_house",
+      "mcpTool": "lookup_uk_company",
       "pricing": {
         "model": "pay-per-event",
         "event": "result-item",
