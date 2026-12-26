@@ -19,7 +19,7 @@
       },
       "category": "Logistics & SaaS",
       "apifyUrl": "https://apify.com/metricgrid/fmcsa-dot-carrier-extractor",
-      "mcpTool": "fmcsa_carriers",
+      "mcpTool": "lookup_fmcsa_carrier",
       "pricePerRecord": 0.0019,
       "pricePer1k": "$1.90",
       "ppeEvent": "carrier-extracted",

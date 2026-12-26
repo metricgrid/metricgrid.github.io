@@ -219,7 +219,7 @@
           </div>
         </section>
 
-        <section id="integrate" class="card" data-tab-group data-playground data-slug="fmcsa-dot-carrier-extractor" data-mcp-tool="fmcsa_carriers">
+        <section id="integrate" class="card" data-tab-group data-playground data-slug="fmcsa-dot-carrier-extractor" data-mcp-tool="lookup_fmcsa_carrier">
           <div class="card-head">
             <div>
               <h2 class="card-title">Interactive Request Builder (REST, Node, Python, MCP, Clay)</h2>
@@ -300,7 +300,7 @@ print(rows)</pre>
               <div class="code-box-head"><span>@metricgrid/mcp-server Tool Call</span><button class="copy-btn" type="button" data-copy-target="snip-mcp">Copy</button></div>
               <pre id="snip-mcp">// Run via @metricgrid/mcp-server in Claude Desktop or Cursor
 {
-  &quot;tool&quot;: &quot;fmcsa_carriers&quot;,
+  &quot;tool&quot;: &quot;lookup_fmcsa_carrier&quot;,
   &quot;arguments&quot;: {
       &quot;phyState&quot;: &quot;TX&quot;,
       &quot;minPowerUnits&quot;: 10,

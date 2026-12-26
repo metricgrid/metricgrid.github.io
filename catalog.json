@@ -23,7 +23,7 @@
       "url": "https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/",
       "apifyUrl": "https://apify.com/metricgrid/fmcsa-dot-carrier-extractor",
       "syncEndpoint": "https://api.apify.com/v2/acts/metricgrid~fmcsa-dot-carrier-extractor/run-sync-get-dataset-items",
-      "mcpTool": "fmcsa_carriers",
+      "mcpTool": "lookup_fmcsa_carrier",
       "pricing": {
         "model": "pay-per-event",
         "event": "carrier-extracted",
