@@ -1,0 +1,17 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "identifier": "https://metricgrid.github.io",
+    "displayName": "MetricGrid",
+    "documentationUrl": "https://metricgrid.github.io/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:metricgrid.github.io:metricgrid-mcp",
+      "type": "application/mcp-server-card+json",
+      "url": "https://metricgrid.github.io/.well-known/mcp/server-card.json",
+      "displayName": "MetricGrid MCP",
+      "description": "MCP server for SAM.gov opportunities, SEC Form D filings, EU TED and UK Find a Tender notices, and UK Companies House records. The user does not supply a government API key. An Apify token is required. The underlying Apify Actors are pay-per-event."
+    }
+  ]
+}

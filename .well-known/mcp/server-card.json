@@ -1,0 +1,19 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.metricgrid/metricgrid-mcp",
+  "title": "MetricGrid Public-Record B2B Data",
+  "description": "Public-record B2B data: SAM.gov, SEC Form D, EU/UK tenders, UK Companies House.",
+  "version": "0.2.3",
+  "websiteUrl": "https://metricgrid.github.io/",
+  "repository": {
+    "url": "https://github.com/metricgrid/metricgrid-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://metricgrid.github.io/assets/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ]
+}
