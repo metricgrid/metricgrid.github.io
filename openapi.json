@@ -31,62 +31,6 @@
     }
   },
   "paths": {
-    "/v2/acts/metricgrid~fmcsa-dot-carrier-extractor/run-sync-get-dataset-items": {
-      "post": {
-        "operationId": "run_fmcsa_dot_carrier_extractor",
-        "summary": "FMCSA US DOT + 2026 MOTUS Insurance",
-        "description": "Replaces broken legacy SAFER scrapers with live FMCSA Census + 2026 DOT Socrata MOTUS joins. Returns active operating authority, BIPD insurance renewal dates (30/60-day renewal windows), fleet size, safety flags, and deterministic intent signals.",
-        "tags": [
-          "Logistics & SaaS"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "example": {
-                  "phyState": "TX",
-                  "minPowerUnits": 10,
-                  "maxItems": 25,
-                  "includeMotusJoin": true,
-                  "flattenForClay": true
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Normalized dataset rows returned synchronously",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "example": {
-                      "dotNumber": "1000486",
-                      "legalName": "F FLORES TRUCKING LLC",
-                      "powerUnits": 5,
-                      "drivers": 5,
-                      "usdotStatusLabel": "Active",
-                      "docketNumber": "MC625298",
-                      "addDate": "2026-12-15",
-                      "bipd_insurer_name": "Great West Casualty Co",
-                      "signal_fleet_size_tier": "small_2_10",
-                      "signal_usdot_age_days": 9,
-                      "signal_is_new_usdot30d": true,
-                      "signal_motus_authority_status": "Active"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/v2/acts/metricgrid~sec-form-d-funding-extractor/run-sync-get-dataset-items": {
       "post": {
         "operationId": "run_sec_form_d_funding_extractor",

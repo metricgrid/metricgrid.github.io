@@ -13,7 +13,11 @@ const githubOrgUrl = 'https://github.com/metricgrid';
 const npmMcpUrl = 'https://www.npmjs.com/package/@metricgrid/mcp-server';
 const { actors } = catalog;
 const liveCount = actors.filter((a) => a.status === 'live').length;
-const soonCount = actors.length - liveCount;
+const soonCount = actors.filter((a) => a.status === 'launching_jan_22').length;
+const pausedActors = actors.filter((a) => a.status === 'paused');
+const pausedCount = pausedActors.length;
+const offeredActors = actors.filter((a) => a.status !== 'paused');
+const isSoon = (a) => a.status === 'launching_jan_22';
 
 const guides = [
   { href: 'guides/fmcsa-motus-migration-2026.html', title: 'FMCSA US DOT & 2026 MOTUS Insurance API Guide' },
@@ -87,7 +91,7 @@ const ICO = {
 function sidebarHtml({ depth = 0, activeSlug = '' }) {
   const prefix = depth === 0 ? '' : '../../';
   const liveActors = actors.filter((a) => a.status === 'live');
-  const soonActors = actors.filter((a) => a.status !== 'live');
+  const soonActors = actors.filter(isSoon);
 
   return `<div class="mobile-bar">
   <a class="brand" href="${prefix}index.html">${BRAND_SVG}MetricGrid</a>
@@ -132,6 +136,18 @@ function sidebarHtml({ depth = 0, activeSlug = '' }) {
         .join('\n      ')}
     </nav>
   </div>
+
+  ${pausedActors.length ? `<div>
+    <div class="side-group-label">Paused (${pausedCount})</div>
+    <nav class="side-nav" aria-label="Paused Actors">
+      ${pausedActors
+        .map(
+          (a) =>
+            `<a class="side-link${activeSlug === a.slug ? ' active' : ''}" href="${prefix}actors/${a.slug}/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(a.shortName)}</span><span class="side-count">Paused</span></a>`
+        )
+        .join('\n      ')}
+    </nav>
+  </div>` : ''}
 
   <div class="side-footer">
     <a class="side-link" href="${apifyProfileUrl}" target="_blank" rel="noopener"><span>Apify Store</span><span>↗</span></a>
@@ -197,8 +213,8 @@ function buildHome() {
       {
         '@type': 'ItemList',
         name: 'MetricGrid Apify Actor Catalog',
-        numberOfItems: actors.length,
-        itemListElement: actors.map((a, idx) => ({
+        numberOfItems: offeredActors.length,
+        itemListElement: offeredActors.map((a, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
           name: a.name,
@@ -217,14 +233,16 @@ function buildHome() {
   };
 
   const kybSample = actors.find((a) => a.slug === 'eu-global-kyb-sanctions-verifier').sampleOutput;
-  const fmcsaSample = actors.find((a) => a.slug === 'fmcsa-dot-carrier-extractor').sampleOutput;
+  const secSample = actors.find((a) => a.slug === 'sec-form-d-funding-extractor').sampleOutput;
   const sec8kSample = actors.find((a) => a.slug === 'sec-8k-material-events-radar').sampleOutput;
 
   const actorCards = actors
     .map((a) => {
       const badge = a.status === 'live'
         ? `<span class="status-tag status-live">Live</span>`
-        : `<span class="status-tag status-soon">Jan 22</span>`;
+        : a.status === 'paused'
+          ? `<span class="status-tag status-soon">Paused</span>`
+          : `<span class="status-tag status-soon">Jan 22</span>`;
       return `<a class="actor-card" href="actors/${a.slug}/" data-actor-card data-status="${esc(a.status)}" data-category="${esc(a.category)}">
         <div class="actor-card-top">
           <div class="actor-card-title">${esc(a.name)}</div>
@@ -242,7 +260,7 @@ function buildHome() {
     })
     .join('\n');
 
-  const pricingRows = actors
+  const pricingRows = offeredActors
     .map((a) => {
       const b = a.pricePerRecord;
       return `<tr>
@@ -310,7 +328,7 @@ function buildHome() {
         </div>
         <div class="kpi-item">
           <div class="kpi-val">${liveCount} Live</div>
-          <div class="kpi-lbl">${soonCount} launching Jan 22, 2027</div>
+          <div class="kpi-lbl">${soonCount} launching Jan 22, 2027${pausedCount ? ` · ${pausedCount} paused` : ''}</div>
         </div>
         <div class="kpi-item">
           <div class="kpi-val">$0.00</div>
@@ -351,7 +369,7 @@ function buildHome() {
             <div class="calc-field">
               <label for="calc-actor">Actor</label>
               <select id="calc-actor" class="calc-select" data-calc-actor>
-                ${actors.map((a) => `<option value="${a.pricePerRecord}">${esc(a.shortName)} (${per1k(a.pricePerRecord)}/1k)</option>`).join("")}
+                ${offeredActors.map((a) => `<option value="${a.pricePerRecord}">${esc(a.shortName)} (${per1k(a.pricePerRecord)}/1k)</option>`).join("")}
               </select>
             </div>
             <div class="calc-field">
@@ -435,7 +453,7 @@ function buildHome() {
             </div>
             <div class="seg-tabs">
               <button class="stab active" type="button" data-tab="kyb">KYB</button>
-              <button class="stab" type="button" data-tab="fmcsa">FMCSA</button>
+              <button class="stab" type="button" data-tab="sec">SEC Form D</button>
               <button class="stab" type="button" data-tab="sec8k">SEC 8-K</button>
             </div>
           </div>
@@ -445,10 +463,10 @@ function buildHome() {
               <pre>${highlightJson(kybSample)}</pre>
             </div>
           </div>
-          <div class="tab-panel" data-panel="fmcsa">
+          <div class="tab-panel" data-panel="sec">
             <div class="code-box">
-              <div class="code-box-head"><span>metricgrid/fmcsa-dot-carrier-extractor</span><span>$0.002 / row</span></div>
-              <pre>${highlightJson(fmcsaSample)}</pre>
+              <div class="code-box-head"><span>metricgrid/sec-form-d-funding-extractor</span><span>$0.003 / row</span></div>
+              <pre>${highlightJson(secSample)}</pre>
             </div>
           </div>
           <div class="tab-panel" data-panel="sec8k">
@@ -617,6 +635,7 @@ Body:   ${JSON.stringify(a.sampleInput)}`;
       ${a.status === 'live' ? `<span class="status-tag status-live">Live · Verified Dec 22</span>` : `<span class="status-tag status-soon">${esc(a.launchLabel || 'Launches Jan 22, 2027')}</span>`}
     </div>
 
+    ${a.status === 'paused' ? `<div class="card" role="note" style="margin-bottom:16px;border-left:4px solid var(--amber);"><strong>Paused — being rebuilt.</strong> This Actor is not available on the Apify Store right now and its MCP tool <code>${esc(a.mcpTool || '')}</code> is paused. Please use the live Actors in the sidebar.</div>` : ''}
     <div class="detail-grid">
       <!-- Left Summary Card (Squire Order-card style) -->
       <aside class="card">
@@ -638,7 +657,9 @@ Body:   ${JSON.stringify(a.sampleInput)}`;
           ${
             a.status === 'live'
               ? `<a class="btn btn-primary btn-full" href="${esc(storeUrl)}" target="_blank" rel="noopener">Run on Apify Store ↗</a>`
-              : `<a class="btn btn-primary btn-full" href="#integrate">Launching Jan 22 — Preview API</a>`
+              : a.status === 'paused'
+                ? `<a class="btn btn-secondary btn-full" href="../../index.html#catalog">Paused — being rebuilt</a>`
+                : `<a class="btn btn-primary btn-full" href="#integrate">Launching Jan 22 — Preview API</a>`
           }
           <a class="btn btn-secondary btn-full" href="#integrate">Copy REST / MCP Snippet</a>
         </div>
@@ -853,8 +874,11 @@ function buildDiscovery() {
 ${actors.filter((a) => a.status === 'live').map((a) => `- [${a.name}](${baseUrl}/actors/${a.slug}/): ${a.tagline} (${per1k(a.pricePerRecord)}/1k, $0 start fee)`).join('\n')}
 
 ## Launching Jan 22, 2027 (Built & Tested)
-${actors.filter((a) => a.status !== 'live').map((a) => `- [${a.name}](${baseUrl}/actors/${a.slug}/): ${a.tagline} (${per1k(a.pricePerRecord)}/1k, $0 start fee)`).join('\n')}
-
+${actors.filter(isSoon).map((a) => `- [${a.name}](${baseUrl}/actors/${a.slug}/): ${a.tagline} (${per1k(a.pricePerRecord)}/1k, $0 start fee)`).join('\n')}
+${pausedActors.length ? `
+## Paused (being rebuilt, not available)
+${pausedActors.map((a) => `- [${a.name}](${baseUrl}/actors/${a.slug}/): Paused — being rebuilt. Not available on the Apify Store; MCP tool paused.`).join('\n')}
+` : ''}
 ## Technical Guides
 ${guides.map((g) => `- [${g.title}](${baseUrl}/${g.href})`).join('\n')}
 `;
@@ -863,7 +887,7 @@ ${guides.map((g) => `- [${g.title}](${baseUrl}/${g.href})`).join('\n')}
     actors.map((a) => `## ${a.name} (\`metricgrid/${a.slug}\`)
 - URL: ${baseUrl}/actors/${a.slug}/
 - Apify Store: ${a.apifyUrl || `${apifyProfileUrl}/${a.slug}`}
-- Status: ${a.launchLabel || a.status}
+- Status: ${a.status === 'paused' ? 'Paused — being rebuilt (not available; MCP tool paused)' : (a.launchLabel || a.status)}
 - Category: ${a.category}
 - Pricing: ${money(a.pricePerRecord, 4)}/${a.ppeEvent} (${per1k(a.pricePerRecord)}/1k), $0.00 start fee, $0 unchanged deltaMode
 - Official Sources: ${a.sources.join(', ')}
@@ -875,7 +899,7 @@ ${guides.map((g) => `- [${g.title}](${baseUrl}/${g.href})`).join('\n')}
 
   const urls = [
     `${baseUrl}/`,
-    ...actors.map((a) => `${baseUrl}/actors/${a.slug}/`),
+    ...offeredActors.map((a) => `${baseUrl}/actors/${a.slug}/`),
     ...guides.map((g) => `${baseUrl}/${g.href}`),
   ];
   // Per-page dates that differ from the catalog-wide updatedAt.
@@ -898,7 +922,8 @@ ${guides.map((g) => `- [${g.title}](${baseUrl}/${g.href})`).join('\n')}
     mcpPackage: catalog.mcpPackage,
     mcpVersion: catalog.mcpVersion,
     mcpRegistryName: "io.github.metricgrid/metricgrid-mcp",
-    actorCount: actors.length,
+    actorCount: offeredActors.length,
+    pausedCount,
     liveCount,
     actors: actors.map((a) => {
       const sc = (schemas.actors && schemas.actors[a.slug]) || schemas[a.slug] || {};
@@ -915,7 +940,7 @@ ${guides.map((g) => `- [${g.title}](${baseUrl}/${g.href})`).join('\n')}
         url: baseUrl + "/actors/" + a.slug + "/",
         apifyUrl: a.apifyUrl || (apifyProfileUrl + "/" + a.slug),
         syncEndpoint: "https://api.apify.com/v2/acts/metricgrid~" + a.slug + "/run-sync-get-dataset-items",
-        mcpTool: a.mcpTool || null,
+        mcpTool: a.status === 'paused' ? null : (a.mcpTool || null),
         pricing: {
           model: "pay-per-event",
           event: a.ppeEvent,
@@ -934,7 +959,7 @@ ${guides.map((g) => `- [${g.title}](${baseUrl}/${g.href})`).join('\n')}
   };
 
   const openapiPaths = {};
-  for (const a of actors) {
+  for (const a of offeredActors) {
     openapiPaths["/v2/acts/metricgrid~" + a.slug + "/run-sync-get-dataset-items"] = {
       post: {
         operationId: "run_" + a.slug.replace(/-/g, "_"),

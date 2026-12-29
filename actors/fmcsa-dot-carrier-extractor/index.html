@@ -49,9 +49,8 @@
   </div>
 
   <div>
-    <div class="side-group-label">Live Actors (5)</div>
+    <div class="side-group-label">Live Actors (4)</div>
     <nav class="side-nav" aria-label="Live Actors">
-      <a class="side-link active" href="../../actors/fmcsa-dot-carrier-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">FMCSA US DOT + MOTUS</span></a>
       <a class="side-link" href="../../actors/sec-form-d-funding-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">SEC Form D Startups</span></a>
       <a class="side-link" href="../../actors/sam-gov-contracts-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">SAM.gov + USAspending</span></a>
       <a class="side-link" href="../../actors/eu-uk-public-tenders-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">EU TED &amp; UK Tenders</span></a>
@@ -70,6 +69,13 @@
     </nav>
   </div>
 
+  <div>
+    <div class="side-group-label">Paused (1)</div>
+    <nav class="side-nav" aria-label="Paused Actors">
+      <a class="side-link active" href="../../actors/fmcsa-dot-carrier-extractor/"><span class="side-link-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">FMCSA US DOT + MOTUS</span><span class="side-count">Paused</span></a>
+    </nav>
+  </div>
+
   <div class="side-footer">
     <a class="side-link" href="https://apify.com/metricgrid" target="_blank" rel="noopener"><span>Apify Store</span><span>↗</span></a>
     <a class="side-link" href="https://www.npmjs.com/package/@metricgrid/mcp-server" target="_blank" rel="noopener"><span>npm MCP Package</span><span>↗</span></a>
@@ -80,9 +86,10 @@
   <main class="workspace">
     <div class="back-row">
       <a class="back-link" href="../../index.html">← All Actors</a>
-      <span class="status-tag status-live">Live · Verified Dec 22</span>
+      <span class="status-tag status-soon">Paused — being rebuilt</span>
     </div>
 
+    <div class="card" role="note" style="margin-bottom:16px;border-left:4px solid var(--amber);"><strong>Paused — being rebuilt.</strong> This Actor is not available on the Apify Store right now and its MCP tool <code>lookup_fmcsa_carrier</code> is paused. Please use the live Actors in the sidebar.</div>
     <div class="detail-grid">
       <!-- Left Summary Card (Squire Order-card style) -->
       <aside class="card">
@@ -101,7 +108,7 @@
         </div>
 
         <div class="btn-stack">
-          <a class="btn btn-primary btn-full" href="https://apify.com/metricgrid/fmcsa-dot-carrier-extractor" target="_blank" rel="noopener">Run on Apify Store ↗</a>
+          <a class="btn btn-secondary btn-full" href="../../index.html#catalog">Paused — being rebuilt</a>
           <a class="btn btn-secondary btn-full" href="#integrate">Copy REST / MCP Snippet</a>
         </div>
       </aside>
@@ -116,7 +123,7 @@
           <div class="source-chips">
             <span class="source-chip">FMCSA Motor Carrier Census</span><span class="source-chip">DOT Socrata 2026 MOTUS Insurance</span><span class="source-chip">FMCSA Authority &amp; Out-of-Service Orders</span>
           </div>
-          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted);"><strong>Verification:</strong> Latest Apify canary run succeeded on 22 Dec 2026.</p>
+          <p style="margin:14px 0 0;font-size:12.5px;color:var(--muted);"><strong>Verification:</strong> Paused since 27 Dec 2026: the FMCSA data source blocked requests from Apify servers. The Actor is private on Apify and is being rebuilt on a different FMCSA source.</p>
         </section>
 
         <section id="pricing" class="card">

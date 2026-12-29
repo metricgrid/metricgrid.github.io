@@ -9,13 +9,13 @@
       "slug": "fmcsa-dot-carrier-extractor",
       "name": "FMCSA US DOT + 2026 MOTUS Insurance",
       "shortName": "FMCSA US DOT + MOTUS",
-      "status": "live",
-      "launchLabel": "Live v0.2",
+      "status": "paused",
+      "launchLabel": "Paused — being rebuilt",
       "health": {
-        "state": "ok",
-        "label": "Verified OK \u00b7 22 Dec 2026",
+        "state": "paused",
+        "label": "Paused — being rebuilt",
         "build": "0.2.3",
-        "note": "Latest Apify canary run succeeded on 22 Dec 2026."
+        "note": "Paused since 27 Dec 2026: the FMCSA data source blocked requests from Apify servers. The Actor is private on Apify and is being rebuilt on a different FMCSA source."
       },
       "category": "Logistics & SaaS",
       "apifyUrl": "https://apify.com/metricgrid/fmcsa-dot-carrier-extractor",

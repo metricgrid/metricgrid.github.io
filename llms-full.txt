@@ -3,7 +3,7 @@
 ## FMCSA US DOT + 2026 MOTUS Insurance (`metricgrid/fmcsa-dot-carrier-extractor`)
 - URL: https://metricgrid.github.io/actors/fmcsa-dot-carrier-extractor/
 - Apify Store: https://apify.com/metricgrid/fmcsa-dot-carrier-extractor
-- Status: Live v0.2
+- Status: Paused — being rebuilt (not available; MCP tool paused)
 - Category: Logistics & SaaS
 - Pricing: $0.0019/carrier-extracted ($1.90/1k), $0.00 start fee, $0 unchanged deltaMode
 - Official Sources: FMCSA Motor Carrier Census, DOT Socrata 2026 MOTUS Insurance, FMCSA Authority & Out-of-Service Orders

@@ -22,4 +22,4 @@
 
 ## Billing & Licensing
 
-This documentation site is free to read. The five underlying MetricGrid Actors are paid Apify Actors billed directly by Apify to your Apify account on a Pay-Per-Event basis (free Apify accounts include $5/month in platform credit). All rights reserved on site content and guides.
+This documentation site is free to read. The four live MetricGrid Actors are paid Apify Actors billed directly by Apify to your Apify account on a Pay-Per-Event basis (free Apify accounts include $5/month in platform credit). All rights reserved on site content and guides.

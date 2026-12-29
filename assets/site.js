@@ -14,7 +14,7 @@
       const matchFilter =
         activeFilter === 'all' ||
         (activeFilter === 'live' && status === 'live') ||
-        (activeFilter === 'soon' && status !== 'live') ||
+        (activeFilter === 'soon' && status === 'launching_jan_22') ||
         cat === activeFilter;
       const matchQuery = !q || text.includes(q);
       card.classList.toggle('hidden', !(matchFilter && matchQuery));
