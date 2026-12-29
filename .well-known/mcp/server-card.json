@@ -15,5 +15,11 @@
       "mimeType": "image/svg+xml",
       "sizes": ["any"]
     }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=metricgrid/sam-gov-contracts-extractor,metricgrid/sec-form-d-funding-extractor,metricgrid/eu-uk-public-tenders-extractor,metricgrid/uk-companies-house-extractor"
+    }
   ]
 }
